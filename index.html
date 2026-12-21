@@ -710,7 +710,7 @@ $("hRes").onclick = async (e) => { const b = e.target.closest("[data-hadd]"); if
 function vSale() {
 const q = S.q.trim().toLowerCase();
 const freq = [...S.products].filter((p) => Number(p.qty) > 0).sort((a, b) => (b.sold || 0) - (a.sold || 0)).slice(0, 12);
-const head = isAdmin() ? `<h1 class="ttl">Касса</h1>` : `${vHeader(S.cashMode ? "Кассир режимі" : (S.me?.name || S.user?.email || "") + " · кассир")}<h1 class="ttl" style="margin-top:16px">Касса</h1>`;
+const head = isAdmin() ? `<h1 class="ttl">Касса</h1>` : `${vHeader()}<h1 class="ttl" style="margin-top:16px">Касса</h1>`;
 return `${head}
 ${vSearch()}
 ${(() => { const H = hits(), L = H.length ? H : freq.slice(0, 12); if (!L.length && !isAdmin()) return "";
