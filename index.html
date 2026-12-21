@@ -75,6 +75,13 @@ h1.ttl{font-size:32px;letter-spacing:-.6px;margin:2px 0 14px}
 .shake{animation:shk .35s}@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}.abcb.B{background:#e0a400}.abcb.C{background:#9a9aa0}
 .abcr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--g1)}.abcr:last-of-type{border-bottom:0}
 .abcr .mid{flex:1;min-width:0}.abcr .mid b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px}.abcr .mid small{color:var(--mut);font-size:12px}.abcr>b{font-size:14px;white-space:nowrap}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:2px 0 12px}
+.cgc{min-height:74px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:4px;padding:10px 6px 9px 8px;border-radius:16px;border:0;text-align:left;color:#fff;background:linear-gradient(150deg,#ff5a6c,#E32A3F 60%,#b8162b);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 6px 14px rgba(227,42,63,.28)}
+.cgc:active{transform:scale(.96)}
+.cgc .cn{font-size:12px;letter-spacing:-.25px;font-weight:800;line-height:1.18;word-break:normal;overflow-wrap:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cgc small{font-size:11.5px;opacity:.9;font-weight:600}
+.cgc.on{background:#fff;color:#E32A3F;box-shadow:0 0 0 2.5px #E32A3F,0 6px 14px rgba(227,42,63,.25)}
+.cgc.tool{background:#fff;color:#555;border:1.5px dashed #d6d6dc;box-shadow:none;align-items:center;justify-content:center}.cgc.tool small{font-size:11px;opacity:1}
 .ccar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:2px -16px 10px;padding:4px 16px 8px}.ccar::-webkit-scrollbar{display:none}
 .ccard{flex:0 0 112px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;border-radius:18px;background:#fff;border:1.5px solid #ececf0;box-shadow:0 4px 12px rgba(0,0,0,.05);text-align:left;color:var(--ink)}
 .ccard:active{transform:scale(.97)}
@@ -754,8 +761,8 @@ const catName = (id) => S.cats.find((c) => c.id === id)?.name || "";
 return `<div class="ph"><h1 class="ttl">Тауарлар</h1><div style="display:flex;gap:8px;align-items:center"><button class="hitbtn" data-act="hitEdit">${ic("star", 18, 2)}<span>Хит тауарлар</span><b>${hits().length}/8</b></button><button class="scanbtn" data-act="addMenu" aria-label="Тауар қосу">${ic("plus", 24, 2.2)}</button></div></div>
 <div class="srow"><label class="search">${ic("search", 20)}<input id="prodQ" placeholder="Атауы, артикул, штрихкод…" value="${escA(S.pq)}" autocomplete="off"></label>
 <button class="scanbtn" data-act="scanProd" aria-label="Сканер">${ic("scan", 24)}</button></div>
-<div class="ccar">${S.cats.map((c) => `<button class="ccard ${S.pcat === c.id ? "on" : ""}" data-pcat="${c.id}"><span class="ci">${c.image ? `<img src="${c.image}" alt="">` : thumb(c)}</span><span class="cn">${esc(c.name)}</span><small>${S.products.filter((p) => p.categoryId === c.id).length} тауар</small></button>`).join("")}
-<button class="ccard tool" data-act="cats"><span class="ci">${ic("adj", 22, 2)}</span><span class="cn">Категориялар</span><small>өзгерту</small></button></div>
+<div class="cgrid">${S.cats.map((c) => `<button class="cgc ${S.pcat === c.id ? "on" : ""}" data-pcat="${c.id}"><span class="cn">${esc(c.name)}</span><small>${S.products.filter((p) => p.categoryId === c.id).length} тауар</small></button>`).join("")}
+<button class="cgc tool" data-act="cats">${ic("adj", 18, 2)}<small>Категориялар</small></button></div>
 <div class="count">${list.length} тауар</div>
 ${list.length ? `<div class="grid">${list.map((p) => { const st = statusOf(p); return `<div class="pc" data-edit="${p.id}"><div class="im">${thumb(p)}${st ? `<span class="pill ${st[0]}">${st[1]}</span>` : ""}</div>
 <div class="nm">${esc(p.name)}</div><div class="ct">${esc(catName(p.categoryId) || p.brand || "—")}</div>
@@ -1513,7 +1520,7 @@ if (d.inc) return addToCart(d.inc, 1);
 if (d.dec) { const c = S.cart.find((x) => x.id === d.dec); if (c) c.qty--; S.cart = S.cart.filter((x) => x.qty > 0); S.saleId = null; return render(); }
 if (d.pay) { S.pay = d.pay; S.saleId = null; return render(); }
 if (d.edit) { e.stopPropagation(); const p = S.products.find((x) => x.id === d.edit); return p && prodSheet(p); }
-if (d.pcat != null && (t.classList.contains("chip") || t.classList.contains("ccard"))) { S.pcat = S.pcat === d.pcat ? "" : d.pcat; return render(); }
+if (d.pcat != null && (t.classList.contains("chip") || t.classList.contains("cgc"))) { S.pcat = S.pcat === d.pcat ? "" : d.pcat; return render(); }
 if (d.sf) { S.sfilter = d.sf; S.showRecv = false; return render(); }
 if (d.adj) { const p = S.products.find((x) => x.id === d.adj); return p && adjSheet(p); }
 if (d.per) { S.period = Number(d.per); S.selBarA = null; return render(); }
