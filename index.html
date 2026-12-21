@@ -164,6 +164,7 @@ h1.ttl{font-size:32px;letter-spacing:-.6px;margin:2px 0 14px}
 .step button.add{background:var(--red);color:#fff}
 .step b{min-width:22px;text-align:center;font-size:15px}
 .sech .link{background:none;border:0;color:var(--red);font-weight:600;display:inline-flex;gap:5px;align-items:center;font-family:inherit;font-size:14px;padding:0;width:auto}
+.hitbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:14px;border:1.6px solid #f5b400;background:#fff8e1;color:#9a6b00;font-weight:700;font-size:13.5px;font-family:inherit}.hitbtn svg{fill:#f5b400;stroke:#d99a00}.hitbtn b{font-size:11px;background:#f5b400;color:#fff;border-radius:8px;padding:1px 6px}
 .hits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
 .hits .ht{border:0;background:var(--g1);border-radius:14px;padding:6px 6px 8px;display:flex;flex-direction:column;gap:4px;text-align:left;color:var(--ink);font-family:inherit;min-width:0}
 .hits .ht .th{width:100%;height:auto;aspect-ratio:1;border-radius:10px;overflow:hidden}
@@ -387,6 +388,7 @@ search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-4.3-4.3",
 scan: "M4 8V5a1 1 0 0 1 1-1h3 M16 4h3a1 1 0 0 1 1 1v3 M20 16v3a1 1 0 0 1-1 1h-3 M8 20H5a1 1 0 0 1-1-1v-3 M7 12h10",
 plus: "M12 5v14 M5 12h14", minus: "M5 12h14",
 right: "M9 6l6 6-6 6",
+star: "M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z",
 cam: "M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", gal: "M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4 M15 9.5a1.5 1.5 0 1 0 0-.01", trash: "M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13",
 edit: "M4 20h4L19 9l-4-4L4 16z M14 6l4 4",
 check: "M5 13l4 4L19 7", x: "M6 6l12 12 M18 6L6 18",
@@ -694,12 +696,12 @@ function vProd() {
 const q = S.pq.trim().toLowerCase();
 const list = S.products.filter((p) => (!S.pcat || p.categoryId === S.pcat) && (!q || [p.name, p.sku, p.barcode, p.brand].some((x) => String(x || "").toLowerCase().includes(q))));
 const catName = (id) => S.cats.find((c) => c.id === id)?.name || "";
-return `<div class="ph"><h1 class="ttl">Тауарлар</h1><button class="scanbtn" data-act="addMenu" aria-label="Тауар қосу">${ic("plus", 24, 2.2)}</button></div>
+return `<div class="ph"><h1 class="ttl">Тауарлар</h1><div style="display:flex;gap:8px;align-items:center"><button class="hitbtn" data-act="hitEdit">${ic("star", 18, 2)}<span>Хит тауарлар</span><b>${hits().length}/8</b></button><button class="scanbtn" data-act="addMenu" aria-label="Тауар қосу">${ic("plus", 24, 2.2)}</button></div></div>
 <div class="srow"><label class="search">${ic("search", 20)}<input id="prodQ" placeholder="Атауы, артикул, штрихкод…" value="${escA(S.pq)}" autocomplete="off"></label>
 <button class="scanbtn" data-act="scanProd" aria-label="Сканер">${ic("scan", 24)}</button></div>
 <div class="chips cc"><button class="chip all ${!S.pcat ? "on" : ""}" data-pcat="">Барлығы<b>${S.products.length}</b></button>
 ${S.cats.map((c) => `<button class="chip ${S.pcat === c.id ? "on" : ""}" data-pcat="${c.id}"><span class="nm">${esc(c.name)}</span><b>${S.products.filter((p) => p.categoryId === c.id).length}</b></button>`).join("")}
-<button class="chip tool" data-act="cats">${ic("adj", 13, 2)} Категориялар</button><button class="chip tool" data-act="hitEdit">${ic("plus", 13, 2)} Хит тауарлар</button></div>
+<button class="chip tool" data-act="cats">${ic("adj", 13, 2)} Категориялар</button></div>
 <div class="count">${list.length} тауар</div>
 ${list.length ? `<div class="grid">${list.map((p) => { const st = statusOf(p); return `<div class="pc" data-edit="${p.id}"><div class="im">${thumb(p)}${st ? `<span class="pill ${st[0]}">${st[1]}</span>` : ""}</div>
 <div class="nm">${esc(p.name)}</div><div class="ct">${esc(catName(p.categoryId) || p.brand || "—")}</div>
