@@ -2,517 +2,884 @@
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>МЫЛЬНИЦА — Қойма</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E32A3F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Мыльница">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Мыльница · Қойма</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--text:#1d2433;--muted:#6b7385;--accent:#2f6fed;--danger:#d93a3a;--ok:#1f9d55;--warn:#c77700;--line:#e3e6ec}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
-header h1{font-size:17px;margin:0;white-space:nowrap}
-nav{display:flex;gap:4px;flex:1;overflow-x:auto}
-nav button{background:none;color:var(--muted);padding:8px 12px;border-radius:8px;white-space:nowrap}
-nav button.on{background:#eaf0fe;color:var(--accent)}
-.who{font-size:12px;color:var(--muted)}
-main{max-width:1150px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+:root{--red:#D7263C;--red2:#A3162B;--redl:#FDE8EB;--brand:#E32A3F;--gold:#ECE269;--ink:#1c1c1e;--mut:#8a8a8e;--g1:#f4f4f6;--g2:#e7e7ec;--ok:#1f9d55;--warn:#e08a00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#dcdce1}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
 .hidden{display:none!important}
-h2{font-size:16px;margin:0 0 12px}
-label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
-input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
-textarea{min-height:70px;resize:vertical}
-button{cursor:pointer;border:0;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;font-family:inherit}
-button:disabled{opacity:.5;cursor:wait}
-.btn{background:var(--accent);color:#fff}.btn-light{background:#eef1f6;color:var(--text)}.btn-danger{background:#fdecec;color:var(--danger)}.btn-ok{background:#e6f6ed;color:var(--ok)}
-.sm{padding:5px 9px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.stat .v{font-size:22px;font-weight:700;margin-top:4px}.stat .l{font-size:12px;color:var(--muted)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.bar>*{flex:1 1 160px}.bar>button{flex:0 0 auto}
-.tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
-th{font-size:12px;color:var(--muted);font-weight:600}
-td.wrap{white-space:normal;min-width:160px}
-.thumb{width:40px;height:40px;border-radius:6px;object-fit:cover;background:#eef1f6;display:block}
-.low{color:var(--danger);font-weight:700}
-.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600}
-.b-in{background:#e6f6ed;color:var(--ok)}.b-out{background:#fdecec;color:var(--danger)}.b-adj{background:#fff4e0;color:var(--warn)}
-.muted{color:var(--muted)}.right{text-align:right}
-.msg{font-size:13px;margin-top:8px}.msg.err{color:var(--danger)}.msg.ok{color:var(--ok)}
-.modal{position:fixed;inset:0;background:rgba(20,25,35,.45);display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;overflow:auto;z-index:50}
-.modal .card{width:100%;max-width:720px}
-.imgprev{width:90px;height:90px;border-radius:8px;object-fit:cover;background:#eef1f6;border:1px solid var(--line)}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.loader{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:100%;animation:ld 1s infinite;z-index:100}
+#app{position:relative;max-width:520px;margin:0 auto;height:100vh;height:100dvh;background:#fff;overflow:hidden}
+@media(min-width:560px){#app{box-shadow:0 0 40px rgba(0,0,0,.12)}}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(env(safe-area-inset-top) + 18px) 18px 120px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.screen::-webkit-scrollbar{display:none}
+h1.ttl{font-size:32px;letter-spacing:-.6px;margin:2px 0 14px}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 10px}
+.sech h3{margin:0;font-size:19px;letter-spacing:-.2px}
+.sech a{color:var(--red);font-size:14px;font-weight:600;cursor:pointer}
+.card{background:var(--g1);border-radius:22px;padding:16px;margin-top:14px}
+.btn{height:54px;border-radius:17px;border:0;background:var(--red);color:#fff;font-size:17px;font-weight:700;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px rgba(215,38,60,.28);transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.sec{background:var(--g1);color:var(--ink);box-shadow:none}
+.btn.off{background:#d6d6db;box-shadow:none;color:#fff}
+.btn.sm{height:42px;font-size:15px;border-radius:13px;width:auto;padding:0 16px}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pill.warn{background:#fff1d6;color:#a86400}.pill.bad{background:#fde1e4;color:var(--red)}.pill.ok{background:#dff5e8;color:#16794a}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 15px;border-radius:20px;background:var(--g1);font-size:14px;font-weight:600;border:0;color:var(--ink)}
+.chip.on{background:var(--red);color:#fff}
+.chip b{font-size:12px;opacity:.7;margin-left:4px}
+.search{display:flex;align-items:center;gap:8px;background:var(--g1);border-radius:16px;padding:0 14px;height:50px;flex:1;color:var(--mut)}
+.search input{border:0;background:transparent;font-size:16px;flex:1;outline:none;height:100%;color:var(--ink);min-width:0}
+.srow{display:flex;gap:10px;margin-bottom:12px}
+.scanbtn{width:50px;height:50px;border-radius:16px;border:0;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(215,38,60,.3);flex:none}
+.row{display:flex;align-items:center;gap:12px;background:var(--g1);border-radius:18px;padding:10px 12px;margin-bottom:8px}
+.row.tap{cursor:pointer}
+.row .mid{flex:1;min-width:0}
+.row .mid b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .mid small{color:var(--mut);font-size:12.5px}
+.row .end{text-align:right;flex:none}
+.row .end b{font-size:15px;display:block}
+.row .end small{color:var(--mut);font-size:12px}
+.th{width:52px;height:52px;border-radius:14px;overflow:hidden;flex:none;background:#eee}
+.th img,.im img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-ic{width:100%;height:100%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:20px}
+.ibtn{width:42px;height:42px;border-radius:50%;border:0;background:var(--g1);display:grid;place-items:center;position:relative;color:var(--ink);flex:none}
+/* home */
+.hd{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;gap:11px;align-items:center}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--brand);display:grid;place-items:center;box-shadow:0 6px 14px rgba(227,42,63,.35);flex:none}
+.logo img{width:36px;height:auto}
+.brand b{font-size:19px;display:block;line-height:1.1;letter-spacing:-.3px}
+.brand small{color:var(--mut);font-size:12.5px}
+.greet h1{font-size:30px;margin:18px 0 2px;letter-spacing:-.6px}
+.greet p{margin:0 0 16px;color:var(--mut);font-size:15px}
+.greetrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.eyeb{display:flex;align-items:center;gap:6px;border:0;background:var(--g1);color:var(--ink);font-weight:600;font-size:13px;border-radius:999px;padding:9px 13px 9px 11px;margin-bottom:16px;white-space:nowrap}
+.eyeb.off{background:var(--red);color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--g1);border-radius:20px;padding:14px 14px 13px;min-width:0}
+.kpi.main{background:linear-gradient(145deg,#E63A4E,#A3162B);color:#fff;box-shadow:0 10px 22px rgba(215,38,60,.25)}
+.kpi small{font-size:13px;opacity:.72}
+.kpi b{display:block;font-size:22px;margin:7px 0 4px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi em{font-style:normal;font-size:12px;font-weight:600;color:var(--ok)}
+.kpi em.dn{color:var(--red)}
+.kpi.main em{color:#ffd6db}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.qa button{border:0;background:var(--g1);border-radius:18px;padding:13px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink)}
+.qa button span{width:42px;height:42px;border-radius:14px;background:var(--redl);color:var(--red);display:grid;place-items:center}
+/* charts */
+.chead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.chead h3{margin:0;font-size:17px}
+.chead span{font-weight:700;color:var(--red);font-size:15px}
+.tip{height:20px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.tip b{color:var(--ink)}
+.bars{display:flex;align-items:flex-end;gap:var(--gap,8px);height:var(--h,130px);padding-bottom:22px;position:relative;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),rgba(0,0,0,.06) calc(25% - 1px),rgba(0,0,0,.06) 25%)}
+.bcol{flex:1;height:100%;position:relative;display:flex;align-items:flex-end;cursor:pointer;min-width:0}
+.bcol i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:#f0b9c0;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.bcol.last i{background:var(--red)}
+.bcol.sel i{background:var(--red2)}
+.bcol span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.hbar{height:8px;border-radius:5px;background:var(--g2);overflow:hidden;margin-top:6px}
+.hbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#ee5a6c,var(--red))}
+.mrow{margin-bottom:14px}
+.mrow .t{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.mrow .t span{color:var(--mut);text-align:right}
+/* sale */
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:30px;height:30px;border-radius:10px;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.step button.add{background:var(--red);color:#fff}
+.step b{min-width:22px;text-align:center;font-size:15px}
+.mini{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.mini::-webkit-scrollbar{display:none}
+.mini .mc{flex:none;width:112px;background:var(--g1);border-radius:18px;padding:8px;text-align:left;border:0;color:var(--ink)}
+.mini .mc .th{width:96px;height:80px;border-radius:12px}
+.mini .mc b{display:block;font-size:12.5px;margin:6px 0 2px;height:32px;overflow:hidden;line-height:1.25}
+.mini .mc span{font-size:13px;font-weight:700;color:var(--red)}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;background:var(--g1);border-radius:20px;font-size:15px}
+.screen.sale{padding-bottom:330px}
+.cobar{position:absolute;left:14px;right:14px;bottom:96px;z-index:15;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:14px;box-shadow:0 10px 34px rgba(0,0,0,.16);border:1px solid var(--g2)}
+.cashier .cobar{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.cashier .screen.sale{padding-bottom:260px}
+.pays{display:flex;gap:8px;margin-bottom:12px}
+.pays button{flex:1;height:40px;border-radius:12px;border:1.5px solid var(--g2);background:#fff;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pays button.on{border-color:var(--red);background:var(--redl);color:var(--red)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.tot span{color:var(--mut);font-size:15px}
+.tot b{font-size:28px;letter-spacing:-.6px}
+/* products */
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ph h1{margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.pc{background:var(--g1);border-radius:22px;padding:8px 8px 12px;position:relative;cursor:pointer}
+.pc .im{border-radius:16px;overflow:hidden;aspect-ratio:1/1;position:relative;background:#eee}
+.pc .im .pill{position:absolute;top:8px;left:8px}
+.pc .nm{font-size:14px;font-weight:600;margin:9px 4px 2px;height:36px;line-height:1.25;overflow:hidden}
+.pc .ct{font-size:12px;color:var(--mut);margin:0 4px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .pr{font-size:17px;font-weight:800;margin:0 4px;color:var(--red)}
+.pc .pr s{font-size:12px;color:var(--mut);font-weight:600;margin-left:4px}
+.pc .st{font-size:12.5px;color:#55555a;margin:3px 4px 0}
+.pc .ed{position:absolute;right:12px;bottom:12px;width:36px;height:36px;border-radius:12px;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.count{color:var(--mut);font-size:13px;margin:4px 2px 0}
+/* stock */
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sum div{background:var(--g1);border-radius:18px;padding:13px;min-width:0}
+.sum small{color:var(--mut);font-size:12.5px}
+.sum b{display:block;font-size:20px;margin-top:4px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:6px;border-radius:4px;background:var(--g2);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:4px}
+.qty{font-size:19px;font-weight:800}
+.hist .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}
+.hist .ic.s{background:#fde1e4;color:var(--red)}.hist .ic.r{background:#dff5e8;color:#16794a}.hist .ic.a{background:#fff1d6;color:#a86400}
+label.f{display:block;font-size:13px;color:var(--mut);margin:12px 2px 6px;font-weight:600}
+.fld{width:100%;height:50px;border:1.5px solid var(--g2);border-radius:14px;padding:0 14px;font-size:16px;background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none}
+textarea.fld{height:84px;padding:12px 14px;resize:vertical}
+.fld:focus{border-color:var(--red);outline:0}
+select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%238a8a8e' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fwrap{display:flex;gap:8px}.fwrap .fld{flex:1}
+.hint{font-size:13px;color:var(--mut);margin:10px 2px 0}
+.hint.ok{color:var(--ok);font-weight:600}
+.err{color:var(--red);font-size:14px;margin-top:10px;font-weight:600}
+.photo{display:flex;gap:12px;align-items:center}
+.photo .th{width:84px;height:84px;border-radius:18px}
+/* tabs */
+.tabs{position:absolute;left:0;right:0;bottom:0;min-height:72px;padding:8px 6px calc(env(safe-area-inset-bottom) + 8px);background:rgba(255,255,255,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid #ececf0;display:flex;z-index:20}
+.tab{flex:1;border:0;background:none;color:#9a9aa1;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;padding-top:4px}
+.tab.on{color:var(--red)}
+.tab .bd{position:absolute;top:0;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;border:2px solid #fff;box-sizing:content-box}
+/* sheets / overlays */
+.sheetwrap{position:absolute;inset:0;z-index:30}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.38);animation:fade .2s}
+.panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 30px);max-height:92%;overflow-y:auto;animation:up .3s cubic-bezier(.2,.8,.2,1);scrollbar-width:none}
+.panel h2{margin:4px 0 4px;font-size:23px;letter-spacing:-.4px}
+.panel .sub{color:var(--mut);font-size:14px;margin:0 0 6px}
+.grab{width:40px;height:5px;border-radius:3px;background:#d8d8dc;margin:0 auto 14px}
+.panel .btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:20px}
+.panel .link{display:block;text-align:center;color:var(--red);font-weight:700;margin-top:16px;font-size:15px;border:0;background:none;width:100%}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(60%);opacity:0}}
+.overlay{position:absolute;inset:0;z-index:40;display:flex}
+.success{flex:1;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px 40px;text-align:center;animation:fade .25s;overflow-y:auto}
+.checkc{width:116px;height:116px;border-radius:50%;background:#e6f7ee;display:grid;place-items:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1);flex:none}
+.checkc svg{width:60px;height:60px}
+.checkc path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .25s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.success h2{font-size:27px;margin:22px 0 6px;letter-spacing:-.5px}
+.success .am{font-size:40px;font-weight:800;color:var(--red);letter-spacing:-1px;margin:4px 0 20px}
+.receipt{width:100%;background:var(--g1);border-radius:20px;padding:6px 16px;margin-bottom:22px;text-align:left}
+.receipt div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:15px;border-bottom:1px dashed #d4d4d9}
+.receipt div:last-child{border:0}
+.receipt span{color:var(--mut)}
+.success .btn{margin-bottom:10px}
+.scanner{flex:1;background:#0b0b0d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;animation:fade .2s}
+.vf{position:relative;width:300px;max-width:86vw;height:200px;margin:22px 0 18px;border-radius:20px;background:#151518;overflow:hidden}
+.vf video{width:100%;height:100%;object-fit:cover;display:block}
+.vf .c{position:absolute;width:34px;height:34px;border:4px solid #fff;border-radius:6px}
+.vf .c1{top:0;left:0;border-right:0;border-bottom:0}.vf .c2{top:0;right:0;border-left:0;border-bottom:0}.vf .c3{bottom:0;left:0;border-right:0;border-top:0}.vf .c4{bottom:0;right:0;border-left:0;border-top:0}
+.vf s{position:absolute;left:12px;right:12px;height:3px;background:#ff3347;box-shadow:0 0 14px 3px rgba(255,51,71,.8);animation:scan 1.3s ease-in-out infinite alternate}
+@keyframes scan{from{top:18px}to{top:176px}}
+.scanner .fld{max-width:300px;background:#1e1e22;border-color:#333;color:#fff;margin-bottom:12px}
+.toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translate(-50%,-30px);background:rgba(28,28,30,.94);color:#fff;font-size:14px;font-weight:600;padding:11px 18px;border-radius:22px;z-index:80;opacity:0;pointer-events:none;transition:.28s;max-width:92%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.loader{position:absolute;top:0;left:0;height:3px;background:var(--red);width:100%;animation:ld 1s infinite;z-index:90}
 @keyframes ld{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:8px;z-index:200;font-size:13px}
-.cat{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-.cat:first-child{border-top:0}
-.chip{display:inline-block;background:#eef1f6;border-radius:20px;padding:2px 8px;margin:2px;font-size:12px}
+/* login */
+.login{position:absolute;inset:0;background:linear-gradient(170deg,#EE3B50 0%,var(--brand) 45%,#B81B30 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;color:#fff;overflow-y:auto}
+.login .em{width:170px;height:auto;margin-bottom:14px}
+.login .wm{font-size:38px;font-weight:600;letter-spacing:2px;line-height:1}
+.login .tg{font-size:13px;letter-spacing:4.5px;margin:8px 0 34px;opacity:.95}
+.login form{width:100%;max-width:360px;background:#fff;color:var(--ink);border-radius:26px;padding:20px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.login h2{margin:0 0 2px;font-size:22px}
+.wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);background:#fff}
+.who{display:flex;align-items:center;gap:10px}
+.role{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--redl);color:var(--red)}
 </style>
 </head>
 <body>
+<div id="app">
+<div class="wait" id="wait">Жүктелуде…</div>
 <div class="loader hidden" id="loader"></div>
-<header>
-  <h1>🧼 МЫЛЬНИЦА · Қойма</h1>
-  <nav id="nav" class="hidden">
-    <button data-tab="dash" class="on">Басты</button>
-    <button data-tab="products">Тауарлар</button>
-    <button data-tab="stock">Қойма</button>
-    <button data-tab="cats">Категориялар</button>
-  </nav>
-  <span class="who" id="who"></span>
-  <button class="btn-light sm hidden" id="logoutBtn">Шығу</button>
-</header>
-
-<main>
-<section class="card hidden" id="loginBox" style="max-width:380px;margin:40px auto">
-  <h2>Жүйеге кіру</h2>
-  <form id="loginForm">
-    <label>Почта</label><input id="email" type="email" autocomplete="username" required>
-    <label>Пароль</label><input id="password" type="password" autocomplete="current-password" required>
-    <div style="margin-top:14px"><button class="btn" type="submit" style="width:100%">Кіру</button></div>
-    <div class="msg err" id="loginMsg"></div>
-  </form>
-</section>
-
-<section class="card hidden" id="denyBox"><h2>Рұқсат жоқ</h2><p>Бұл аккаунт белсенді админ емес.</p></section>
-
-<!-- БАСТЫ -->
-<section class="hidden" id="tab-dash">
-  <div class="grid" id="stats" style="margin-bottom:14px"></div>
-  <div class="card"><h2>⚠️ Аз қалған тауарлар</h2><div class="tw"><table id="lowTbl"></table></div></div>
-  <div class="grid2" style="gap:14px">
-    <div class="card"><h2>Соңғы қосылғандар</h2><div class="tw"><table id="newTbl"></table></div></div>
-    <div class="card"><h2>Соңғы өзгертілгендер</h2><div class="tw"><table id="updTbl"></table></div></div>
-  </div>
-</section>
-
-<!-- ТАУАРЛАР -->
-<section class="hidden" id="tab-products">
-  <div class="card">
-    <div class="bar">
-      <input id="pSearch" placeholder="Іздеу: атауы, артикул, штрих-код, бренд">
-      <select id="pCat"><option value="">Барлық категория</option></select>
-      <select id="pSub"><option value="">Барлық ішкі категория</option></select>
-      <button class="btn" id="addProductBtn">+ Тауар қосу</button>
-    </div>
-    <div class="tw"><table id="pTbl"></table></div>
-  </div>
-</section>
-
-<!-- ҚОЙМА -->
-<section class="hidden" id="tab-stock">
-  <div class="card">
-    <h2>Кіріс / шығыс тіркеу</h2>
-    <form id="mvForm">
-      <div class="grid2">
-        <div><label>Тауар</label><select id="mvProduct" required></select></div>
-        <div><label>Операция</label><select id="mvType"><option value="in">Кіріс (келді)</option><option value="out">Шығыс (кетті / сатылды)</option></select></div>
-        <div><label>Саны</label><input id="mvQty" type="number" min="1" step="1" required></div>
-        <div><label>Ескертпе</label><input id="mvNote" placeholder="мысалы: жеткізуші, сатылым"></div>
-      </div>
-      <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="mvBtn">Тіркеу</button><span class="muted" id="mvCur"></span></div>
-      <div class="msg" id="mvMsg"></div>
-    </form>
-  </div>
-  <div class="card">
-    <h2>Қалдықтар</h2>
-    <div class="bar"><input id="sSearch" placeholder="Іздеу"><select id="sFilter"><option value="">Барлығы</option><option value="low">Тек аз қалғандар</option></select></div>
-    <div class="tw"><table id="sTbl"></table></div>
-  </div>
-  <div class="card">
-    <h2>Қозғалыс тарихы <span class="muted" style="font-weight:400">(соңғы 200)</span></h2>
-    <div class="tw"><table id="mvTbl"></table></div>
-  </div>
-</section>
-
-<!-- КАТЕГОРИЯЛАР -->
-<section class="hidden" id="tab-cats">
-  <div class="card">
-    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">Категориялар</h2><button class="btn" id="addCatBtn">+ Категория қосу</button></div>
-    <div id="catList"></div>
-  </div>
-</section>
-</main>
-
-<!-- ТАУАР ФОРМАСЫ -->
-<div class="modal hidden" id="pModal"><div class="card">
-  <div class="row" style="justify-content:space-between"><h2 id="pTitle" style="margin:0">Тауар</h2><button class="btn-light sm" data-close="pModal">✕</button></div>
-  <form id="pForm">
-    <div class="grid2">
-      <div style="grid-column:1/-1"><label>Тауар атауы *</label><input id="fName" required></div>
-      <div><label>Артикул</label><input id="fSku"></div>
-      <div><label>Штрих-код</label><input id="fBarcode"></div>
-      <div><label>Категория</label><select id="fCat"></select></div>
-      <div><label>Ішкі категория</label><select id="fSub"></select></div>
-      <div><label>Бренд</label><input id="fBrand"></div>
-      <div><label>Аз қалды деп белгілеу шегі</label><input id="fMin" type="number" min="0" step="1" value="3"></div>
-      <div><label>Сатып алу бағасы (₸)</label><input id="fBuy" type="number" min="0" step="1"></div>
-      <div><label>Сату бағасы (₸) *</label><input id="fSell" type="number" min="0" step="1" required></div>
-      <div><label>Жеңілдік бағасы (₸)</label><input id="fSale" type="number" min="0" step="1" placeholder="бос болса — жоқ"></div>
-      <div id="fQtyWrap"><label>Қоймадағы бастапқы саны</label><input id="fQty" type="number" min="0" step="1" value="0"></div>
-      <div style="grid-column:1/-1"><label>Сипаттама</label><textarea id="fDesc"></textarea></div>
-      <div style="grid-column:1/-1"><label>Сурет</label>
-        <div class="row"><img id="fImgPrev" class="imgprev" alt=""><div><input id="fImg" type="file" accept="image/*"><button type="button" class="btn-light sm" id="fImgDel" style="margin-top:6px">Суретті алып тастау</button></div></div>
-      </div>
-    </div>
-    <div class="muted" id="fProfit" style="margin-top:10px"></div>
-    <div class="muted" id="fQtyNote" style="margin-top:6px"></div>
-    <div class="row" style="margin-top:14px"><button class="btn" type="submit" id="pSave">Сақтау</button><button type="button" class="btn-light" data-close="pModal">Бас тарту</button></div>
-    <div class="msg" id="pMsg"></div>
-  </form>
-  <div id="pHistory" style="margin-top:16px"></div>
-</div></div>
-
-<!-- КАТЕГОРИЯ ФОРМАСЫ -->
-<div class="modal hidden" id="cModal"><div class="card">
-  <div class="row" style="justify-content:space-between"><h2 id="cTitle" style="margin:0">Категория</h2><button class="btn-light sm" data-close="cModal">✕</button></div>
-  <form id="cForm">
-    <label>Атауы *</label><input id="cName" required>
-    <label>Ішкі категориялар (әрқайсысы жаңа жолдан)</label><textarea id="cSubs" placeholder="Шампуньдер&#10;Кремдер"></textarea>
-    <label>Сурет</label>
-    <div class="row"><img id="cImgPrev" class="imgprev" alt=""><div><input id="cImg" type="file" accept="image/*"><button type="button" class="btn-light sm" id="cImgDel" style="margin-top:6px">Суретті алып тастау</button></div></div>
-    <div class="row" style="margin-top:14px"><button class="btn" type="submit" id="cSave">Сақтау</button><button type="button" class="btn-light" data-close="cModal">Бас тарту</button></div>
-    <div class="msg" id="cMsg"></div>
-  </form>
-</div></div>
-
+<!-- КІРУ -->
+<div class="login hidden" id="login">
+<img class="em lg" alt="">
+<div class="wm">МЫЛЬНИЦА</div>
+<div class="tg">хозяйственные товары</div>
+<form id="loginForm">
+<h2>Жүйеге кіру</h2>
+<label class="f">Почта</label><input class="fld" id="email" type="email" autocomplete="username" required>
+<label class="f">Пароль</label><input class="fld" id="password" type="password" autocomplete="current-password" required>
+<div class="err" id="loginErr"></div>
+<button class="btn" style="margin-top:16px" type="submit" id="loginBtn">Кіру</button>
+<button class="link" type="button" id="forgotBtn" style="display:block;width:100%;border:0;background:none;color:var(--red);font-weight:700;margin-top:14px;font-size:14px">Парольді ұмыттыңыз ба?</button>
+</form>
+</div>
+<div class="login hidden" id="deny">
+<img class="em lg" alt="">
+<form onsubmit="return false"><h2>Рұқсат жоқ</h2><p class="sub" style="color:var(--mut)">Бұл аккаунтқа жүйеге кіруге рұқсат берілмеген немесе ол өшірілген. Админге хабарласыңыз.</p><button class="btn sec" type="button" data-act="logout">Шығу</button></form>
+</div>
+<div id="main" class="hidden">
+<div class="screen" id="screen"></div>
+<div id="cobarSlot"></div>
+<nav class="tabs" id="tabs"></nav>
+</div>
+<div id="sheet"></div>
+<div id="overlay"></div>
+<div class="toast" id="toast"></div>
+</div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp, query, orderBy, limit, where, getDocs, runTransaction, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp, query, orderBy, limit, where, runTransaction, writeBatch, increment, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = {
-  apiKey: "AIzaSyDfE4xpzLWnJczM7oZchLuHk6fIQp6uLi8",
-  authDomain: "mylnitsastock.firebaseapp.com",
-  projectId: "mylnitsastock",
-  storageBucket: "mylnitsastock.firebasestorage.app",
-  messagingSenderId: "624784015807",
-  appId: "1:624784015807:web:4bd307ba7f25955bb5a10a"
+apiKey: "AIzaSyDfE4xpzLWnJczM7oZchLuHk6fIQp6uLi8",
+authDomain: "mylnitsastock.firebaseapp.com",
+projectId: "mylnitsastock",
+storageBucket: "mylnitsastock.firebasestorage.app",
+messagingSenderId: "624784015807",
+appId: "1:624784015807:web:4bd307ba7f25955bb5a10a"
 };
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
-// ---------- көмекші ----------
+/* ================= көмекшілер ================= */
 const $ = (id) => document.getElementById(id);
-const show = (el, yes) => (typeof el === "string" ? $(el) : el).classList.toggle("hidden", !yes);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const show = (id, on) => $(id).classList.toggle("hidden", !on);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = (v) => (v === "" || v == null || isNaN(Number(v)) ? null : Number(v));
-const money = (n) => (n == null ? "—" : Number(n).toLocaleString("ru-RU") + " ₸");
-const dt = (t) => { const d = t?.toDate ? t.toDate() : null; return d ? d.toLocaleString("ru-RU", {day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"}) : "—"; };
-const newId = (col) => doc(collection(db, col)).id;
+const fmt = (n) => Math.round(Number(n) || 0).toLocaleString("ru-RU").replace(/,/g, " ") + " ₸";
+const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAACZBAMAAADjgKozAAAAMFBMVEXs4mns4mns4mns4mns4mns4mns4mns4mkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8DBkhAAAAEHRSTlMA+dUpspBMbwAAAAAAAAAAci6W2AAADaNJREFUeNrtXPtTVOcZfs5+e6mgcr5ll2SSqqyOSRONnA0CI9DCFsU2lwpqk2li6xox0zHtSKLpH5FpZjITpzOtZcTGpJOMJNpc2ngZcDTEC4SjRmOTCptakcCih6AIC2dPfzj3s+dwW1x+8fyyfns45/ney/e+z/t+3wrcu+5d9657FwDfL3fOCi6J0MCUH3LNALCLh1g/G8AFAPjZAE4CiM0G8HkA+bNiYxZM/qy4dd3i6tlZx+RF7l4wu3elXEwazxZC5KfvkNN+snhV1/Do6ouZT4URSimla6cddab5nLdU1vKZ6gwDv6Rat01OiCXRzDiXL0uX/TsAiFz7OiMSb9f/ORoFQGIDGfFqcn1YH/TdBKS6+V9lQtWeuYaBuy9zzvVr42Asmjngm6ZRLGORi9wZNg5Hb2ZKYiKYho9lTNUMKGsYxTKWnXxPM8g/IKTl1dOysfu+oa++fjynRx6x30sZS4vsWHVr14KHYgDAVLu7M7acfrrIs1U6M7iaBRB4Kydzqv6ys93zUKz7+/XSSHZ238BQxoC9wLWl83uGvq267rlU3nc7Yza+bxj4tuwS7nQsKfPw7M1MAUvhHkDqe5YHur/oQfHljDlXPgDEbymFC5s5euueBwDehXEBAIlnLju5WABILKxiAfgzSPYSNQCA422rWeCJTFYSCgUJfl2y0PVuRvn8y5RSSmlNxmsn3wMCAJCnGjNM6EfyWAAQr2a6hMHpYBWL3DX9s1HiFt9rfczoxd2len8i5yLBrdPB3VGTrsCEBqbeBPeup5Xp6sTjlfifVHZMrc+XfQo/mihHuyeR9s98s4Z15SuD/nabTg/ZSjsBVz7QCenGYWEGQqY32/IFXZw7t8EC+0p7ikoqDqYpsZhSKLaDeeY9U9gu+2uGQqZ0tNrU/+lApmK1dHaDrucn+buTJOyZ3HGtC7C55e5kJzHf/utW1cDNGU6LcUXk7cI4BPguqBrSCVlgJwIipA3sNPUBa6PNHB74tNNIwmHu0m9PWRptpvDQmTZwn8/hRnc/QJx6AeR22qp2nNkNAL93ujkvfa8ecyrJxCiIY0B+LH1g0ZGCxOB28t1JdKAm5ihZTm+/cbvA6Zb3ygwEEMftDgmLnG6Vz0TkGnPStbjVabEy89Kng4W/WPS5070HLznd6a+73ZMOAymu6PpinMYKM05HLze04vXpAZO6+R1XJkOeHN/sL5zbzk8RuHBlvyYqXRL6Zmq5PrhO4WDjYTN2CtZFpUvCx9pRO7VkX9BC6vrbBQU7FD7MTwKY1H3TJai6CofkZ6YMDKC4ol19EV1ig20GLv7J+7KGGXZxrq6l6QADpNCIvbDBGbh4oawfxl+46Fi74YYCzEzQl1bvF2jzJIWRK4qzMP7CRf0NdsDeHWrPPVBm4RUKcDCiWs52ARXO7eQtwABQHNaeYop+2JASQLbFW9WkfqfvN6dM73xEjvk/OHLp4QVOgaE4eaQjLP/d/aYUca3931HVZtcuP33RHDLJrgO6LFL//qhT5+Mz+wDKrPm03VEXL3ygv/rIWs5YwpB1DQDoYgpIQudNiCc5h+WX+KzM7s7K95wZ3soDAFMYFpi+DgE4E4g2asBkXTMQqD18VI4eVUeFfsfkkWh9IPX9eb0O+q98Db5+IK+84QiAknCHgPjJna8rqiY7moHi7NcUUdr3dHOIO5bjI5FURf/cTgvFr27s2wtSKqB4juxTp9+vDgP9+3YqzrX1HaDosMFrxOvBYb58o5ZhFOeaIy+Mi3lWahn8WP4M9ejOReoutnYNu2+//C/kndbe3f7f7V3D0vkXT8EFbGsCig5bpZLa9txaa+tjiRSRS204SMWBmwDg2Qv3HGMS/2ON7Awu+I4C6LJA7GcB9J/56A92yG9bQVLLiZKyDgAUeAqMuZz0HQRT0Qi4gDCA+EecnVTinodtls+IpbOyKoVcFPXyQGBbLkZbEDZNi5QKCDcBcGHk0DNhQLxjkYpFXhUL9N62Ufe3ZhwryRV9cQFkTfZrPCS4zd3OHTzyjikBRPzz8Y0ses3nDEdqMHYgGAHiNiHjgmmUsjVwvVRAYN17PCSAed6kaN3kLlmjeSz+bn76TRCcObSRRfxO6vIxkfxHrbd7eQSyGwCsAAJvmG7pJlcCxekq+ViF0VACIO4JsOittkaMBDcBeXer4Y0xO7xHN7kaofZySsVrSVxnAyza+PGKZsKnfE2ebFSYd6DRIrD7mIVXiwMYsND1JBTk1DR8zj6jq5rZ3Kg2YM1m8LWgLIXQf8mKpsanqE7/bBVsT2JqJY62nHcpsgdf1zRgrvieg/tgCnCiEp9bSxTFCpUp5J/Y9JVLypUkT7Iczml4DQIbSph3kKi3bfeInyjzjq+JWuZk6FVs61X7bAW8Q0diuUBiNsAjlfjENMEkZ8lHUtvJrRY7aIatOyAoq0xzH0AwJ9cc5PB2RduHiHP2nrtP/b7/gw3GfqouVF0TkFubD8CgTRIzHUL28MyPbatFiZUGjSqUtGmIgwDA1LGQmjdodmBWa3OrawKK5zawMpoDef4dPI22wCLFAGdUoS5zBwsAR/I4SM07VXV4/sLJp7rhOwYUfSpLZ9AmMana14hfOdTHX7LmBqI+dzGiUL0IpH1RxaMewVU94xQdls1t1CZjcsLn4X7DAThRY1xR54zc7W0AEofEoQhEhW4wAs7LOtnMI08lEkZtJo1+QpqxzLEj8CfjijoPw77hiLKQxEOVGKsCBIDwyjayt1nJOCQGPGIKBIY2e1gwH01yWTL8Jw5V1ZuKYcWPOXREAWA+gBMAg02CIfcZbbUCC/TBAvh55x7I/7SuLODCoN3fJU5CagUvt7IuyAKruU+Au9EU01hDmGaeGKf5ctaQoySTzIlK1dlGtyAeZeRsOMIBywUmSwuk880BI98Qpj1vjNf1GdBXlMiKFrqj2Gg3K51Qs2E+pBwEeM04po5ejBEMYXrVuO2mc6weDfOT9u2uRAQDnKKOtyDyWrJPmkkB4fXAtVywMjMLsBjREERIUXNP86rGfcUuJdMS4wqSjKQAIII+zEHOBA22t9mxGs03jP5vyNaJGvCK30isgd1y5pUg6S83h2lb4BE9iLSYq7/jehbereWQRL5BvUkz4SjAmH2Ytm8p7taCyAVcNXNabR5JVsu0LDy8jsSaW8eqq3kPppD+VODRSvxTddJbZu7HGNSumi/fEKssTEfQyEmqa9k1UT9EX1Rhz6KZhCUNccxlk8PMTIfwjNILITkomET3VuKkVsV+YtRhg5NoecfoToKJ6bg0pw7zTP8kgMVBNW5yJhlEAzNIapsOBigSc/EmE1MtTLv5yfSrO9S4eRxfmY8pVNrmHX3dMuaA+ajGpp+bVKNcHMBNTvZj0ewshoWTb9exNwJ7ebXC2m5mAON06M8p5CvJmn6qZmAGnP1WgbExvxykUS3bl01ya0CMyCKLNSbCa2IGNptCpvSLHDVTbbIeTh5nT2I/Kw3Jq+aGqX68BZvzKZrSK4yK0IKkt9nI8CcATtTKju0y1VMGj+JS6hwAvDHEakFyk8D0T34XZjcrtcrZ4DNTBOFSF5FhNZFGY4tllcrxKD954EREFnk3xuoNe24SZ7O9rB2zFgyl3Ha1TNospOSlcfed9ssiJzljh4LaHNOPadFqGfTfMHgaFcN6m621+QTAiQj66gFxEKO6yH9Dd0oNrpu1QndqUg4iG/YlgSmd2uaNN0SDAEiI3qcbjgbV6WqHiCLqz2FJiGqR/QVK5WreQ+lDmNoWXyIXY1WASJHYoLMfdWvVZSgIdRM36icl5O4WKTdU6ZPdW+zgcI4DznE4zunepS3aq9b4vEx7FXlCgNz12cHbr+FxgcVBiEPyxx3duy5YkiGjvWCRxnu2tCDvIAAU7TVW6ZPeTW2LIl4PtEXRqyr7LXxvqTKSKnv0tqgkuugYyCoA8MbBPIlpXL4QDXCAL0T9UYsDeVWXc1NF+Y+rjucNUboBAEit6mJT3T8eiUAcAkZyIX3MqVzrhJkGrVBD9SIlJ5AyAcEmANjRorRLp75xva8SfRuAti0YU8x8QtW1GrYLlLDtaZEDFNnBI5ClGJiswjQvX4j66wFvhNJqVY9yPKlVdK5+vqzovo7SQBQASkLUXzPtrfqRKkj7o0i0spBPcCVqlBCaLydkovA7X6OcE3Y1gdnUCMCXJSB8ENO+yHpKgxxQRKl/pxyK/PWyL1XKThZUBA8q8sqO5Y1Q+jCQ3n8RQJdywAsqckTWqZsukYNoHgAUUVoJkF1UMYlXeSqdyxeidCkH8oqC7Ka0HoBHRpTxvREa4Ay4vgilwSjSvIpClC6Ngqyn1P8MQCI0yGn5YgutBPAKpTXwrldxS0Kqh6V1DuRsgEX8o53ioQiko9UQBzE2pOULARywci/yDpaUNQNFvQB29QppnHC3yux/liPrKaVrOdRS/wZ1HUX8HIpC1L/11ZCsEFnwQHRGfgvTvTQ5jCuede/+LIZrntqm4HDsWb708v2X4U2OdvqIgGLx/WEwkQMgdfM+BwKrG2foVwMlWTzAFC2a3wAwq+c3wf2g+4r/CjxzvUIpD7ACkFvRgJLsDoAp+o6fqV//XOteGwOufTcnpwfozLoznPTMuTE6BE5gCnkAw0CgfG/Jqv/EAGb1P3om887/A/SGW1cKvAbsAAAAAElFTkSuQmCC";
+document.querySelectorAll("img.lg").forEach((i) => (i.src = LOGO));
+const MON = ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+const MONC = ["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"];
+const DOW = ["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"];
+const DOWS = ["Жс","Дс","Сс","Ср","Бс","Жм","Сб"];
+const pad = (n) => String(n).padStart(2, "0");
+const dayKey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const hhmm = (d) => pad(d.getHours()) + ":" + pad(d.getMinutes());
+const tsDate = (t) => (t?.toDate ? t.toDate() : t instanceof Date ? t : null);
+const newId = (c) => doc(collection(db, c)).id;
+const PAY = { cash: "Қолма-қол", card: "Карта", kaspi: "Kaspi" };
+const errText = (e) => (e?.code === "permission-denied" ? "Рұқсат жоқ." : e?.code === "unavailable" ? "Интернет байланысы жоқ." : e?.message || String(e));
 let busy = 0;
-const loading = (on) => { busy += on ? 1 : -1; show("loader", busy > 0); };
-const toast = (t) => { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); };
-const errText = (e) => (e?.code === "permission-denied" ? "Рұқсат жоқ (тек белсенді админ өзгерте алады)." : e?.code === "unavailable" ? "Интернет байланысы жоқ." : "Қате шықты: " + (e?.message || e));
-const price = (p) => (p.salePrice != null && p.salePrice > 0 ? p.salePrice : p.sellPrice);
-const profit = (p) => (p.buyPrice == null || price(p) == null ? null : price(p) - p.buyPrice);
-const isLow = (p) => Number(p.qty || 0) <= Number(p.minQty ?? 3);
-
-// Суретті кішірейту (Storage орнына Firestore-та сақталады)
+const loading = (on) => { busy = Math.max(0, busy + (on ? 1 : -1)); show("loader", busy > 0); };
+let toastT;
+const toast = (t) => { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2400); };
+const store = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const I = {
+home: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+sale: "M6 2h12v20l-3-2-3 2-3-2-3 2z M9 7h6 M9 11h6 M9 15h4",
+box: "M21 8l-9-5-9 5v8l9 5 9-5z M3 8l9 5 9-5 M12 13v8",
+wh: "M3 21V9l9-5 9 5v12 M7 21v-7h10v7 M7 17h10",
+chart: "M3 3v18h18 M7 15l4-4 3 3 5-6",
+search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M21 21l-4.3-4.3",
+scan: "M4 8V5a1 1 0 0 1 1-1h3 M16 4h3a1 1 0 0 1 1 1v3 M20 16v3a1 1 0 0 1-1 1h-3 M8 20H5a1 1 0 0 1-1-1v-3 M7 12h10",
+plus: "M12 5v14 M5 12h14", minus: "M5 12h14",
+edit: "M4 20h4L19 9l-4-4L4 16z M14 6l4 4",
+check: "M5 13l4 4L19 7", x: "M6 6l12 12 M18 6L6 18",
+trash: "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13",
+eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+eyeoff: "M3 3l18 18 M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.3 4.2 M6.6 6.6A16.6 16.6 0 0 0 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1 M9.9 9.9a3 3 0 0 0 4.2 4.2",
+down: "M12 4v12 M6 12l6 6 6-6 M4 21h16",
+up: "M12 20V8 M6 12l6-6 6 6",
+cart: "M3 4h2l2.4 11h10.2L20 7H6.2 M9 20a1 1 0 1 0 0-.01 M17 20a1 1 0 1 0 0-.01",
+user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-6 8-6s8 2 8 6",
+logout: "M15 4h4v16h-4 M10 8l-4 4 4 4 M6 12h11",
+tag: "M3 12V4h8l10 10-8 8z M7.5 8.5h.01",
+adj: "M4 8h10 M18 8h2 M4 16h2 M10 16h10 M16 6v4 M8 14v4"
+};
+const ic = (n, s = 24, w = 1.9) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${I[n]}"/></svg>`;
+const COLORS = ["#E86A7A", "#F2A65A", "#7DB5E8", "#9C8CE0", "#5CC29A", "#E88FC4", "#E0B84F", "#6FC4C9"];
+const colorOf = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+const thumb = (p) => p?.image ? `<img src="${p.image}" alt="">` : `<div class="ph-ic" style="background:linear-gradient(145deg,${colorOf(p?.name || "?")},${colorOf((p?.name || "?") + "x")})">${esc((p?.name || "?").trim().charAt(0).toUpperCase())}</div>`;
+const price = (p) => (p.salePrice != null && p.salePrice > 0 ? p.salePrice : p.sellPrice || 0);
+const minQ = (p) => Number(p.minQty ?? 3);
+const statusOf = (p) => { const q = Number(p.qty || 0); return q <= 0 ? ["bad", "Бітті"] : q <= minQ(p) ? ["warn", "Аз қалды"] : null; };
 function shrinkImage(file, max = 500, quality = 0.75) {
-  return new Promise((res, rej) => {
-    const r = new FileReader();
-    r.onerror = rej;
-    r.onload = () => { const img = new Image(); img.onerror = () => rej(new Error("Сурет оқылмады")); img.onload = () => {
-      const k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-      res(c.toDataURL("image/jpeg", quality)); }; img.src = r.result; };
-    r.readAsDataURL(file);
-  });
-}
-
-// ---------- күй ----------
-let products = [], cats = [], moves = [], subs = [];
-const me = { uid: null, email: "" };
-
-// ---------- кіру ----------
-$("loginForm").onsubmit = async (e) => {
-  e.preventDefault(); $("loginMsg").textContent = ""; loading(true);
-  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value); }
-  catch { $("loginMsg").textContent = "Почта немесе пароль қате."; }
-  finally { loading(false); }
-};
-$("logoutBtn").onclick = () => signOut(auth);
-
-onAuthStateChanged(auth, async (user) => {
-  subs.forEach((u) => u()); subs = [];
-  ["loginBox","denyBox","nav","logoutBtn"].forEach((x) => show(x, false));
-  document.querySelectorAll("main > section[id^=tab-]").forEach((s) => show(s, false));
-  $("who").textContent = user ? user.email : "";
-  if (!user) { show("loginBox", true); return; }
-  me.uid = user.uid; me.email = user.email || "";
-  show("logoutBtn", true);
-  loading(true);
-  let ok = false;
-  try { const s = await getDoc(doc(db, "Users", user.uid)); const d = s.exists() ? s.data() : {}; ok = d.role === "admin" && d.active === true; } catch {}
-  loading(false);
-  if (!ok) { show("denyBox", true); return; }
-  show("nav", true); openTab("dash");
-  subs.push(onSnapshot(query(collection(db, "products"), orderBy("name")), (s) => { products = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAll(); }, (e) => toast(errText(e))));
-  subs.push(onSnapshot(query(collection(db, "categories"), orderBy("name")), (s) => { cats = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderAll(); }, (e) => toast(errText(e))));
-  subs.push(onSnapshot(query(collection(db, "stockMovements"), orderBy("createdAt", "desc"), limit(200)), (s) => { moves = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderMoves(); }, (e) => toast(errText(e))));
+return new Promise((res, rej) => {
+const r = new FileReader(); r.onerror = rej;
+r.onload = () => { const img = new Image(); img.onerror = () => rej(new Error("Сурет ашылмады")); img.onload = () => {
+const k = Math.min(1, max / Math.max(img.width, img.height));
+const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+res(c.toDataURL("image/jpeg", quality)); }; img.src = r.result; };
+r.readAsDataURL(file);
 });
-
-// ---------- бөлімдер ----------
-function openTab(t) {
-  document.querySelectorAll("#nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
-  document.querySelectorAll("main > section[id^=tab-]").forEach((s) => show(s, s.id === "tab-" + t));
 }
-$("nav").onclick = (e) => { const b = e.target.closest("button"); if (b) openTab(b.dataset.tab); };
-document.querySelectorAll("[data-close]").forEach((b) => (b.onclick = () => show(b.dataset.close, false)));
-
-function renderAll() { renderDash(); fillCatSelects(); renderProducts(); renderStock(); renderCats(); fillMvProducts(); }
-const catName = (id) => cats.find((c) => c.id === id)?.name || "";
-
-// ---------- басты ----------
-function renderDash() {
-  const totalQty = products.reduce((s, p) => s + Number(p.qty || 0), 0);
-  const costVal = products.reduce((s, p) => s + Number(p.qty || 0) * Number(p.buyPrice || 0), 0);
-  const sellVal = products.reduce((s, p) => s + Number(p.qty || 0) * Number(price(p) || 0), 0);
-  const low = products.filter(isLow);
-  const st = [["Тауар түрі", products.length], ["Қоймадағы жалпы қалдық", totalQty.toLocaleString("ru-RU") + " дана"], ["Аз қалған тауарлар", low.length], ["Жалпы құны (сатып алу)", money(costVal)], ["Жалпы құны (сату)", money(sellVal)], ["Күтілетін пайда", money(sellVal - costVal)]];
-  $("stats").innerHTML = st.map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
-  const mini = (list, col) => list.length ? `<tr><th>Тауар</th><th>Қалдық</th><th>${col}</th></tr>` + list.map((p) => `<tr><td class="wrap">${esc(p.name)}</td><td class="${isLow(p) ? "low" : ""}">${p.qty ?? 0}</td><td class="muted">${col === "Шегі" ? (p.minQty ?? 3) : dt(col === "Қосылды" ? p.createdAt : p.updatedAt)}</td></tr>`).join("") : `<tr><td class="muted">Әзірге жоқ</td></tr>`;
-  $("lowTbl").innerHTML = mini(low, "Шегі");
-  const by = (f) => [...products].filter((p) => p[f]?.toMillis).sort((a, b) => b[f].toMillis() - a[f].toMillis()).slice(0, 6);
-  $("newTbl").innerHTML = mini(by("createdAt"), "Қосылды");
-  $("updTbl").innerHTML = mini(by("updatedAt"), "Өзгертілді");
-}
-
-// ---------- категория таңдау ----------
-function fillCatSelects() {
-  const opts = (first) => `<option value="">${first}</option>` + cats.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
-  const keep = (sel, html) => { const v = $(sel).value; $(sel).innerHTML = html; $(sel).value = v; };
-  keep("pCat", opts("Барлық категория"));
-  keep("fCat", opts("— таңдалмаған —"));
-  fillSubs("pCat", "pSub", "Барлық ішкі категория");
-  fillSubs("fCat", "fSub", "— таңдалмаған —");
-}
-function fillSubs(catSel, subSel, first) {
-  const c = cats.find((x) => x.id === $(catSel).value); const v = $(subSel).value;
-  $(subSel).innerHTML = `<option value="">${first}</option>` + (c?.subcategories || []).map((s) => `<option>${esc(s)}</option>`).join("");
-  $(subSel).value = v;
-}
-$("pCat").onchange = () => { $("pSub").value = ""; fillSubs("pCat", "pSub", "Барлық ішкі категория"); renderProducts(); };
-$("pSub").onchange = renderProducts;
-$("pSearch").oninput = renderProducts;
-$("fCat").onchange = () => { $("fSub").value = ""; fillSubs("fCat", "fSub", "— таңдалмаған —"); };
-
-// ---------- тауарлар ----------
-function renderProducts() {
-  const q = $("pSearch").value.trim().toLowerCase(), c = $("pCat").value, sc = $("pSub").value;
-  const list = products.filter((p) => (!c || p.categoryId === c) && (!sc || p.subcategory === sc) &&
-    (!q || [p.name, p.sku, p.barcode, p.brand].some((x) => String(x || "").toLowerCase().includes(q))));
-  $("pTbl").innerHTML = `<tr><th></th><th>Атауы</th><th>Артикул</th><th>Категория</th><th>Бренд</th><th class="right">Сатып алу</th><th class="right">Сату</th><th class="right">Жеңілдік</th><th class="right">Пайда</th><th class="right">Қалдық</th><th></th></tr>` +
-    (list.length ? list.map((p) => `<tr>
-      <td>${p.image ? `<img class="thumb" src="${p.image}" alt="">` : `<div class="thumb"></div>`}</td>
-      <td class="wrap"><b>${esc(p.name)}</b>${p.barcode ? `<div class="muted">${esc(p.barcode)}</div>` : ""}</td>
-      <td>${esc(p.sku) || "—"}</td>
-      <td>${esc(catName(p.categoryId)) || "—"}${p.subcategory ? `<div class="muted">${esc(p.subcategory)}</div>` : ""}</td>
-      <td>${esc(p.brand) || "—"}</td>
-      <td class="right">${money(p.buyPrice)}</td><td class="right">${money(p.sellPrice)}</td><td class="right">${p.salePrice ? money(p.salePrice) : "—"}</td>
-      <td class="right">${money(profit(p))}</td>
-      <td class="right ${isLow(p) ? "low" : ""}">${p.qty ?? 0}</td>
-      <td><button class="btn-light sm" data-edit="${p.id}">Өңдеу</button> <button class="btn-danger sm" data-del="${p.id}">Өшіру</button></td>
-    </tr>`).join("") : `<tr><td colspan="11" class="muted" style="text-align:center;padding:20px">${products.length ? "Ештеңе табылмады" : "Әзірге тауар жоқ. «+ Тауар қосу» батырмасын басыңыз."}</td></tr>`);
-}
-$("pTbl").onclick = async (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  const p = products.find((x) => x.id === (b.dataset.edit || b.dataset.del)); if (!p) return;
-  if (b.dataset.edit) openProduct(p);
-  if (b.dataset.del && confirm(`«${p.name}» тауарын өшіресіз бе?\nҚозғалыс тарихы сақталып қалады.`)) {
-    loading(true); try { await deleteDoc(doc(db, "products", p.id)); toast("Өшірілді"); } catch (er) { alert(errText(er)); } finally { loading(false); }
-  }
+/* ================= күй ================= */
+const S = {
+user: null, me: null, role: null, tab: "home",
+products: [], cats: [], recentSales: [], moves: [], daily: {}, staff: [],
+cart: [], pay: "cash", saleId: null, q: "", pq: "", pcat: "", sfilter: "all", showRecv: false,
+hide: store.get("hide", false), period: 7, selBar: null, selBarA: null
 };
-
-// тауар формасы
-let editing = null, pImg = undefined;
-$("addProductBtn").onclick = () => openProduct(null);
-function openProduct(p) {
-  editing = p; pImg = undefined;
-  $("pForm").reset(); $("pMsg").textContent = ""; $("pTitle").textContent = p ? "Тауарды өңдеу" : "Жаңа тауар";
-  fillCatSelects();
-  $("fName").value = p?.name || ""; $("fSku").value = p?.sku || ""; $("fBarcode").value = p?.barcode || "";
-  $("fCat").value = p?.categoryId || ""; fillSubs("fCat", "fSub", "— таңдалмаған —"); $("fSub").value = p?.subcategory || "";
-  $("fBrand").value = p?.brand || ""; $("fMin").value = p?.minQty ?? 3; $("fDesc").value = p?.description || "";
-  $("fBuy").value = p?.buyPrice ?? ""; $("fSell").value = p?.sellPrice ?? ""; $("fSale").value = p?.salePrice ?? "";
-  $("fQty").value = 0; show("fQtyWrap", !p);
-  $("fQtyNote").textContent = p ? `Қоймадағы қазіргі саны: ${p.qty ?? 0}. Санын өзгерту үшін «Қойма» бөліміндегі кіріс/шығысты пайдаланыңыз (тарих сақталуы үшін).` : "";
-  $("fImgPrev").src = p?.image || ""; calcProfit();
-  $("pHistory").innerHTML = "";
-  if (p) loadPriceHistory(p.id);
-  show("pModal", true);
-}
-["fBuy","fSell","fSale"].forEach((i) => ($(i).oninput = calcProfit));
-function calcProfit() {
-  const b = num($("fBuy").value), s = num($("fSell").value), d = num($("fSale").value);
-  const fp = d && d > 0 ? d : s;
-  $("fProfit").textContent = b != null && fp != null ? `Бір тауардан түсетін пайда: ${money(fp - b)}${fp > 0 ? ` (${Math.round(((fp - b) / fp) * 100)}%)` : ""}` : "";
-}
-$("fImg").onchange = async () => { const f = $("fImg").files[0]; if (!f) return; try { loading(true); pImg = await shrinkImage(f); $("fImgPrev").src = pImg; } catch (e) { alert("Суретті ашу мүмкін болмады"); } finally { loading(false); } };
-$("fImgDel").onclick = () => { pImg = null; $("fImgPrev").src = ""; $("fImg").value = ""; };
-
-$("pForm").onsubmit = async (e) => {
-  e.preventDefault();
-  const btn = $("pSave"); if (btn.disabled) return; btn.disabled = true;
-  const msg = $("pMsg"); msg.className = "msg"; msg.textContent = "";
-  const data = {
-    name: $("fName").value.trim(), sku: $("fSku").value.trim(), barcode: $("fBarcode").value.trim(),
-    categoryId: $("fCat").value, subcategory: $("fSub").value, brand: $("fBrand").value.trim(),
-    description: $("fDesc").value.trim(), minQty: num($("fMin").value) ?? 3,
-    buyPrice: num($("fBuy").value), sellPrice: num($("fSell").value), salePrice: num($("fSale").value),
-    updatedAt: serverTimestamp()
-  };
-  if (pImg !== undefined) data.image = pImg;
-  loading(true);
-  try {
-    if (data.sku) { const dup = products.find((p) => p.sku === data.sku && p.id !== editing?.id); if (dup) throw new Error(`Бұл артикул «${dup.name}» тауарында бар.`); }
-    if (editing) {
-      const batch = writeBatch(db);
-      batch.update(doc(db, "products", editing.id), data);
-      const changed = ["buyPrice","sellPrice","salePrice"].some((k) => (editing[k] ?? null) !== data[k]);
-      if (changed) batch.set(doc(db, "priceHistory", newId("priceHistory")), {
-        productId: editing.id, productName: data.name,
-        old: { buyPrice: editing.buyPrice ?? null, sellPrice: editing.sellPrice ?? null, salePrice: editing.salePrice ?? null },
-        new: { buyPrice: data.buyPrice, sellPrice: data.sellPrice, salePrice: data.salePrice },
-        by: me.email, createdAt: serverTimestamp() });
-      await batch.commit();
-    } else {
-      const id = newId("products"), qty = Math.max(0, Math.floor(num($("fQty").value) || 0));
-      const batch = writeBatch(db);
-      batch.set(doc(db, "products", id), { ...data, image: pImg || null, qty, createdAt: serverTimestamp() });
-      if (qty > 0) batch.set(doc(db, "stockMovements", newId("stockMovements")), { productId: id, productName: data.name, type: "in", qty, before: 0, after: qty, note: "Бастапқы қалдық", by: me.email, createdAt: serverTimestamp() });
-      await batch.commit();
-    }
-    toast("Сақталды ✓"); show("pModal", false);
-  } catch (er) { msg.classList.add("err"); msg.textContent = er.code ? errText(er) : er.message; }
-  finally { btn.disabled = false; loading(false); }
+let unsubs = [];
+const isAdmin = () => S.role === "admin";
+/* ================= кіру ================= */
+$("loginForm").onsubmit = async (e) => {
+e.preventDefault(); $("loginErr").textContent = ""; $("loginBtn").disabled = true;
+try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value); }
+catch (er) {
+const c = er.code || "";
+$("loginErr").textContent = c.includes("too-many") ? "Тым көп әрекет. Кейінірек қайталаңыз." : c.includes("network") ? "Интернет байланысы жоқ." : "Почта немесе пароль қате.";
+} finally { $("loginBtn").disabled = false; }
 };
-
-async function loadPriceHistory(pid) {
-  try {
-    const s = await getDocs(query(collection(db, "priceHistory"), where("productId", "==", pid)));
-    const rows = s.docs.map((d) => d.data()).sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
-    if (!rows.length) return;
-    const f = (o) => `${money(o.buyPrice)} / ${money(o.sellPrice)}${o.salePrice ? " / " + money(o.salePrice) : ""}`;
-    $("pHistory").innerHTML = `<h2>Баға тарихы <span class="muted" style="font-weight:400">(сатып алу / сату / жеңілдік)</span></h2><div class="tw"><table><tr><th>Күні</th><th>Бұрын</th><th>Кейін</th><th>Кім</th></tr>` +
-      rows.map((r) => `<tr><td>${dt(r.createdAt)}</td><td>${f(r.old)}</td><td>${f(r.new)}</td><td class="muted">${esc(r.by)}</td></tr>`).join("") + `</table></div>`;
-  } catch {}
-}
-
-// ---------- қойма ----------
-function fillMvProducts() {
-  const v = $("mvProduct").value;
-  $("mvProduct").innerHTML = `<option value="">— тауарды таңдаңыз —</option>` + products.map((p) => `<option value="${p.id}">${esc(p.name)}${p.sku ? " · " + esc(p.sku) : ""}</option>`).join("");
-  $("mvProduct").value = v; showCur();
-}
-function showCur() { const p = products.find((x) => x.id === $("mvProduct").value); $("mvCur").textContent = p ? `Қазір қоймада: ${p.qty ?? 0}` : ""; }
-$("mvProduct").onchange = showCur;
-
-let mvOpId = null; // бір операция екі рет тіркелмеуі үшін
-["mvProduct","mvType","mvQty","mvNote"].forEach((i) => $(i).addEventListener("input", () => (mvOpId = null)));
-$("mvForm").onsubmit = async (e) => {
-  e.preventDefault();
-  const btn = $("mvBtn"); if (btn.disabled) return; btn.disabled = true;
-  const msg = $("mvMsg"); msg.className = "msg"; msg.textContent = "";
-  const pid = $("mvProduct").value, type = $("mvType").value, qty = Math.floor(num($("mvQty").value) || 0), note = $("mvNote").value.trim();
-  if (!mvOpId) mvOpId = newId("stockMovements");
-  const opRef = doc(db, "stockMovements", mvOpId);
-  loading(true);
-  try {
-    if (!pid) throw new Error("Тауарды таңдаңыз.");
-    if (qty <= 0) throw new Error("Саны 0-ден көп болуы керек.");
-    const res = await runTransaction(db, async (tx) => {
-      const pRef = doc(db, "products", pid);
-      const [ps, os] = [await tx.get(pRef), await tx.get(opRef)];
-      if (os.exists()) return { dup: true };
-      if (!ps.exists()) throw new Error("Тауар табылмады.");
-      const before = Number(ps.data().qty || 0), after = type === "in" ? before + qty : before - qty;
-      if (after < 0) throw new Error(`Қоймада тек ${before} дана бар.`);
-      tx.update(pRef, { qty: after, updatedAt: serverTimestamp() });
-      tx.set(opRef, { productId: pid, productName: ps.data().name, type, qty, before, after, note, by: me.email, createdAt: serverTimestamp() });
-      return { after };
-    });
-    mvOpId = null;
-    if (res.dup) { msg.textContent = "Бұл операция бұрын тіркелген."; }
-    else { msg.classList.add("ok"); msg.textContent = `Тіркелді ✓ Жаңа қалдық: ${res.after}`; $("mvQty").value = ""; $("mvNote").value = ""; }
-  } catch (er) { msg.classList.add("err"); msg.textContent = er.code ? errText(er) : er.message; }
-  finally { btn.disabled = false; loading(false); }
+$("forgotBtn").onclick = async () => {
+const em = $("email").value.trim();
+if (!em) { $("loginErr").textContent = "Алдымен почтаңызды жазыңыз."; return; }
+try { await sendPasswordResetEmail(auth, em); $("loginErr").textContent = ""; toast("Парольді жаңарту сілтемесі почтаңызға жіберілді"); }
+catch { $("loginErr").textContent = "Хат жіберілмеді. Почтаны тексеріңіз."; }
 };
-
-function renderStock() {
-  const q = $("sSearch").value.trim().toLowerCase(), f = $("sFilter").value;
-  const list = products.filter((p) => (!f || isLow(p)) && (!q || [p.name, p.sku, p.barcode].some((x) => String(x || "").toLowerCase().includes(q))));
-  const sold = {}; moves.forEach((m) => { if (m.type === "out") sold[m.productId] = (sold[m.productId] || 0) + Number(m.qty || 0); });
-  $("sTbl").innerHTML = `<tr><th>Тауар</th><th>Артикул</th><th class="right">Шығыс (соңғы 200 операция)</th><th class="right">Қалдық</th><th class="right">Шегі</th><th class="right">Құны (сатып алу)</th><th></th></tr>` +
-    (list.length ? list.map((p) => `<tr><td class="wrap">${esc(p.name)}</td><td>${esc(p.sku) || "—"}</td><td class="right">${sold[p.id] || 0}</td>
-      <td class="right ${isLow(p) ? "low" : ""}">${p.qty ?? 0}${isLow(p) ? " ⚠️" : ""}</td><td class="right muted">${p.minQty ?? 3}</td><td class="right">${money(Number(p.qty || 0) * Number(p.buyPrice || 0))}</td>
-      <td><button class="btn-ok sm" data-in="${p.id}">+ Кіріс</button> <button class="btn-danger sm" data-out="${p.id}">− Шығыс</button></td></tr>`).join("")
-      : `<tr><td colspan="7" class="muted" style="text-align:center;padding:16px">Тауар жоқ</td></tr>`);
+onAuthStateChanged(auth, async (user) => {
+unsubs.forEach((u) => u()); unsubs = [];
+["login", "deny", "main"].forEach((x) => show(x, false)); closeSheet(); closeOverlay();
+S.user = user; S.role = null; S.cart = []; S.saleId = null;
+if (!user) { show("wait", false); show("login", true); return; }
+show("wait", true);
+let d = {};
+try { const s = await getDoc(doc(db, "Users", user.uid)); d = s.exists() ? s.data() : {}; } catch {}
+show("wait", false);
+if (d.active !== true || !["admin", "cashier"].includes(d.role)) { show("deny", true); return; }
+S.me = d; S.role = d.role;
+$("app").classList.toggle("cashier", !isAdmin());
+show("main", true);
+S.tab = isAdmin() ? "home" : "sale";
+subscribe(); render();
+});
+function subscribe() {
+const err = (e) => toast(errText(e));
+unsubs.push(onSnapshot(collection(db, "products"), (s) => { S.products = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name), "ru")); render(); }, err));
+unsubs.push(onSnapshot(collection(db, "categories"), (s) => { S.cats = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name), "ru")); render(); }, err));
+if (!isAdmin()) return;
+unsubs.push(onSnapshot(query(collection(db, "sales"), orderBy("createdAt", "desc"), limit(30)), (s) => { S.recentSales = s.docs.map((d) => ({ id: d.id, ...d.data() })); render(); }, err));
+unsubs.push(onSnapshot(query(collection(db, "stockMovements"), orderBy("createdAt", "desc"), limit(60)), (s) => { S.moves = s.docs.map((d) => ({ id: d.id, ...d.data() })); render(); }, err));
+const from = dayKey(addDays(new Date(), -200));
+unsubs.push(onSnapshot(query(collection(db, "daily"), where("day", ">=", from)), (s) => { S.daily = {}; s.docs.forEach((d) => (S.daily[d.id] = d.data())); render(); }, err));
+unsubs.push(onSnapshot(collection(db, "Users"), (s) => { S.staff = s.docs.map((d) => ({ id: d.id, ...d.data() })); }, () => {}));
 }
-$("sSearch").oninput = renderStock; $("sFilter").onchange = renderStock;
-$("sTbl").onclick = (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  $("mvProduct").value = b.dataset.in || b.dataset.out; $("mvType").value = b.dataset.in ? "in" : "out"; mvOpId = null; showCur();
-  $("mvQty").focus(); window.scrollTo({ top: 0, behavior: "smooth" });
+/* ================= рендер ================= */
+const TABS = [["home", "Басты бет", "home"], ["sale", "Сату", "sale"], ["prod", "Тауарлар", "box"], ["stock", "Қойма", "wh"], ["an", "Аналитика", "chart"]];
+function go(t) { S.tab = t; render(true); }
+let rq = false;
+function render(scrollTop) {
+if (!S.role) return;
+if (scrollTop) $("screen").scrollTop = 0;
+if (rq) return; rq = true;
+requestAnimationFrame(() => {
+rq = false;
+const keep = $("screen").scrollTop, act = document.activeElement, aid = act?.id, pos = act?.selectionStart;
+const sc = $("screen");
+sc.className = "screen" + (S.tab === "sale" ? " sale" : "");
+sc.innerHTML = ({ home: vHome, sale: vSale, prod: vProd, stock: vStock, an: vAn }[S.tab] || vSale)();
+$("cobarSlot").innerHTML = S.tab === "sale" && S.cart.length ? vCobar() : "";
+$("tabs").innerHTML = isAdmin() ? TABS.map(([k, n, i]) => `<button class="tab ${S.tab === k ? "on" : ""}" data-go="${k}">${ic(i, 24)}${n}${k === "sale" && S.cart.length ? `<span class="bd">${cartQty()}</span>` : ""}</button>`).join("") : "";
+show("tabs", isAdmin());
+sc.scrollTop = keep;
+if (aid && $(aid)) { const el = $(aid); el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch {} }
+});
+}
+/* ---------- Басты бет ---------- */
+function dayStat(d) { return S.daily[dayKey(d)] || { revenue: 0, profit: 0, count: 0 }; }
+function chg(a, b) { if (!b) return a ? `<em>↑ жаңа</em>` : `<em style="color:var(--mut)">—</em>`; const p = Math.round(((a - b) / b) * 100); return `<em class="${p < 0 ? "dn" : ""}">${p < 0 ? "↓" : "↑"} ${Math.abs(p)}% кешегіден</em>`; }
+const money = (n) => (S.hide ? "••••• ₸" : fmt(n));
+function vHeader(sub) {
+return `<div class="hd"><div class="brand"><div class="logo"><img src="${LOGO}" alt=""></div><div><b>Мыльница</b><small>${esc(sub || "Mylnitsa Stock")}</small></div></div>
+<button class="ibtn" data-act="profile" aria-label="Профиль">${ic("user", 22)}</button></div>`;
+}
+function vHome() {
+const now = new Date(), h = now.getHours();
+const greet = h < 5 ? "Қайырлы түн!" : h < 12 ? "Қайырлы таң!" : h < 18 ? "Қайырлы күн!" : "Қайырлы кеш!";
+const t = dayStat(now), y = dayStat(addDays(now, -1));
+const avg = (s) => (s.count ? s.revenue / s.count : 0);
+const days = [...Array(7)].map((_, i) => addDays(now, i - 6));
+const vals = days.map((d) => dayStat(d).revenue), max = Math.max(...vals, 1), sum = vals.reduce((a, b) => a + b, 0);
+const sel = S.selBar ?? 6;
+return `${vHeader()}
+<div class="greetrow greet"><div><h1>${greet}</h1><p>${now.getDate()} ${MON[now.getMonth()]}, ${DOW[now.getDay()]}</p></div>
+<button class="eyeb ${S.hide ? "off" : ""}" data-act="hide">${ic(S.hide ? "eyeoff" : "eye", 16, 2)}${S.hide ? "Көрсету" : "Жасыру"}</button></div>
+<div class="kpis">
+<div class="kpi main"><small>Бүгінгі түсім</small><b>${money(t.revenue)}</b>${chg(t.revenue, y.revenue)}</div>
+<div class="kpi"><small>Бүгінгі пайда</small><b>${money(t.profit)}</b>${chg(t.profit, y.profit)}</div>
+<div class="kpi"><small>Сатылымдар</small><b>${t.count || 0}</b>${chg(t.count, y.count)}</div>
+<div class="kpi"><small>Орташа чек</small><b>${money(avg(t))}</b>${chg(avg(t), avg(y))}</div>
+</div>
+<div class="qa">
+<button data-go="sale"><span>${ic("plus", 22)}</span>Жаңа сату</button>
+<button data-act="scanSale"><span>${ic("scan", 22)}</span>Сканерлеу</button>
+<button data-act="newProd"><span>${ic("box", 22)}</span>Тауар қосу</button>
+<button data-act="recv"><span>${ic("down", 22)}</span>Түсім</button>
+</div>
+<div class="card"><div class="chead"><h3>Соңғы 7 күндегі сату</h3><span>${money(sum)}</span></div>
+<div class="tip">${S.selBar == null ? "Бағанды басыңыз" : `${days[sel].getDate()} ${MON[days[sel].getMonth()]}: <b>${money(vals[sel])}</b>`}</div>
+${bars(vals, days.map((d) => DOWS[d.getDay()]), max, sel, "bar")}</div>
+<div class="sech"><h3>Соңғы сатылымдар</h3><a data-act="allSales">Барлығы</a></div>
+${S.recentSales.length ? S.recentSales.slice(0, 5).map(saleRow).join("") : `<div class="empty">Әзірге сатылым жоқ</div>`}`;
+}
+function bars(vals, labels, max, sel, kind) {
+return `<div class="bars" style="--gap:${vals.length > 14 ? 3 : 8}px">${vals.map((v, i) => `<div class="bcol ${i === vals.length - 1 ? "last" : ""} ${sel === i ? "sel" : ""}" data-${kind}="${i}"><i style="height:${Math.max(3, (v / max) * 100)}%"></i><span>${labels[i] ?? ""}</span></div>`).join("")}</div>`;
+}
+function saleRow(s) {
+const d = tsDate(s.createdAt), first = s.items?.[0];
+return `<div class="row tap" data-sale="${s.id}"><div class="th">${thumb(S.products.find((p) => p.id === first?.productId) || { name: first?.name })}</div>
+<div class="mid"><b>Чек №${s.number}</b><small>${d ? hhmm(d) : "…"} · ${PAY[s.payment] || ""} · ${s.itemsCount || 0} дана</small></div>
+<div class="end"><b>${money(s.total)}</b></div></div>`;
+}
+/* ---------- Сату ---------- */
+const cartQty = () => S.cart.reduce((a, c) => a + c.qty, 0);
+const cartTotal = () => S.cart.reduce((a, c) => { const p = S.products.find((x) => x.id === c.id); return a + (p ? price(p) * c.qty : 0); }, 0);
+function vSale() {
+const q = S.q.trim().toLowerCase();
+const res = q ? S.products.filter((p) => [p.name, p.sku, p.barcode, p.brand].some((x) => String(x || "").toLowerCase().includes(q))).slice(0, 30) : [];
+const freq = [...S.products].filter((p) => Number(p.qty) > 0).sort((a, b) => (b.sold || 0) - (a.sold || 0)).slice(0, 12);
+const head = isAdmin() ? `<h1 class="ttl">Сату</h1>` : `${vHeader((S.me?.name || S.user?.email || "") + " · кассир")}<h1 class="ttl" style="margin-top:16px">Сату</h1>`;
+return `${head}
+<div class="srow"><label class="search">${ic("search", 20)}<input id="saleQ" placeholder="Тауарды іздеу…" value="${esc(S.q)}" autocomplete="off"></label>
+<button class="scanbtn" data-act="scanSale" aria-label="Сканер">${ic("scan", 24)}</button></div>
+${q ? (res.length ? res.map((p) => `<div class="row tap" data-add="${p.id}"><div class="th">${thumb(p)}</div><div class="mid"><b>${esc(p.name)}</b><small>${fmt(price(p))} · қалдық ${p.qty || 0}</small></div><div class="end"><span class="scanbtn" style="width:36px;height:36px;border-radius:11px">${ic("plus", 18)}</span></div></div>`).join("") : `<div class="empty">Тауар табылмады</div>`)
+: freq.length ? `<div class="sech" style="margin-top:6px"><h3 style="font-size:16px">Жиі сатылатындар</h3></div><div class="mini">${freq.map((p) => `<button class="mc" data-add="${p.id}"><div class="th">${thumb(p)}</div><b>${esc(p.name)}</b><span>${fmt(price(p))}</span></button>`).join("")}</div>` : ""}
+<div class="sech"><h3>Себет${S.cart.length ? ` · ${cartQty()} дана` : ""}</h3>${S.cart.length ? `<a data-act="clearCart">Тазалау</a>` : ""}</div>
+${S.cart.length ? S.cart.map((c) => { const p = S.products.find((x) => x.id === c.id); if (!p) return ""; return `<div class="row"><div class="th">${thumb(p)}</div><div class="mid"><b>${esc(p.name)}</b><small>${fmt(price(p))} × ${c.qty} = <b style="display:inline;color:var(--ink)">${fmt(price(p) * c.qty)}</b></small></div>
+<div class="step"><button data-dec="${p.id}">${ic("minus", 16, 2.4)}</button><b>${c.qty}</b><button class="add" data-inc="${p.id}">${ic("plus", 16, 2.4)}</button></div></div>`; }).join("")
+: `<div class="empty">${ic("cart", 30)}<br>Себет бос. Тауарды іздеңіз, сканерлеңіз немесе жоғарыдан таңдаңыз.</div>`}`;
+}
+function vCobar() {
+return `<div class="cobar"><div class="pays">${Object.entries(PAY).map(([k, v]) => `<button class="${S.pay === k ? "on" : ""}" data-pay="${k}">${v}</button>`).join("")}</div>
+<div class="tot"><span>Жалпы сома</span><b>${fmt(cartTotal())}</b></div>
+<button class="btn" data-act="finish" id="finishBtn">${ic("check", 20, 2.4)}Сатуды аяқтау</button></div>`;
+}
+function addToCart(id, n = 1) {
+const p = S.products.find((x) => x.id === id); if (!p) return;
+const c = S.cart.find((x) => x.id === id), have = c ? c.qty : 0;
+if (have + n > Number(p.qty || 0)) { toast(`«${p.name}» қоймада тек ${p.qty || 0} дана`); return; }
+if (c) c.qty += n; else S.cart.push({ id, qty: n });
+S.cart = S.cart.filter((x) => x.qty > 0); S.saleId = null; render();
+}
+async function finishSale() {
+if (!S.cart.length) return;
+const btn = $("finishBtn"); if (btn?.disabled) return; if (btn) btn.disabled = true;
+if (!S.saleId) S.saleId = newId("sales");
+const saleId = S.saleId, cart = S.cart.map((c) => ({ ...c })), pay = S.pay;
+loading(true);
+try {
+const sale = await runTransaction(db, async (tx) => {
+const saleRef = doc(db, "sales", saleId), cRef = doc(db, "counters", "sales");
+const ex = await tx.get(saleRef); if (ex.exists()) return { dup: true, ...ex.data() };
+const cs = await tx.get(cRef);
+const snaps = []; for (const c of cart) snaps.push(await tx.get(doc(db, "products", c.id)));
+const items = []; let total = 0, cost = 0, count = 0;
+snaps.forEach((s, i) => {
+if (!s.exists()) throw new Error("Тауар табылмады (өшірілген болуы мүмкін).");
+const p = s.data(), n = cart[i].qty;
+if (Number(p.qty || 0) < n) throw new Error(`«${p.name}» қоймада тек ${p.qty || 0} дана қалды.`);
+const pr = price(p), bp = Number(p.buyPrice || 0);
+items.push({ productId: s.id, name: p.name, qty: n, price: pr, buyPrice: bp });
+total += pr * n; cost += bp * n; count += n;
+});
+const number = (cs.exists() ? Number(cs.data().n || 0) : 0) + 1;
+const now = new Date(), day = dayKey(now), profit = total - cost;
+snaps.forEach((s, i) => {
+const n = cart[i].qty, before = Number(s.data().qty || 0);
+tx.update(s.ref, { qty: before - n, sold: increment(n), updatedAt: serverTimestamp() });
+tx.set(doc(db, "stockMovements", saleId + "_" + i), { productId: s.id, productName: s.data().name, type: "sale", qty: n, before, after: before - n, note: "Чек №" + number, saleId, by: S.user.email, createdAt: serverTimestamp() });
+});
+const data = { number, items, total, profit, itemsCount: count, payment: pay, cashierId: S.user.uid, cashierEmail: S.user.email, day, createdAt: serverTimestamp() };
+tx.set(saleRef, data);
+tx.set(cRef, { n: number });
+tx.set(doc(db, "daily", day), { day, revenue: increment(total), profit: increment(profit), count: increment(1), items: increment(count) }, { merge: true });
+return { ...data, createdAt: Timestamp.fromDate(now) };
+});
+S.cart = []; S.saleId = null; S.q = ""; render();
+successOverlay(sale);
+} catch (e) { toast(errText(e)); if (btn) btn.disabled = false; }
+finally { loading(false); }
+}
+function receiptHtml(s, withProfit) {
+const d = tsDate(s.createdAt) || new Date();
+return `<div class="receipt"><div><span>Чек №</span><b>${s.number}</b></div><div><span>Уақыты</span><b>${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}. ${hhmm(d)}</b></div>
+${(s.items || []).map((it) => `<div><span>${esc(it.name)} × ${it.qty}</span><b>${fmt(it.price * it.qty)}</b></div>`).join("")}
+<div><span>Тауар саны</span><b>${s.itemsCount} дана</b></div><div><span>Төлем түрі</span><b>${PAY[s.payment] || ""}</b></div>
+${withProfit ? `<div><span>Пайда</span><b style="color:var(--ok)">+${fmt(s.profit)}</b></div>` : ""}${isAdmin() && s.cashierEmail ? `<div><span>Кассир</span><b style="font-size:13px">${esc(s.cashierEmail)}</b></div>` : ""}</div>`;
+}
+function successOverlay(s) {
+$("overlay").innerHTML = `<div class="overlay"><div class="success">
+<div class="checkc"><svg viewBox="0 0 24 24" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+<h2>Сату сәтті аяқталды!</h2><div class="am">${fmt(s.total)}</div>${receiptHtml(s, isAdmin())}
+<button class="btn" data-act="newSale">${ic("plus", 20, 2.4)}Жаңа сату</button>
+${isAdmin() ? `<button class="btn sec" data-act="toHome">Басты бетке өту</button>` : ""}</div></div>`;
+}
+function closeOverlay() { stopScan(); $("overlay").innerHTML = ""; }
+/* ---------- Тауарлар ---------- */
+function vProd() {
+const q = S.pq.trim().toLowerCase();
+const list = S.products.filter((p) => (!S.pcat || p.categoryId === S.pcat) && (!q || [p.name, p.sku, p.barcode, p.brand].some((x) => String(x || "").toLowerCase().includes(q))));
+const catName = (id) => S.cats.find((c) => c.id === id)?.name || "";
+return `<div class="ph"><h1 class="ttl">Тауарлар</h1><button class="scanbtn" data-act="newProd" aria-label="Тауар қосу">${ic("plus", 24, 2.2)}</button></div>
+<div class="srow"><label class="search">${ic("search", 20)}<input id="prodQ" placeholder="Атауы, артикул, штрихкод…" value="${esc(S.pq)}" autocomplete="off"></label>
+<button class="scanbtn" data-act="scanProd" aria-label="Сканер">${ic("scan", 24)}</button></div>
+<div class="chips"><button class="chip ${!S.pcat ? "on" : ""}" data-pcat="">Барлығы<b>${S.products.length}</b></button>
+${S.cats.map((c) => `<button class="chip ${S.pcat === c.id ? "on" : ""}" data-pcat="${c.id}">${esc(c.name)}<b>${S.products.filter((p) => p.categoryId === c.id).length}</b></button>`).join("")}
+<button class="chip" data-act="cats">${ic("adj", 14, 2)} Категориялар</button></div>
+<div class="count">${list.length} тауар</div>
+${list.length ? `<div class="grid">${list.map((p) => { const st = statusOf(p); return `<div class="pc" data-edit="${p.id}"><div class="im">${thumb(p)}${st ? `<span class="pill ${st[0]}">${st[1]}</span>` : ""}</div>
+<div class="nm">${esc(p.name)}</div><div class="ct">${esc(catName(p.categoryId) || p.brand || "—")}</div>
+<div class="pr">${fmt(price(p))}${p.salePrice > 0 ? `<s>${fmt(p.sellPrice)}</s>` : ""}</div><div class="st">Қалдық: ${p.qty || 0} дана</div>
+<button class="ed" data-edit="${p.id}" aria-label="Өзгерту">${ic("edit", 18)}</button></div>`; }).join("")}</div>`
+: `<div class="empty" style="margin-top:10px">${S.products.length ? "Ештеңе табылмады" : "Әзірге тауар жоқ. Жоғарыдағы «+» батырмасын басыңыз."}</div>`}`;
+}
+let form = null; // ашық форма күйі
+function prodSheet(p, preset = {}) {
+form = { p, img: undefined };
+const cats = S.cats.map((c) => `<option value="${c.id}" ${p?.categoryId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("");
+openSheet(`<h2>${p ? "Тауарды өзгерту" : "Жаңа тауар"}</h2>
+<form id="pForm">
+<div class="photo" style="margin-top:12px"><div class="th" id="fPrev">${thumb(p || { name: "+" })}</div>
+<div><label class="btn sm sec" style="display:inline-flex;cursor:pointer">${ic("plus", 18)} Сурет таңдау<input type="file" accept="image/*" id="fImg" hidden></label>
+${p?.image ? `<button type="button" class="link" style="text-align:left;margin-top:8px" data-act="imgDel">Суретті алып тастау</button>` : ""}</div></div>
+<label class="f">Атауы *</label><input class="fld" id="fName" required value="${esc(p?.name)}">
+<label class="f">Штрихкод</label><div class="fwrap"><input class="fld" id="fBar" inputmode="numeric" value="${esc(p?.barcode ?? preset.barcode ?? "")}"><button type="button" class="scanbtn" data-act="scanBar">${ic("scan", 22)}</button></div>
+<div class="two"><div><label class="f">Артикул</label><input class="fld" id="fSku" value="${esc(p?.sku)}"></div><div><label class="f">Бренд</label><input class="fld" id="fBrand" value="${esc(p?.brand)}"></div></div>
+<div class="two"><div><label class="f">Категория</label><select class="fld" id="fCat"><option value="">—</option>${cats}</select></div><div><label class="f">Ішкі категория</label><select class="fld" id="fSub"></select></div></div>
+<div class="three"><div><label class="f">Сатып алу</label><input class="fld" id="fBuy" type="number" inputmode="numeric" min="0" value="${p?.buyPrice ?? ""}"></div>
+<div><label class="f">Сату *</label><input class="fld" id="fSell" type="number" inputmode="numeric" min="0" required value="${p?.sellPrice ?? ""}"></div>
+<div><label class="f">Жеңілдік</label><input class="fld" id="fSale" type="number" inputmode="numeric" min="0" value="${p?.salePrice ?? ""}" placeholder="жоқ"></div></div>
+<div class="hint ok" id="fProfit"></div>
+<div class="two">${p ? `<div><label class="f">Қалдық</label><input class="fld" value="${p.qty || 0} дана" disabled></div>` : `<div><label class="f">Бастапқы саны</label><input class="fld" id="fQty" type="number" inputmode="numeric" min="0" value="0"></div>`}
+<div><label class="f">«Аз қалды» шегі</label><input class="fld" id="fMin" type="number" inputmode="numeric" min="0" value="${p?.minQty ?? 3}"></div></div>
+${p ? `<div class="hint">Қалдықты «Қойма» бөлімінен өзгертіңіз — тарихы сақталады.</div>` : ""}
+<label class="f">Сипаттама</label><textarea class="fld" id="fDesc">${esc(p?.description)}</textarea>
+<div class="err" id="fErr"></div>
+<div class="btns"><button type="button" class="btn sec" data-act="closeSheet">Бас тарту</button><button class="btn" id="fSave">Сақтау</button></div>
+${p ? `<button type="button" class="link" data-act="delProd">Тауарды өшіру</button>` : ""}
+<div id="fHist"></div></form>`);
+fillSubs(p?.subcategory);
+$("fCat").onchange = () => fillSubs("");
+["fBuy", "fSell", "fSale"].forEach((i) => ($(i).oninput = calcProfit)); calcProfit();
+$("fImg").onchange = async () => { const f = $("fImg").files[0]; if (!f) return; loading(true); try { form.img = await shrinkImage(f); $("fPrev").innerHTML = `<img src="${form.img}" alt="">`; } catch { toast("Суретті ашу мүмкін болмады"); } finally { loading(false); } };
+$("pForm").onsubmit = saveProd;
+if (p) loadPriceHist(p.id);
+}
+function fillSubs(v) { const c = S.cats.find((x) => x.id === $("fCat").value); $("fSub").innerHTML = `<option value="">—</option>` + (c?.subcategories || []).map((s) => `<option ${s === v ? "selected" : ""}>${esc(s)}</option>`).join(""); }
+function calcProfit() { const b = num($("fBuy").value), s = num($("fSell").value), d = num($("fSale").value), f = d > 0 ? d : s; $("fProfit").textContent = b != null && f ? `Бір данадан пайда: ${fmt(f - b)} (${Math.round(((f - b) / f) * 100)}%)` : ""; }
+async function saveProd(e) {
+e.preventDefault();
+const btn = $("fSave"); if (btn.disabled) return; btn.disabled = true; $("fErr").textContent = "";
+const p = form.p;
+const data = { name: $("fName").value.trim(), barcode: $("fBar").value.trim(), sku: $("fSku").value.trim(), brand: $("fBrand").value.trim(), categoryId: $("fCat").value, subcategory: $("fSub").value,
+buyPrice: num($("fBuy").value), sellPrice: num($("fSell").value), salePrice: num($("fSale").value), minQty: num($("fMin").value) ?? 3, description: $("fDesc").value.trim(), updatedAt: serverTimestamp() };
+if (form.img !== undefined) data.image = form.img;
+loading(true);
+try {
+if (!data.name) throw new Error("Атауын жазыңыз.");
+if (data.barcode) { const d = S.products.find((x) => x.barcode === data.barcode && x.id !== p?.id); if (d) throw new Error(`Бұл штрихкод «${d.name}» тауарында бар.`); }
+if (data.sku) { const d = S.products.find((x) => x.sku === data.sku && x.id !== p?.id); if (d) throw new Error(`Бұл артикул «${d.name}» тауарында бар.`); }
+const b = writeBatch(db);
+if (p) {
+b.update(doc(db, "products", p.id), data);
+if (["buyPrice", "sellPrice", "salePrice"].some((k) => (p[k] ?? null) !== data[k]))
+b.set(doc(db, "priceHistory", newId("priceHistory")), { productId: p.id, productName: data.name, old: { buyPrice: p.buyPrice ?? null, sellPrice: p.sellPrice ?? null, salePrice: p.salePrice ?? null }, new: { buyPrice: data.buyPrice, sellPrice: data.sellPrice, salePrice: data.salePrice }, by: S.user.email, createdAt: serverTimestamp() });
+} else {
+const id = newId("products"), qty = Math.max(0, Math.floor(num($("fQty").value) || 0));
+b.set(doc(db, "products", id), { ...data, image: form.img || null, qty, sold: 0, createdAt: serverTimestamp() });
+if (qty > 0) b.set(doc(db, "stockMovements", newId("stockMovements")), { productId: id, productName: data.name, type: "in", qty, before: 0, after: qty, note: "Бастапқы қалдық", by: S.user.email, createdAt: serverTimestamp() });
+}
+await b.commit(); closeSheet(); toast(p ? "Сақталды ✓" : "Тауар қосылды ✓");
+} catch (er) { $("fErr").textContent = errText(er); btn.disabled = false; }
+finally { loading(false); }
+}
+async function loadPriceHist(pid) {
+try {
+const s = await getDocs(query(collection(db, "priceHistory"), where("productId", "==", pid)));
+const rows = s.docs.map((d) => d.data()).sort((a, b) => (tsDate(b.createdAt)?.getTime() || 0) - (tsDate(a.createdAt)?.getTime() || 0));
+if (!rows.length || !$("fHist")) return;
+const f = (o) => `${fmt(o.sellPrice)}${o.salePrice > 0 ? " → " + fmt(o.salePrice) : ""}`;
+$("fHist").innerHTML = `<div class="sech"><h3 style="font-size:16px">Баға тарихы</h3></div>` + rows.slice(0, 10).map((r) => { const d = tsDate(r.createdAt); return `<div class="row"><div class="mid"><b>${f(r.old)} → ${f(r.new)}</b><small>Сатып алу: ${fmt(r.old.buyPrice)} → ${fmt(r.new.buyPrice)}</small></div><div class="end"><small>${d ? d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + ". " + hhmm(d) : ""}</small></div></div>`; }).join("");
+} catch {}
+}
+/* категориялар */
+function catsSheet() {
+openSheet(`<h2>Категориялар</h2><p class="sub">Ішкі категорияларды үтір арқылы жазыңыз</p>
+${S.cats.map((c) => `<div class="row"><div class="th" style="width:44px;height:44px">${c.image ? `<img src="${c.image}" alt="">` : thumb(c)}</div><div class="mid"><b>${esc(c.name)}</b><small>${esc((c.subcategories || []).join(", ") || "ішкі категория жоқ")} · ${S.products.filter((p) => p.categoryId === c.id).length} тауар</small></div>
+<button class="ibtn" data-catedit="${c.id}">${ic("edit", 18)}</button></div>`).join("") || `<div class="empty">Әзірге категория жоқ</div>`}
+<div class="card" id="catForm"><b id="cfT">Жаңа категория</b>
+<label class="f">Атауы</label><input class="fld" id="cName">
+<label class="f">Ішкі категориялар</label><input class="fld" id="cSubs" placeholder="мысалы: Кремдер, Шампуньдер">
+<label class="f">Сурет</label><input type="file" accept="image/*" id="cImg">
+<div class="err" id="cErr"></div>
+<div class="btns"><button type="button" class="btn sec" id="cDel" style="display:none">Өшіру</button><button type="button" class="btn" id="cSave">Сақтау</button></div></div>`);
+let editing = null, img;
+$("cImg").onchange = async () => { const f = $("cImg").files[0]; if (f) img = await shrinkImage(f, 300).catch(() => undefined); };
+document.querySelectorAll("[data-catedit]").forEach((b) => (b.onclick = () => {
+editing = S.cats.find((c) => c.id === b.dataset.catedit); img = undefined;
+$("cfT").textContent = "Өзгерту: " + editing.name; $("cName").value = editing.name; $("cSubs").value = (editing.subcategories || []).join(", ");
+$("cDel").style.display = ""; $("catForm").scrollIntoView({ behavior: "smooth" });
+}));
+$("cSave").onclick = async () => {
+const name = $("cName").value.trim(), subs = [...new Set($("cSubs").value.split(",").map((s) => s.trim()).filter(Boolean))];
+if (!name) { $("cErr").textContent = "Атауын жазыңыз."; return; }
+if (S.cats.some((c) => c.name.toLowerCase() === name.toLowerCase() && c.id !== editing?.id)) { $("cErr").textContent = "Мұндай категория бар."; return; }
+loading(true);
+try { const data = { name, subcategories: subs, updatedAt: serverTimestamp() }; if (img !== undefined) data.image = img;
+if (editing) await updateDoc(doc(db, "categories", editing.id), data); else await setDoc(doc(db, "categories", newId("categories")), { ...data, image: img || null, createdAt: serverTimestamp() });
+toast("Сақталды ✓"); catsSheet(); } catch (e) { $("cErr").textContent = errText(e); } finally { loading(false); }
 };
-function renderMoves() {
-  const lbl = { in: ["Кіріс", "b-in"], out: ["Шығыс", "b-out"], adjust: ["Түзету", "b-adj"] };
-  $("mvTbl").innerHTML = `<tr><th>Күні</th><th>Тауар</th><th>Операция</th><th class="right">Саны</th><th class="right">Бұрын → Кейін</th><th>Ескертпе</th><th>Кім</th></tr>` +
-    (moves.length ? moves.map((m) => { const [t, c] = lbl[m.type] || [m.type, "b-adj"]; return `<tr><td>${dt(m.createdAt)}</td><td class="wrap">${esc(m.productName)}</td><td><span class="badge ${c}">${t}</span></td><td class="right">${m.type === "out" ? "−" : "+"}${m.qty}</td><td class="right">${m.before} → ${m.after}</td><td class="wrap muted">${esc(m.note)}</td><td class="muted">${esc(m.by)}</td></tr>`; }).join("")
-      : `<tr><td colspan="7" class="muted" style="text-align:center;padding:16px">Әзірге операция жоқ</td></tr>`);
-  renderStock();
-}
-
-// ---------- категориялар ----------
-function renderCats() {
-  const count = (id) => products.filter((p) => p.categoryId === id).length;
-  $("catList").innerHTML = cats.length ? cats.map((c) => `<div class="cat">
-    ${c.image ? `<img class="thumb" src="${c.image}" alt="">` : `<div class="thumb"></div>`}
-    <div style="flex:1"><b>${esc(c.name)}</b> <span class="muted">· ${count(c.id)} тауар</span><div>${(c.subcategories || []).map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div></div>
-    <div><button class="btn-light sm" data-edit="${c.id}">Өңдеу</button> <button class="btn-danger sm" data-del="${c.id}">Өшіру</button></div></div>`).join("")
-    : `<div class="muted" style="padding:12px 0">Әзірге категория жоқ.</div>`;
-}
-let cEditing = null, cImg = undefined;
-$("addCatBtn").onclick = () => openCat(null);
-$("catList").onclick = async (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  const c = cats.find((x) => x.id === (b.dataset.edit || b.dataset.del)); if (!c) return;
-  if (b.dataset.edit) return openCat(c);
-  const n = products.filter((p) => p.categoryId === c.id).length;
-  if (n) return alert(`Бұл категорияда ${n} тауар бар. Алдымен тауарларды басқа категорияға ауыстырыңыз.`);
-  if (confirm(`«${c.name}» категориясын өшіресіз бе?`)) { loading(true); try { await deleteDoc(doc(db, "categories", c.id)); toast("Өшірілді"); } catch (er) { alert(errText(er)); } finally { loading(false); } }
+$("cDel").onclick = async () => {
+const n = S.products.filter((p) => p.categoryId === editing.id).length;
+if (n) { $("cErr").textContent = `Бұл категорияда ${n} тауар бар. Алдымен оларды ауыстырыңыз.`; return; }
+if (!confirm(`«${editing.name}» өшірілсін бе?`)) return;
+loading(true); try { await deleteDoc(doc(db, "categories", editing.id)); toast("Өшірілді"); catsSheet(); } catch (e) { $("cErr").textContent = errText(e); } finally { loading(false); }
 };
-function openCat(c) {
-  cEditing = c; cImg = undefined; $("cForm").reset(); $("cMsg").textContent = "";
-  $("cTitle").textContent = c ? "Категорияны өңдеу" : "Жаңа категория";
-  $("cName").value = c?.name || ""; $("cSubs").value = (c?.subcategories || []).join("\n"); $("cImgPrev").src = c?.image || "";
-  show("cModal", true);
 }
-$("cImg").onchange = async () => { const f = $("cImg").files[0]; if (!f) return; try { loading(true); cImg = await shrinkImage(f, 300); $("cImgPrev").src = cImg; } catch { alert("Суретті ашу мүмкін болмады"); } finally { loading(false); } };
-$("cImgDel").onclick = () => { cImg = null; $("cImgPrev").src = ""; $("cImg").value = ""; };
-$("cForm").onsubmit = async (e) => {
-  e.preventDefault(); const btn = $("cSave"); if (btn.disabled) return; btn.disabled = true;
-  const msg = $("cMsg"); msg.className = "msg"; msg.textContent = "";
-  const name = $("cName").value.trim();
-  const subsList = [...new Set($("cSubs").value.split("\n").map((s) => s.trim()).filter(Boolean))];
-  loading(true);
-  try {
-    if (cats.some((c) => c.name.toLowerCase() === name.toLowerCase() && c.id !== cEditing?.id)) throw new Error("Мұндай категория бар.");
-    const data = { name, subcategories: subsList, updatedAt: serverTimestamp() };
-    if (cImg !== undefined) data.image = cImg;
-    if (cEditing) await updateDoc(doc(db, "categories", cEditing.id), data);
-    else await setDoc(doc(db, "categories", newId("categories")), { ...data, image: cImg || null, createdAt: serverTimestamp() });
-    toast("Сақталды ✓"); show("cModal", false);
-  } catch (er) { msg.classList.add("err"); msg.textContent = er.code ? errText(er) : er.message; }
-  finally { btn.disabled = false; loading(false); }
+/* ---------- Қойма ---------- */
+function vStock() {
+const P = S.products, units = P.reduce((a, p) => a + Number(p.qty || 0), 0), val = P.reduce((a, p) => a + Number(p.qty || 0) * Number(p.buyPrice || 0), 0);
+const low = P.filter((p) => Number(p.qty || 0) > 0 && Number(p.qty) <= minQ(p)), out = P.filter((p) => Number(p.qty || 0) <= 0);
+const list = S.sfilter === "low" ? low : S.sfilter === "out" ? out : P;
+const maxQ = Math.max(...P.map((p) => Number(p.qty || 0)), 1);
+const recv = S.moves.filter((m) => m.type === "in").slice(0, 8);
+const suppliers = [...new Set(S.moves.map((m) => m.supplier).filter(Boolean))];
+return `<h1 class="ttl">Қойма</h1>
+<div class="sum"><div><small>Барлық тауар</small><b>${P.length} түр · ${units.toLocaleString("ru-RU")} дана</b></div><div><small>Қойма құны</small><b>${money(val)}</b></div></div>
+<div class="chips"><button class="chip ${S.sfilter === "all" && !S.showRecv ? "on" : ""}" data-sf="all">Барлығы<b>${P.length}</b></button>
+<button class="chip ${S.sfilter === "low" && !S.showRecv ? "on" : ""}" data-sf="low">Аз қалды<b>${low.length}</b></button>
+<button class="chip ${S.sfilter === "out" && !S.showRecv ? "on" : ""}" data-sf="out">Бітті<b>${out.length}</b></button>
+<button class="chip ${S.showRecv ? "on" : ""}" data-act="recvToggle">Түсім</button></div>
+${S.showRecv ? `<div class="card" style="margin-top:4px"><h3 style="margin:0 0 4px;font-size:17px">Тауар түсімі</h3>
+<label class="f">Тауар</label><select class="fld" id="rProd"><option value="">— тауарды таңдаңыз —</option>${P.map((p) => `<option value="${p.id}" ${S.recvPid === p.id ? "selected" : ""}>${esc(p.name)} (қалдық ${p.qty || 0})</option>`).join("")}</select>
+<div class="two"><div><label class="f">Саны</label><input class="fld" id="rQty" type="number" inputmode="numeric" min="1"></div>
+<div><label class="f">Жеткізуші</label><input class="fld" id="rSup" list="supList" placeholder="міндетті емес"><datalist id="supList">${suppliers.map((s) => `<option value="${esc(s)}">`).join("")}</datalist></div></div>
+<div class="err" id="rErr"></div>
+<button class="btn" style="margin-top:16px" data-act="recvSave" id="rBtn">${ic("down", 20, 2.2)}Түсімді қабылдау</button></div>
+<div class="sech"><h3>Соңғы түсімдер</h3></div>
+${recv.length ? recv.map(histRow).join("") : `<div class="empty">Әзірге түсім жоқ</div>`}`
+: list.length ? list.map((p) => { const st = statusOf(p), q = Number(p.qty || 0), col = st ? (st[0] === "bad" ? "var(--red)" : "var(--warn)") : "var(--ok)";
+return `<div class="row tap" data-adj="${p.id}"><div class="th">${thumb(p)}</div><div class="mid"><b>${esc(p.name)}</b><small>${esc(p.sku || p.barcode || "")}${st ? ` <span class="pill ${st[0]}">${st[1]}</span>` : ""}</small>
+<div class="prog"><i style="width:${Math.max(2, (q / maxQ) * 100)}%;background:${col}"></i></div></div><div class="end"><span class="qty" style="color:${st ? col : "inherit"}">${q}</span><small style="display:block">дана</small></div></div>`; }).join("")
+: `<div class="empty">${P.length ? "Бұл тізімде тауар жоқ" : "Әзірге тауар жоқ"}</div>`}
+${!S.showRecv && S.moves.length ? `<div class="sech"><h3>Қозғалыс тарихы</h3></div>${S.moves.slice(0, 15).map(histRow).join("")}` : ""}`;
+}
+function histRow(m) {
+const d = tsDate(m.createdAt), k = m.type === "in" ? ["r", "down", "+", "Түсім"] : m.type === "sale" ? ["s", "sale", "−", "Сату"] : m.type === "out" ? ["s", "up", "−", "Шығыс"] : ["a", "adj", m.after >= m.before ? "+" : "−", "Түзету"];
+return `<div class="row hist"><div class="ic ${k[0]}">${ic(k[1], 20)}</div><div class="mid"><b>${esc(m.productName)}</b><small>${k[3]} · ${d ? hhmm(d) + ", " + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + "." : ""}${m.supplier ? " · " + esc(m.supplier) : m.note ? " · " + esc(m.note) : ""}</small></div>
+<div class="end"><b style="color:${k[0] === "r" ? "var(--ok)" : k[0] === "s" ? "var(--red)" : "#a86400"}">${k[2]}${Math.abs(m.type === "adjust" ? m.after - m.before : m.qty)}</b><small>қалдық ${m.after}</small></div></div>`;
+}
+let mvOp = null;
+async function moveStock({ pid, type, qty, target, supplier, note }) {
+if (!mvOp) mvOp = newId("stockMovements");
+const opRef = doc(db, "stockMovements", mvOp);
+loading(true);
+try {
+const r = await runTransaction(db, async (tx) => {
+const pRef = doc(db, "products", pid), [ps, os] = [await tx.get(pRef), await tx.get(opRef)];
+if (os.exists()) return { dup: true };
+if (!ps.exists()) throw new Error("Тауар табылмады.");
+const before = Number(ps.data().qty || 0);
+const after = type === "in" ? before + qty : type === "out" ? before - qty : target;
+if (after < 0) throw new Error(`Қоймада тек ${before} дана бар.`);
+if (type === "adjust" && after === before) throw new Error("Сан өзгермеген.");
+tx.update(pRef, { qty: after, updatedAt: serverTimestamp() });
+tx.set(opRef, { productId: pid, productName: ps.data().name, type, qty: type === "adjust" ? Math.abs(after - before) : qty, before, after, supplier: supplier || "", note: note || "", by: S.user.email, createdAt: serverTimestamp() });
+return { after };
+});
+mvOp = null; return r;
+} finally { loading(false); }
+}
+function adjSheet(p) {
+mvOp = null;
+openSheet(`<h2>${esc(p.name)}</h2><p class="sub">Қазір қоймада: <b>${p.qty || 0} дана</b></p>
+<div class="pays" style="margin-top:12px" id="aType"><button class="on" data-t="in">Кіріс</button><button data-t="out">Шығыс</button><button data-t="adjust">Түзету</button></div>
+<label class="f" id="aLbl">Саны</label><input class="fld" id="aQty" type="number" inputmode="numeric" min="0">
+<label class="f">Ескертпе</label><input class="fld" id="aNote" placeholder="мысалы: бүлінген, қайтарылды">
+<div class="err" id="aErr"></div>
+<div class="btns"><button class="btn sec" data-act="closeSheet">Бас тарту</button><button class="btn" id="aSave">Сақтау</button></div>
+<button class="link" data-act="editFromAdj" data-id="${p.id}">Тауар карточкасын ашу</button>`);
+let t = "in";
+$("aType").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; t = b.dataset.t; mvOp = null; [...$("aType").children].forEach((x) => x.classList.toggle("on", x === b)); $("aLbl").textContent = t === "adjust" ? "Нақты қалдық (санап шыққандағы)" : "Саны"; };
+["aQty", "aNote"].forEach((i) => $(i).addEventListener("input", () => (mvOp = null)));
+$("aSave").onclick = async () => {
+const b = $("aSave"); if (b.disabled) return; b.disabled = true; $("aErr").textContent = "";
+const v = Math.floor(num($("aQty").value) ?? -1);
+try {
+if (t === "adjust" ? v < 0 : v <= 0) throw new Error("Санын дұрыс жазыңыз.");
+const r = await moveStock({ pid: p.id, type: t, qty: v, target: v, note: $("aNote").value.trim() });
+closeSheet(); toast(r.dup ? "Бұл операция бұрын тіркелген" : `Сақталды ✓ Жаңа қалдық: ${r.after}`);
+} catch (e) { $("aErr").textContent = errText(e); b.disabled = false; }
 };
+}
+/* ---------- Аналитика ---------- */
+function vAn() {
+const now = new Date(), n = S.period;
+const days = [...Array(n)].map((_, i) => addDays(now, i - n + 1)), prev = [...Array(n)].map((_, i) => addDays(now, i - 2 * n + 1));
+const agg = (ds) => ds.reduce((a, d) => { const s = dayStat(d); a.r += s.revenue || 0; a.p += s.profit || 0; a.c += s.count || 0; return a; }, { r: 0, p: 0, c: 0 });
+const A = agg(days), B = agg(prev), pc = B.r ? Math.round(((A.r - B.r) / B.r) * 100) : null;
+const vals = days.map((d) => dayStat(d).revenue), max = Math.max(...vals, 1), sel = S.selBarA ?? n - 1;
+const labels = days.map((d, i) => (n <= 7 ? DOWS[d.getDay()] : i % Math.ceil(n / 7) === 0 || i === n - 1 ? d.getDate() : ""));
+const months = [...Array(6)].map((_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); return { y: d.getFullYear(), m: d.getMonth() }; });
+const mStat = months.map(({ y, m }) => Object.entries(S.daily).reduce((a, [k, v]) => { const [yy, mm] = k.split("-").map(Number); if (yy === y && mm === m + 1) { a.r += v.revenue || 0; a.p += v.profit || 0; } return a; }, { r: 0, p: 0, y, m }));
+const mMax = Math.max(...mStat.map((x) => x.r), 1);
+const top = [...S.products].filter((p) => p.sold > 0).sort((a, b) => b.sold - a.sold).slice(0, 5);
+return `<h1 class="ttl">Аналитика</h1>
+<div class="chips">${[7, 14, 21, 28].map((k) => `<button class="chip ${n === k ? "on" : ""}" data-per="${k}">${k} күн</button>`).join("")}</div>
+<div class="kpi main" style="margin-top:4px"><small>Түсім · соңғы ${n} күн</small><b style="font-size:30px">${money(A.r)}</b>${pc == null ? `<em>алдыңғы кезеңде дерек жоқ</em>` : `<em>${pc < 0 ? "↓" : "↑"} ${Math.abs(pc)}% алдыңғы кезеңнен</em>`}</div>
+<div class="kpis" style="margin-top:10px">
+<div class="kpi"><small>Жалпы пайда</small><b>${money(A.p)}</b><em>${A.r ? Math.round((A.p / A.r) * 100) : 0}% маржа</em></div>
+<div class="kpi"><small>Сатылымдар саны</small><b>${A.c}</b><em>${(A.c / n).toFixed(1)} / күніне</em></div>
+<div class="kpi"><small>Орташа чек</small><b>${money(A.c ? A.r / A.c : 0)}</b><em>${money(A.r / n)} / күніне</em></div>
+<div class="kpi"><small>Қойма құны</small><b>${money(S.products.reduce((a, p) => a + Number(p.qty || 0) * Number(p.buyPrice || 0), 0))}</b><em style="color:var(--mut)">сатып алу бағасымен</em></div>
+</div>
+<div class="card"><div class="chead"><h3>Күнделікті түсім</h3><span>${n} күн</span></div>
+<div class="tip">${S.selBarA == null ? "Бағанды басыңыз" : `${days[sel].getDate()} ${MON[days[sel].getMonth()]}: <b>${money(vals[sel])}</b>`}</div>${bars(vals, labels, max, sel, "bara")}</div>
+<div class="sech"><h3>Айлық статистика</h3></div>
+<div class="card" style="margin-top:0">${mStat.map((x) => `<div class="mrow"><div class="t"><b>${MONC[x.m]}${x.y !== now.getFullYear() ? " " + x.y : ""}</b><span>${money(x.r)} · пайда ${money(x.p)}</span></div><div class="hbar"><i style="width:${(x.r / mMax) * 100}%"></i></div></div>`).join("")}</div>
+${top.length ? `<div class="sech"><h3>Ең көп сатылғандар</h3></div>${top.map((p) => `<div class="row"><div class="th">${thumb(p)}</div><div class="mid"><b>${esc(p.name)}</b><small>${fmt(price(p))}</small></div><div class="end"><b>${p.sold} дана</b></div></div>`).join("")}` : ""}`;
+}
+/* ---------- Профиль / қызметкерлер ---------- */
+function profileSheet() {
+const staff = S.staff;
+openSheet(`<h2>Профиль</h2><div class="row" style="margin-top:10px"><div class="logo" style="width:44px;height:44px">${ic("user", 22)}</div><div class="mid"><b>${esc(S.user.email)}</b><small><span class="role">${isAdmin() ? "Админ" : "Кассир"}</span></small></div></div>
+${isAdmin() ? `<div class="sech"><h3>Қызметкерлер</h3></div>
+${staff.map((u) => `<div class="row"><div class="mid"><b>${esc(u.name || u.email || u.id.slice(0, 8))}</b><small>${esc(u.email || "")} · ${u.role === "admin" ? "Админ" : "Кассир"}${u.active ? "" : " · өшірілген"}</small></div>
+${u.id !== S.user.uid ? `<button class="btn sm ${u.active ? "sec" : ""}" data-staff="${u.id}">${u.active ? "Өшіру" : "Қосу"}</button>` : `<small style="color:var(--mut)">сіз</small>`}</div>`).join("")}
+<div class="card"><b>Жаңа кассир қосу</b>
+<label class="f">Аты</label><input class="fld" id="nName" placeholder="мысалы: Айгүл">
+<label class="f">Почта</label><input class="fld" id="nEmail" type="email" autocomplete="off">
+<label class="f">Пароль (кемінде 6 таңба)</label><input class="fld" id="nPass" type="password" autocomplete="new-password">
+<div class="err" id="nErr"></div>
+<button class="btn" style="margin-top:14px" id="nSave">Кассир қосу</button>
+<div class="hint">Кассир тек «Сату» бетін көреді. Түсім, пайда және баптаулар оған көрінбейді.</div></div>` : ""}
+<button class="btn sec" style="margin-top:18px" data-act="logout">${ic("logout", 20)}Шығу</button>`);
+if (!isAdmin()) return;
+document.querySelectorAll("[data-staff]").forEach((b) => (b.onclick = async () => {
+const u = S.staff.find((x) => x.id === b.dataset.staff); loading(true);
+try { await updateDoc(doc(db, "Users", u.id), { active: !u.active }); u.active = !u.active; profileSheet(); } catch (e) { toast(errText(e)); } finally { loading(false); }
+}));
+$("nSave").onclick = async () => {
+const b = $("nSave"); if (b.disabled) return; b.disabled = true; $("nErr").textContent = "";
+const name = $("nName").value.trim(), email = $("nEmail").value.trim(), pass = $("nPass").value;
+loading(true);
+try {
+if (!email || pass.length < 6) throw new Error("Почтаны және кемінде 6 таңбалы парольді жазыңыз.");
+const sec = initializeApp(firebaseConfig, "staff-" + Date.now()), sa = getAuth(sec);
+const cred = await createUserWithEmailAndPassword(sa, email, pass).catch((e) => { throw new Error(e.code === "auth/email-already-in-use" ? "Бұл почта бұрыннан тіркелген." : e.code === "auth/invalid-email" ? "Почта қате жазылған." : "Қолданушы жасалмады."); });
+await signOut(sa);
+await setDoc(doc(db, "Users", cred.user.uid), { role: "cashier", active: true, name, email, createdAt: serverTimestamp() });
+toast("Кассир қосылды ✓"); setTimeout(profileSheet, 300);
+} catch (e) { $("nErr").textContent = errText(e); b.disabled = false; }
+finally { loading(false); }
+};
+}
+async function allSalesSheet() {
+openSheet(`<h2>Барлық сатылымдар</h2><p class="sub">Соңғы 30 чек</p>${S.recentSales.map(saleRow).join("") || `<div class="empty">Сатылым жоқ</div>`}`);
+}
+function saleSheet(id) { const s = S.recentSales.find((x) => x.id === id); if (!s) return; openSheet(`<h2>Чек №${s.number}</h2><div style="margin-top:12px">${receiptHtml(s, isAdmin())}</div><div class="am" style="font-size:28px;font-weight:800;text-align:right">${fmt(s.total)}</div>`); }
+/* ---------- парақ / сканер ---------- */
+function openSheet(html) { $("sheet").innerHTML = `<div class="sheetwrap"><div class="backdrop" data-act="closeSheet"></div><div class="panel"><div class="grab"></div>${html}</div></div>`; }
+function closeSheet() { $("sheet").innerHTML = ""; form = null; }
+let scanStop = null;
+async function openScanner(onCode) {
+$("overlay").innerHTML = `<div class="overlay"><div class="scanner"><h2 style="margin:0;font-size:22px">Штрихкод сканері</h2>
+<div class="vf"><video id="scV" playsinline muted></video><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><s></s></div>
+<p id="scMsg" style="margin:0 0 14px;color:#aaa;font-size:14px">Штрихкодты көрініс ішіне орналастырыңыз</p>
+<input class="fld" id="scIn" inputmode="numeric" placeholder="немесе кодты қолмен жазыңыз">
+<button class="btn sec" style="max-width:300px;background:#2a2a2e;color:#fff" data-act="closeOverlay">Жабу</button></div></div>`;
+let done = false;
+const hit = (code) => { if (done || !code) return; done = true; try { navigator.vibrate?.(60); } catch {} closeOverlay(); onCode(String(code).trim()); };
+$("scIn").onkeydown = (e) => { if (e.key === "Enter") hit($("scIn").value); };
+const v = $("scV");
+try {
+if ("BarcodeDetector" in window) {
+const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+v.srcObject = st; await v.play();
+const det = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "qr_code"] });
+let on = true; scanStop = () => { on = false; st.getTracks().forEach((t) => t.stop()); };
+const loop = async () => { if (!on) return; try { const r = await det.detect(v); if (r[0]) return hit(r[0].rawValue); } catch {} setTimeout(loop, 180); };
+loop();
+} else {
+const { BrowserMultiFormatReader } = await import("https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm");
+const reader = new BrowserMultiFormatReader();
+const ctrl = await reader.decodeFromConstraints({ video: { facingMode: "environment" } }, v, (res) => { if (res) hit(res.getText()); });
+scanStop = () => ctrl.stop();
+if (done) stopScan();
+}
+} catch (e) { if ($("scMsg")) $("scMsg").textContent = "Камера ашылмады. Кодты қолмен жазып, Enter басыңыз."; }
+}
+function stopScan() { try { scanStop?.(); } catch {} scanStop = null; }
+const byCode = (c) => S.products.find((p) => p.barcode && p.barcode === c) || S.products.find((p) => p.sku && p.sku === c);
+/* ================= оқиғалар ================= */
+document.addEventListener("click", async (e) => {
+const t = e.target.closest("[data-go],[data-act],[data-add],[data-inc],[data-dec],[data-pay],[data-edit],[data-pcat],[data-sf],[data-adj],[data-per],[data-bar],[data-bara],[data-sale]");
+if (!t) return;
+const d = t.dataset;
+if (d.go) { closeSheet(); closeOverlay(); return go(d.go); }
+if (d.add) { addToCart(d.add); if (S.q) { S.q = ""; render(); } return; }
+if (d.inc) return addToCart(d.inc, 1);
+if (d.dec) { const c = S.cart.find((x) => x.id === d.dec); if (c) c.qty--; S.cart = S.cart.filter((x) => x.qty > 0); S.saleId = null; return render(); }
+if (d.pay) { S.pay = d.pay; S.saleId = null; return render(); }
+if (d.edit) { e.stopPropagation(); const p = S.products.find((x) => x.id === d.edit); return p && prodSheet(p); }
+if (d.pcat != null && t.classList.contains("chip")) { S.pcat = d.pcat; return render(); }
+if (d.sf) { S.sfilter = d.sf; S.showRecv = false; return render(); }
+if (d.adj) { const p = S.products.find((x) => x.id === d.adj); return p && adjSheet(p); }
+if (d.per) { S.period = Number(d.per); S.selBarA = null; return render(); }
+if (d.bar) { S.selBar = Number(d.bar); return render(); }
+if (d.bara) { S.selBarA = Number(d.bara); return render(); }
+if (d.sale) return saleSheet(d.sale);
+switch (d.act) {
+case "hide": S.hide = !S.hide; store.set("hide", S.hide); return render();
+case "finish": return finishSale();
+case "clearCart": S.cart = []; S.saleId = null; return render();
+case "newSale": closeOverlay(); return go("sale");
+case "toHome": closeOverlay(); return go("home");
+case "closeSheet": return closeSheet();
+case "closeOverlay": return closeOverlay();
+case "logout": closeSheet(); return signOut(auth);
+case "profile": return profileSheet();
+case "allSales": return allSalesSheet();
+case "newProd": closeSheet(); return prodSheet(null);
+case "cats": return catsSheet();
+case "imgDel": form.img = null; $("fPrev").innerHTML = thumb({ name: $("fName").value || "?" }); t.remove(); return;
+case "delProd": {
+const p = form.p; if (!confirm(`«${p.name}» өшірілсін бе? Сату және қойма тарихы сақталады.`)) return;
+loading(true); try { await deleteDoc(doc(db, "products", p.id)); closeSheet(); toast("Өшірілді"); } catch (er) { toast(errText(er)); } finally { loading(false); } return;
+}
+case "recv": closeSheet(); S.tab = "stock"; S.showRecv = true; return render(true);
+case "recvToggle": S.showRecv = !S.showRecv; return render();
+case "recvSave": {
+const b = $("rBtn"); if (b.disabled) return; $("rErr").textContent = "";
+const pid = $("rProd").value, q = Math.floor(num($("rQty").value) || 0), sup = $("rSup").value.trim();
+if (!pid) { $("rErr").textContent = "Тауарды таңдаңыз."; return; }
+if (q <= 0) { $("rErr").textContent = "Санын жазыңыз."; return; }
+b.disabled = true;
+try { const r = await moveStock({ pid, type: "in", qty: q, supplier: sup }); S.recvPid = ""; toast(r.dup ? "Бұл түсім бұрын тіркелген" : `Түсім қабылданды ✓ Қалдық: ${r.after}`); render(); }
+catch (er) { $("rErr").textContent = errText(er); b.disabled = false; }
+return;
+}
+case "editFromAdj": { const p = S.products.find((x) => x.id === d.id); return p && prodSheet(p); }
+case "scanSale": closeSheet(); if (S.tab !== "sale") go("sale"); return openScanner((c) => { const p = byCode(c); if (p) { addToCart(p.id); toast(`«${p.name}» себетке қосылды`); } else if (isAdmin()) { toast("Тауар табылмады — жаңа тауар ретінде қосыңыз"); prodSheet(null, { barcode: c }); } else toast("Бұл штрихкодпен тауар табылмады"); });
+case "scanProd": return openScanner((c) => { const p = byCode(c); if (p) prodSheet(p); else { S.pq = ""; toast("Тауар табылмады — жаңасын қосыңыз"); prodSheet(null, { barcode: c }); } });
+case "scanBar": { const keep = $("fBar"); return openScanner((c) => { if (keep && document.body.contains(keep)) keep.value = c; }); }
+}
+});
+document.addEventListener("input", (e) => {
+if (e.target.id === "saleQ") { S.q = e.target.value; render(); }
+if (e.target.id === "prodQ") { S.pq = e.target.value; render(); }
+if (e.target.id === "rProd") S.recvPid = e.target.value;
+});
+document.addEventListener("keydown", (e) => {
+if (e.key === "Enter" && e.target.id === "saleQ") { const p = byCode(e.target.value.trim()); if (p) { e.preventDefault(); addToCart(p.id); S.q = ""; render(); } }
+if (e.key === "Escape") { closeSheet(); closeOverlay(); }
+});
 </script>
 </body>
 </html>
