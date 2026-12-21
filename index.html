@@ -491,10 +491,9 @@ let unsubs = [];
 const isAdmin = () => S.role === "admin" && !S.cashMode;
 const taps = {};
 function tap3(k) {
-const now = Date.now(), t = taps[k] && now - taps[k].t < 1500 ? taps[k] : { n: 0 };
-t.n++; t.t = now; taps[k] = t;
+const now = Date.now(), t = taps[k] && now - taps[k].t0 < 1500 ? taps[k] : { n: 0, t0: now };
+t.n++; taps[k] = t;
 if (t.n >= 3) { delete taps[k]; return true; }
-toast(t.n === 1 ? tr("Тағы 2 рет басыңыз") : tr("Тағы 1 рет басыңыз"));
 return false;
 }
 function setCashMode(on) { S.cashMode = on; if (!on) { S.hide = true; store.set("hide", true); } store.set("cashMode", on); $("app").classList.toggle("cashier", !isAdmin()); closeSheet(); S.cart = S.cart || []; go(on ? "sale" : "home"); toast(on ? "Кассир режимі қосылды" : "Админ режимі"); }
