@@ -612,7 +612,7 @@ const res = q ? findProducts(q) : [];
 const freq = [...S.products].filter((p) => Number(p.qty) > 0).sort((a, b) => (b.sold || 0) - (a.sold || 0)).slice(0, 12);
 const head = isAdmin() ? `<h1 class="ttl">Касса</h1>` : `${vHeader(S.cashMode ? "Кассир режимі" : (S.me?.name || S.user?.email || "") + " · кассир")}<h1 class="ttl" style="margin-top:16px">Касса</h1>`;
 return `${head}
-<div class="srow"><label class="search">${ic("search", 20)}<input id="saleQ" placeholder="Тауарды іздеу…" value="${escA(S.q)}" autocomplete="off"></label>
+<div class="srow"><label class="search">${ic("search", 20)}<input id="saleQ" placeholder="Тауарды іздеу…" value="${escA(S.q)}" autocomplete="off" enterkeyhint="enter"></label>
 <button class="scanbtn" data-act="scanSale" aria-label="Сканер">${ic("scan", 24)}</button></div>
 ${q ? (res.length ? res.map((p) => `<div class="row tap" data-add="${p.id}"><div class="th">${thumb(p)}</div><div class="mid"><b class="wrap">${esc(p.name)}</b><small>${p.description ? `${esc(p.description)} · ` : ""}${fmt(price(p))}</small></div><div class="end"><span class="scanbtn" style="width:36px;height:36px;border-radius:11px">${ic("plus", 18)}</span></div></div>`).join("") : `<div class="empty">Тауар табылмады</div>`)
 : (() => { const H = hits(), L = H.length ? H : freq.slice(0, 8); if (!L.length && !isAdmin()) return "";
@@ -1550,7 +1550,7 @@ if (e.target.id === "saleQ") { S.q = e.target.value; render(); }
 if (e.target.id === "prodQ") { S.pq = e.target.value; render(); }
 });
 document.addEventListener("keydown", (e) => {
-if (e.key === "Enter" && e.target.id === "saleQ") { const p = byCode(e.target.value.trim()); if (p) { e.preventDefault(); addToCart(p.id); S.q = ""; render(); } }
+if (e.key === "Enter" && e.target.id === "saleQ") { e.preventDefault(); const v = e.target.value.trim(); if (!v) return; const p = byCode(v) || findProducts(v, 1)[0]; if (p) { addToCart(p.id); S.q = ""; render(); setTimeout(() => $("saleQ")?.focus(), 0); } else toast("Тауар табылмады"); }
 if (e.key === "Escape") { closeSheet(); closeOverlay(); }
 });
 </script>
