@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MylnitsaStock — Қойма</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1d2433; --muted:#6b7385; --accent:#2f6fed; --danger:#d93a3a; --ok:#1f9d55; --line:#e3e6ec; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:18px; margin:0; }
+  header .who { font-size:13px; color:var(--muted); }
+  main { max-width:900px; margin:0 auto; padding:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .hidden { display:none !important; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:15px; }
+  button { cursor:pointer; border:0; border-radius:8px; padding:10px 14px; font-size:14px; font-weight:600; }
+  .btn { background:var(--accent); color:#fff; }
+  .btn-light { background:#eef1f6; color:var(--text); }
+  .btn-danger { background:#fdecec; color:var(--danger); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  .row > div { flex:1 1 140px; }
+  .msg { margin-top:10px; font-size:14px; }
+  .msg.err { color:var(--danger); }
+  .msg.ok { color:var(--ok); }
+  .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+  .toolbar input { flex:1; }
+  .item { display:grid; grid-template-columns: 1fr auto; gap:8px; padding:12px 0; border-top:1px solid var(--line); }
+  .item:first-child { border-top:0; }
+  .item .name { font-weight:600; }
+  .item .meta { font-size:13px; color:var(--muted); margin-top:2px; }
+  .qty { display:flex; align-items:center; gap:6px; }
+  .qty button { width:34px; height:34px; padding:0; font-size:18px; }
+  .qty .n { min-width:36px; text-align:center; font-weight:700; }
+  .low { color:var(--danger); }
+  .actions { display:flex; gap:6px; margin-top:6px; }
+  .actions button { padding:6px 10px; font-size:13px; }
+  .empty { color:var(--muted); text-align:center; padding:20px 0; }
+  .summary { font-size:14px; color:var(--muted); margin-bottom:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧼 MylnitsaStock</h1>
+  <div>
+    <span class="who" id="who"></span>
+    <button class="btn-light hidden" id="logoutBtn">Шығу</button>
+  </div>
+</header>
+
+<main>
+  <!-- Кіру -->
+  <section class="card hidden" id="loginBox">
+    <h2 style="margin-top:0">Кіру</h2>
+    <form id="loginForm">
+      <label for="email">Почта</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Пароль</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div style="margin-top:14px"><button class="btn" type="submit">Кіру</button></div>
+      <div class="msg err" id="loginMsg"></div>
+    </form>
+  </section>
+
+  <!-- Рұқсат жоқ -->
+  <section class="card hidden" id="denyBox">
+    <h2 style="margin-top:0">Рұқсат жоқ</h2>
+    <p>Бұл аккаунт админ емес. Басқа аккаунтпен кіріп көріңіз.</p>
+  </section>
+
+  <!-- Панель -->
+  <section class="hidden" id="panel">
+    <div class="card">
+      <h2 style="margin-top:0" id="formTitle">Жаңа тауар қосу</h2>
+      <form id="itemForm">
+        <div class="row">
+          <div style="flex:2 1 220px"><label for="fName">Атауы</label><input id="fName" required></div>
+          <div><label for="fPrice">Бағасы (₸)</label><input id="fPrice" type="number" min="0" step="1" required></div>
+          <div><label for="fQty">Саны (дана)</label><input id="fQty" type="number" min="0" step="1" required></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" type="submit" id="saveBtn">Қосу</button>
+          <button class="btn-light hidden" type="button" id="cancelEdit">Бас тарту</button>
+        </div>
+        <div class="msg" id="formMsg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <input id="search" placeholder="Іздеу...">
+      </div>
+      <div class="summary" id="summary"></div>
+      <div id="list"><div class="empty">Жүктелуде...</div></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, doc, getDoc, addDoc, updateDoc, deleteDoc, onSnapshot, increment, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDfE4xpzLWnJczM7oZchLuHk6fIQp6uLi8",
+    authDomain: "mylnitsastock.firebaseapp.com",
+    projectId: "mylnitsastock",
+    storageBucket: "mylnitsastock.firebasestorage.app",
+    messagingSenderId: "624784015807",
+    appId: "1:624784015807:web:4bd307ba7f25955bb5a10a"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const productsRef = collection(db, "products");
+
+  const $ = (id) => document.getElementById(id);
+  const show = (el, yes) => el.classList.toggle("hidden", !yes);
+  const LOW = 3; // осыдан аз қалса қызылмен көрсетеді
+
+  let items = [];
+  let editingId = null;
+  let unsub = null;
+
+  // ---- Кіру / шығу ----
+  $("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("loginMsg").textContent = "";
+    try {
+      await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value);
+    } catch (err) {
+      $("loginMsg").textContent = "Почта немесе пароль қате.";
+    }
+  });
+  $("logoutBtn").addEventListener("click", () => signOut(auth));
+
+  onAuthStateChanged(auth, async (user) => {
+    if (unsub) { unsub(); unsub = null; }
+    show($("loginBox"), !user);
+    show($("logoutBtn"), !!user);
+    show($("panel"), false);
+    show($("denyBox"), false);
+    $("who").textContent = user ? user.email : "";
+    if (!user) return;
+
+    let isAdmin = false;
+    try {
+      const snap = await getDoc(doc(db, "Users", user.uid));
+      const d = snap.exists() ? snap.data() : {};
+      isAdmin = d.role === "admin" && d.active === true;
+    } catch (e) { isAdmin = false; }
+
+    if (!isAdmin) { show($("denyBox"), true); return; }
+    show($("panel"), true);
+    unsub = onSnapshot(query(productsRef, orderBy("name")), (snap) => {
+      items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      render();
+    }, (err) => {
+      $("list").innerHTML = '<div class="empty">Деректерді жүктеу мүмкін болмады.</div>';
+    });
+  });
+
+  // ---- Тізім ----
+  const money = (n) => Number(n || 0).toLocaleString("ru-RU") + " ₸";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  function render() {
+    const q = $("search").value.trim().toLowerCase();
+    const list = items.filter((i) => !q || String(i.name || "").toLowerCase().includes(q));
+    const totalQty = items.reduce((s, i) => s + Number(i.qty || 0), 0);
+    const totalSum = items.reduce((s, i) => s + Number(i.qty || 0) * Number(i.price || 0), 0);
+    $("summary").textContent = `Тауар түрі: ${items.length} · Барлығы: ${totalQty} дана · Жалпы құны: ${money(totalSum)}`;
+
+    if (!list.length) {
+      $("list").innerHTML = `<div class="empty">${items.length ? "Ештеңе табылмады." : "Әзірге тауар жоқ. Жоғарыдан қосыңыз."}</div>`;
+      return;
+    }
+    $("list").innerHTML = list.map((i) => `
+      <div class="item">
+        <div>
+          <div class="name">${esc(i.name)}</div>
+          <div class="meta">${money(i.price)}</div>
+          <div class="actions">
+            <button class="btn-light" data-edit="${i.id}">Өзгерту</button>
+            <button class="btn-danger" data-del="${i.id}">Өшіру</button>
+          </div>
+        </div>
+        <div class="qty">
+          <button class="btn-light" data-dec="${i.id}">−</button>
+          <span class="n ${Number(i.qty) <= LOW ? "low" : ""}">${Number(i.qty || 0)}</span>
+          <button class="btn-light" data-inc="${i.id}">+</button>
+        </div>
+      </div>`).join("");
+  }
+  $("search").addEventListener("input", render);
+
+  $("list").addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const id = b.dataset.inc || b.dataset.dec || b.dataset.edit || b.dataset.del;
+    const item = items.find((i) => i.id === id);
+    if (!item) return;
+    try {
+      if (b.dataset.inc) await updateDoc(doc(db, "products", id), { qty: increment(1), updatedAt: serverTimestamp() });
+      if (b.dataset.dec && Number(item.qty) > 0) await updateDoc(doc(db, "products", id), { qty: increment(-1), updatedAt: serverTimestamp() });
+      if (b.dataset.edit) startEdit(item);
+      if (b.dataset.del && confirm(`«${item.name}» өшірілсін бе?`)) await deleteDoc(doc(db, "products", id));
+    } catch (err) {
+      alert("Сақтау мүмкін болмады. Интернетті тексеріңіз.");
+    }
+  });
+
+  // ---- Қосу / өзгерту ----
+  function startEdit(item) {
+    editingId = item.id;
+    $("fName").value = item.name || "";
+    $("fPrice").value = item.price ?? "";
+    $("fQty").value = item.qty ?? "";
+    $("formTitle").textContent = "Тауарды өзгерту";
+    $("saveBtn").textContent = "Сақтау";
+    show($("cancelEdit"), true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function resetForm() {
+    editingId = null;
+    $("itemForm").reset();
+    $("formTitle").textContent = "Жаңа тауар қосу";
+    $("saveBtn").textContent = "Қосу";
+    show($("cancelEdit"), false);
+  }
+  $("cancelEdit").addEventListener("click", resetForm);
+
+  $("itemForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = {
+      name: $("fName").value.trim(),
+      price: Number($("fPrice").value),
+      qty: Number($("fQty").value),
+      updatedAt: serverTimestamp()
+    };
+    const msg = $("formMsg");
+    msg.className = "msg"; msg.textContent = "";
+    try {
+      if (editingId) {
+        await updateDoc(doc(db, "products", editingId), data);
+        msg.textContent = "Сақталды ✓";
+      } else {
+        await addDoc(productsRef, { ...data, createdAt: serverTimestamp() });
+        msg.textContent = "Қосылды ✓";
+      }
+      msg.classList.add("ok");
+      resetForm();
+    } catch (err) {
+      msg.classList.add("err");
+      msg.textContent = "Сақтау мүмкін болмады.";
+    }
+  });
+</script>
+</body>
+</html>
