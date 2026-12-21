@@ -723,7 +723,7 @@ return `<div class="dock">
 ${q && res.length > 1 ? `<div class="dhead"><span>Табылды: ${res.length}</span>${res.length > 3 ? `<span>↕ сырғытыңыз</span>` : ""}</div>` : ""}${q ? `<div class="dres">${res.length ? res.map((p) => `<div class="row tap" data-add="${p.id}"><div class="th">${thumb(p)}</div><div class="mid"><b class="wrap">${esc(p.name)}</b><small>${p.description ? `${esc(p.description)} · ` : ""}${fmt(price(p))}</small></div><div class="end"><span class="scanbtn" style="width:36px;height:36px;border-radius:11px">${ic("plus", 18)}</span></div></div>`).join("") : `<div class="empty" style="padding:14px">Тауар табылмады</div>`}</div>` : ""}
 <div class="sbar"><label class="search s3d">${ic("search", 20)}<input id="saleQ" placeholder="Тауардың атауы" value="${escA(S.q)}" autocomplete="off" enterkeyhint="enter"></label>
 <button class="scan3d" data-act="scanSale" aria-label="Сканер"><svg width="28" height="28" viewBox="0 0 32 32"><path d="M5 10V7a2 2 0 0 1 2-2h3M22 5h3a2 2 0 0 1 2 2v3M27 22v3a2 2 0 0 1-2 2h-3M10 27H7a2 2 0 0 1-2-2v-3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 11v10M14 11v10M17.5 11v10M21 11v10" stroke="#fff" stroke-width="1.8"/></svg></button></div>
-${S.cart.length ? vCobar() : q ? "" : `<button class="histb" data-act="hist">${ic("clock", 15, 2.2)}<span>Тапсырыс тарихы</span><b>${todaySales().length}</b></button>`}</div>`;
+${S.cart.length ? vCobar() : q ? "" : `<button class="histb" data-act="hist">${ic("clock", 15, 2.2)}<span>Тапсырыс тарихы</span></button>`}</div>`;
 }
 function giveOpts(t) {
 const o = [t]; for (const st of [500, 1000, 2000, 5000, 10000, 20000]) { const v = Math.ceil(t / st) * st; if (v > t && !o.includes(v)) o.push(v); }
