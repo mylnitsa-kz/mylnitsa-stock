@@ -205,6 +205,8 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .login h2{margin:0 0 2px;font-size:22px}
 .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);background:#fff}
 .who{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;background:var(--g1);border-radius:999px;padding:3px;gap:2px}.lang button{border:0;background:none;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;color:var(--mut)}.lang button.on{background:var(--red);color:#fff}
+.lp{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:16px}.lp .lang{background:rgba(255,255,255,.2)}.lp .lang button{color:#fff}.lp .lang button.on{background:#fff;color:var(--red)}
 .role{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--redl);color:var(--red)}
 </style>
 </head>
@@ -214,6 +216,7 @@ select.fld{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 <div class="loader hidden" id="loader"></div>
 <!-- КІРУ -->
 <div class="login hidden" id="login">
+<div class="lp" id="lpLogin"></div>
 <img class="em lg" alt="">
 <div class="wm">МЫЛЬНИЦА</div>
 <div class="tg">хозяйственные товары</div>
@@ -254,31 +257,55 @@ appId: "1:624784015807:web:4bd307ba7f25955bb5a10a"
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const store0 = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
 /* ================= көмекшілер ================= */
 const $ = (id) => document.getElementById(id);
 const show = (id, on) => $(id).classList.toggle("hidden", !on);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const escA = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const WJ = "\u2060";
+const M = (s) => WJ + String(s ?? "") + WJ; // қолданушы деректері аударылмайды
+const esc = (s) => { const v = escA(s); return v ? M(v) : v; };
 const num = (v) => (v === "" || v == null || isNaN(Number(v)) ? null : Number(v));
 const fmt = (n) => Math.round(Number(n) || 0).toLocaleString("ru-RU").replace(/,/g, " ") + " ₸";
 const LOGO = "data:image/png;base64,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";
 document.querySelectorAll("img.lg").forEach((i) => (i.src = LOGO));
-const MON = ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
-const MONC = ["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"];
-const DOW = ["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"];
-const DOWS = ["Жс","Дс","Сс","Ср","Бс","Жм","Сб"];
+const LANG = store0("lang", "kk"), RUS = LANG === "ru";
+const MON = RUS ? ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"] : ["қаңтар","ақпан","наурыз","сәуір","мамыр","маусым","шілде","тамыз","қыркүйек","қазан","қараша","желтоқсан"];
+const MONC = RUS ? ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"] : ["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"];
+const DOW = RUS ? ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"] : ["жексенбі","дүйсенбі","сейсенбі","сәрсенбі","бейсенбі","жұма","сенбі"];
+const DOWS = RUS ? ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"] : ["Жс","Дс","Сс","Ср","Бс","Жм","Сб"];
 const pad = (n) => String(n).padStart(2, "0");
 const dayKey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const hhmm = (d) => pad(d.getHours()) + ":" + pad(d.getMinutes());
 const tsDate = (t) => (t?.toDate ? t.toDate() : t instanceof Date ? t : null);
 const newId = (c) => doc(collection(db, c)).id;
-const PAY = { cash: "Қолма-қол", card: "Карта", kaspi: "Kaspi" };
+const PAY = RUS ? { cash: "Наличные", card: "Карта", kaspi: "Kaspi" } : { cash: "Қолма-қол", card: "Карта", kaspi: "Kaspi" };
 const errText = (e) => (e?.code === "permission-denied" ? "Рұқсат жоқ." : e?.code === "unavailable" ? "Интернет байланысы жоқ." : e?.message || String(e));
 let busy = 0;
 const loading = (on) => { busy = Math.max(0, busy + (on ? 1 : -1)); show("loader", busy > 0); };
 let toastT;
-const toast = (t) => { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2400); };
+const toast = (t) => { const el = $("toast"); el.textContent = tr(t); el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2400); };
 const store = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+/* ================= тіл (ҚАЗ / РУС) ================= */
+const RU_PAIRS = [["Барлығы","Все"],["Жүктелуде…", "Загрузка…"], ["Жүйеге кіру", "Вход в систему"], ["Кіру", "Войти"], ["Парольді ұмыттыңыз ба?", "Забыли пароль?"], ["Бұл аккаунтқа жүйеге кіруге рұқсат берілмеген немесе ол өшірілген. Админге хабарласыңыз.", "У этого аккаунта нет доступа или он отключён. Обратитесь к администратору."], ["Рұқсат жоқ.", "Нет доступа."], ["Рұқсат жоқ", "Нет доступа"], ["Шығу", "Выйти"], ["Интернет байланысы жоқ.", "Нет подключения к интернету."], ["Бітті", "Закончился"], ["Аз қалды", "Мало"], ["Сурет ашылмады", "Не удалось открыть фото"], ["Тым көп әрекет. Кейінірек қайталаңыз.", "Слишком много попыток. Повторите позже."], ["Почта немесе пароль қате.", "Неверная почта или пароль."], ["Алдымен почтаңызды жазыңыз.", "Сначала введите почту."], ["Парольді жаңарту сілтемесі почтаңызға жіберілді", "Ссылка для сброса пароля отправлена на почту"], ["Хат жіберілмеді. Почтаны тексеріңіз.", "Письмо не отправлено. Проверьте почту."], ["Басты бетке өту", "На главную"], ["Басты бет", "Главная"], ["Аналитика", "Аналитика"], ["кешегіден", "к вчера"], ["жаңа", "новое"], ["Қайырлы түн!", "Доброй ночи!"], ["Қайырлы таң!", "Доброе утро!"], ["Қайырлы күн!", "Добрый день!"], ["Қайырлы кеш!", "Добрый вечер!"], ["Көрсету", "Показать"], ["Жасыру", "Скрыть"], ["Бүгінгі түсім", "Выручка сегодня"], ["Бүгінгі пайда", "Прибыль сегодня"], ["Сатылымдар саны", "Кол-во продаж"], ["Сатылымдар", "Продажи"], ["Орташа чек", "Средний чек"], ["Жаңа сату", "Новая продажа"], ["Сканерлеу", "Сканировать"], ["Тауар қосу", "Добавить товар"], ["Соңғы 7 күндегі сату", "Продажи за 7 дней"], ["Бағанды басыңыз", "Нажмите на столбец"], ["Соңғы сатылымдар", "Последние продажи"], ["Барлық сатылымдар", "Все продажи"], ["Әзірге сатылым жоқ", "Пока нет продаж"], ["Сатылым жоқ", "Продаж нет"], ["Тауарды іздеу…", "Поиск товара…"], ["Тауар табылмады (өшірілген болуы мүмкін).", "Товар не найден (возможно, удалён)."], ["Тауар табылмады — жаңа тауар ретінде қосыңыз", "Товар не найден — добавьте как новый"], ["Тауар табылмады — жаңасын қосыңыз", "Товар не найден — добавьте новый"], ["Бұл штрихкодпен тауар табылмады", "Товар с таким штрихкодом не найден"], ["Тауар табылмады.", "Товар не найден."], ["Тауар табылмады", "Товар не найден"], ["Жиі сатылатындар", "Часто продаваемые"], ["Себет бос. Тауарды іздеңіз, сканерлеңіз немесе жоғарыдан таңдаңыз.", "Корзина пуста. Найдите товар, отсканируйте или выберите выше."], ["Себет", "Корзина"], ["Тазалау", "Очистить"], ["Жалпы сома", "Итого"], ["Сатуды аяқтау", "Завершить продажу"], ["Сату сәтті аяқталды!", "Продажа завершена!"], ["Сату және қойма тарихы сақталады.", "История продаж и склада сохранится."], ["қоймада тек", "на складе только"], ["Қоймада тек", "На складе только"], ["дана қалды.", "шт. осталось."], ["дана бар.", "шт."], ["Уақыты", "Время"], ["Тауар саны", "Кол-во товаров"], ["Төлем түрі", "Оплата"], ["Жалпы пайда", "Валовая прибыль"], ["Пайда", "Прибыль"], ["Атауы, артикул, штрихкод…", "Название, артикул, штрихкод…"], ["Ішкі категорияларды үтір арқылы жазыңыз", "Подкатегории пишите через запятую"], ["ішкі категория жоқ", "нет подкатегорий"], ["Ішкі категориялар", "Подкатегории"], ["Ішкі категория", "Подкатегория"], ["Әзірге категория жоқ", "Категорий пока нет"], ["Жаңа категория", "Новая категория"], ["Категориялар", "Категории"], ["Мұндай категория бар.", "Такая категория уже есть."], ["Бұл категорияда", "В этой категории"], ["тауар бар. Алдымен оларды ауыстырыңыз.", "товаров. Сначала перенесите их."], ["Әзірге тауар жоқ. Жоғарыдағы «+» батырмасын басыңыз.", "Товаров пока нет. Нажмите «+» вверху."], ["Бұл тізімде тауар жоқ", "В этом списке нет товаров"], ["Әзірге тауар жоқ", "Товаров пока нет"], ["Ештеңе табылмады", "Ничего не найдено"], ["Тауарды өзгерту", "Изменить товар"], ["Өзгерту:", "Изменить:"], ["Өзгерту", "Изменить"], ["Жаңа тауар", "Новый товар"], ["Сурет таңдау", "Выбрать фото"], ["Суретті алып тастау", "Удалить фото"], ["Суретті ашу мүмкін болмады", "Не удалось открыть фото"], ["Атауын жазыңыз.", "Введите название."], ["Атауы *", "Название *"], ["Атауы", "Название"], ["Сатып алу бағасымен", "по закупочной цене"], ["сатып алу бағасымен", "по закупочной цене"], ["Сатып алу:", "Закупка:"], ["Сатып алу", "Закупка"], ["Сату *", "Продажа *"], ["Жеңілдік", "Скидка"], ["Бастапқы саны", "Начальное кол-во"], ["Бастапқы қалдық", "Начальный остаток"], ["«Аз қалды» шегі", "Порог «Мало»"], ["Қалдықты «Қойма» бөлімінен өзгертіңіз — тарихы сақталады.", "Остаток меняйте в разделе «Склад» — история сохранится."], ["Сипаттама", "Описание"], ["Бас тарту", "Отмена"], ["Сақтау", "Сохранить"], ["Тауарды өшіру", "Удалить товар"], ["Бір данадан пайда:", "Прибыль с 1 шт.:"], ["Бұл штрихкод", "Этот штрихкод уже у товара"], ["Бұл артикул", "Этот артикул уже у товара"], ["тауарында бар.", "."], ["Тауар қосылды", "Товар добавлен"], ["Сақталды", "Сохранено"], ["Баға тарихы", "История цен"], ["мысалы: Кремдер, Шампуньдер", "например: Кремы, Шампуни"], ["Сурет", "Фото"], ["өшірілсін бе?", "удалить?"], ["Өшірілді", "Удалено"], ["Өшіру", "Удалить"], ["Бұғаттау", "Отключить"], ["Қосу", "Включить"], ["Барлық тауар", "Всего товаров"], ["Қойма құны", "Стоимость склада"], ["Тауар түсімі", "Приход товара"], ["— тауарды таңдаңыз —", "— выберите товар —"], ["Тауарды таңдаңыз.", "Выберите товар."], ["Жеткізуші", "Поставщик"], ["міндетті емес", "необязательно"], ["Түсімді қабылдау", "Принять приход"], ["Түсім қабылданды", "Приход принят"], ["Бұл түсім бұрын тіркелген", "Этот приход уже записан"], ["Соңғы түсімдер", "Последние приходы"], ["Әзірге түсім жоқ", "Приходов пока нет"], ["Түсім · соңғы", "Выручка · последние"], ["Күнделікті түсім", "Выручка по дням"], ["Түсім", "Приход"], ["Қозғалыс тарихы", "История движения"], ["Шығыс", "Расход"], ["Түзету", "Корректировка"], ["Сан өзгермеген.", "Количество не изменилось."], ["Қазір қоймада:", "Сейчас на складе:"], ["Кіріс", "Приход"], ["Ескертпе", "Примечание"], ["мысалы: бүлінген, қайтарылды", "например: брак, возврат"], ["Тауар карточкасын ашу", "Открыть карточку товара"], ["Нақты қалдық (санап шыққандағы)", "Фактический остаток (после пересчёта)"], ["Санын дұрыс жазыңыз.", "Введите правильное количество."], ["Санын жазыңыз.", "Введите количество."], ["Бұл операция бұрын тіркелген", "Эта операция уже записана"], ["Жаңа қалдық:", "Новый остаток:"], ["Қалдық:", "Остаток:"], ["Қалдық", "Остаток"], ["қалдық", "остаток"], ["алдыңғы кезеңде дерек жоқ", "нет данных за прошлый период"], ["алдыңғы кезеңнен", "к прошлому периоду"], ["күніне", "в день"], ["Айлық статистика", "Статистика по месяцам"], ["Ең көп сатылғандар", "Топ продаж"], ["Қызметкерлер", "Сотрудники"], ["өшірілген", "отключён"], ["сіз", "вы"], ["Жаңа кассир қосу", "Добавить кассира"], ["Кассир қосу", "Добавить кассира"], ["Кассир қосылды", "Кассир добавлен"], ["мысалы: Айгүл", "например: Айгуль"], ["Пароль (кемінде 6 таңба)", "Пароль (минимум 6 символов)"], ["Кассир тек «Сату» бетін көреді. Түсім, пайда және баптаулар оған көрінбейді.", "Кассир видит только «Продажу». Выручка, прибыль и настройки ему не видны."], ["Почтаны және кемінде 6 таңбалы парольді жазыңыз.", "Введите почту и пароль не короче 6 символов."], ["Бұл почта бұрыннан тіркелген.", "Эта почта уже зарегистрирована."], ["Почта қате жазылған.", "Неверный формат почты."], ["Қолданушы жасалмады.", "Не удалось создать пользователя."], ["Аты", "Имя"], ["Соңғы 30 чек", "Последние 30 чеков"], ["Штрихкод сканері", "Сканер штрихкода"], ["Штрихкодты көрініс ішіне орналастырыңыз", "Наведите камеру на штрихкод"], ["немесе кодты қолмен жазыңыз", "или введите код вручную"], ["Камера ашылмады. Кодты қолмен жазып, Enter басыңыз.", "Камера не открылась. Введите код и нажмите Enter."], ["Жабу", "Закрыть"], ["себетке қосылды", "добавлен в корзину"], ["Тауарлар", "Товары"], ["Тауар", "Товар"], ["тауар", "товаров"], ["Сату", "Продажа"], ["Қойма", "Склад"], ["Саны", "Количество"], ["дана", "шт."], ["түр", "видов"], ["күн", "дн."], ["соңғы", "последние"], ["пайда", "прибыль"], ["жоқ", "нет"], ["кассир", "кассир"], ["Кассир", "Кассир"], ["Админ", "Админ"]];
+const LT = "А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіA-Za-z";
+const RU_RX = RU_PAIRS.sort((a, b) => b[0].length - a[0].length).map(([k, v]) => [new RegExp("(?<![" + LT + "])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![" + LT + "])", "g"), v]);
+function trSeg(t) { for (const [r, v] of RU_RX) t = t.replace(r, v); return t; }
+function tr(t) { if (!RUS || !t) return t; return String(t).split(WJ).map((x, i) => (i % 2 ? x : trSeg(x))).join(WJ); }
+function trTree(root) {
+if (!RUS || !root) return;
+if (root.nodeType === 3) { const n = tr(root.nodeValue); if (n !== root.nodeValue) root.nodeValue = n; return; }
+if (root.nodeType !== 1) return;
+for (const a of ["placeholder", "aria-label"]) root.querySelectorAll?.("[" + a + "]").forEach((el) => { const v = el.getAttribute(a), n = tr(v); if (n !== v) el.setAttribute(a, n); });
+const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let x;
+while ((x = w.nextNode())) { if (x.parentElement?.closest("textarea,script,style")) continue; const n = tr(x.nodeValue); if (n !== x.nodeValue) x.nodeValue = n; }
+}
+const langPill = () => `<span class="lang"><button class="${RUS ? "" : "on"}" data-lang="kk">ҚАЗ</button><button class="${RUS ? "on" : ""}" data-lang="ru">РУС</button></span>`;
+if (RUS) { document.documentElement.lang = "ru"; document.title = "Мыльница · Склад"; }
+$("lpLogin").innerHTML = langPill();
+trTree(document.body);
+if (RUS) new MutationObserver((ms) => ms.forEach((m) => { if (m.type === "characterData") trTree(m.target); else m.addedNodes.forEach(trTree); })).observe(document.body, { childList: true, subtree: true, characterData: true });
 const I = {
 home: "M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
 sale: "M6 2h12v20l-3-2-3 2-3-2-3 2z M9 7h6 M9 11h6 M9 15h4",
@@ -397,7 +424,7 @@ function chg(a, b) { if (!b) return a ? `<em>↑ жаңа</em>` : `<em style="co
 const money = (n) => (S.hide ? "••••• ₸" : fmt(n));
 function vHeader(sub) {
 return `<div class="hd"><div class="brand"><div class="logo"><img src="${LOGO}" alt=""></div><div><b>Мыльница</b><small>${esc(sub || "Mylnitsa Stock")}</small></div></div>
-<button class="ibtn" data-act="profile" aria-label="Профиль">${ic("user", 22)}</button></div>`;
+<div class="who">${langPill()}<button class="ibtn" data-act="profile" aria-label="Профиль">${ic("user", 22)}</button></div></div>`;
 }
 function vHome() {
 const now = new Date(), h = now.getHours();
@@ -446,7 +473,7 @@ const res = q ? S.products.filter((p) => [p.name, p.sku, p.barcode, p.brand].som
 const freq = [...S.products].filter((p) => Number(p.qty) > 0).sort((a, b) => (b.sold || 0) - (a.sold || 0)).slice(0, 12);
 const head = isAdmin() ? `<h1 class="ttl">Сату</h1>` : `${vHeader((S.me?.name || S.user?.email || "") + " · кассир")}<h1 class="ttl" style="margin-top:16px">Сату</h1>`;
 return `${head}
-<div class="srow"><label class="search">${ic("search", 20)}<input id="saleQ" placeholder="Тауарды іздеу…" value="${esc(S.q)}" autocomplete="off"></label>
+<div class="srow"><label class="search">${ic("search", 20)}<input id="saleQ" placeholder="Тауарды іздеу…" value="${escA(S.q)}" autocomplete="off"></label>
 <button class="scanbtn" data-act="scanSale" aria-label="Сканер">${ic("scan", 24)}</button></div>
 ${q ? (res.length ? res.map((p) => `<div class="row tap" data-add="${p.id}"><div class="th">${thumb(p)}</div><div class="mid"><b>${esc(p.name)}</b><small>${fmt(price(p))} · қалдық ${p.qty || 0}</small></div><div class="end"><span class="scanbtn" style="width:36px;height:36px;border-radius:11px">${ic("plus", 18)}</span></div></div>`).join("") : `<div class="empty">Тауар табылмады</div>`)
 : freq.length ? `<div class="sech" style="margin-top:6px"><h3 style="font-size:16px">Жиі сатылатындар</h3></div><div class="mini">${freq.map((p) => `<button class="mc" data-add="${p.id}"><div class="th">${thumb(p)}</div><b>${esc(p.name)}</b><span>${fmt(price(p))}</span></button>`).join("")}</div>` : ""}
@@ -463,7 +490,7 @@ return `<div class="cobar"><div class="pays">${Object.entries(PAY).map(([k, v]) 
 function addToCart(id, n = 1) {
 const p = S.products.find((x) => x.id === id); if (!p) return;
 const c = S.cart.find((x) => x.id === id), have = c ? c.qty : 0;
-if (have + n > Number(p.qty || 0)) { toast(`«${p.name}» қоймада тек ${p.qty || 0} дана`); return; }
+if (have + n > Number(p.qty || 0)) { toast(`«${M(p.name)}» қоймада тек ${p.qty || 0} дана`); return; }
 if (c) c.qty += n; else S.cart.push({ id, qty: n });
 S.cart = S.cart.filter((x) => x.qty > 0); S.saleId = null; render();
 }
@@ -483,7 +510,7 @@ const items = []; let total = 0, cost = 0, count = 0;
 snaps.forEach((s, i) => {
 if (!s.exists()) throw new Error("Тауар табылмады (өшірілген болуы мүмкін).");
 const p = s.data(), n = cart[i].qty;
-if (Number(p.qty || 0) < n) throw new Error(`«${p.name}» қоймада тек ${p.qty || 0} дана қалды.`);
+if (Number(p.qty || 0) < n) throw new Error(`«${M(p.name)}» қоймада тек ${p.qty || 0} дана қалды.`);
 const pr = price(p), bp = Number(p.buyPrice || 0);
 items.push({ productId: s.id, name: p.name, qty: n, price: pr, buyPrice: bp });
 total += pr * n; cost += bp * n; count += n;
@@ -527,7 +554,7 @@ const q = S.pq.trim().toLowerCase();
 const list = S.products.filter((p) => (!S.pcat || p.categoryId === S.pcat) && (!q || [p.name, p.sku, p.barcode, p.brand].some((x) => String(x || "").toLowerCase().includes(q))));
 const catName = (id) => S.cats.find((c) => c.id === id)?.name || "";
 return `<div class="ph"><h1 class="ttl">Тауарлар</h1><button class="scanbtn" data-act="newProd" aria-label="Тауар қосу">${ic("plus", 24, 2.2)}</button></div>
-<div class="srow"><label class="search">${ic("search", 20)}<input id="prodQ" placeholder="Атауы, артикул, штрихкод…" value="${esc(S.pq)}" autocomplete="off"></label>
+<div class="srow"><label class="search">${ic("search", 20)}<input id="prodQ" placeholder="Атауы, артикул, штрихкод…" value="${escA(S.pq)}" autocomplete="off"></label>
 <button class="scanbtn" data-act="scanProd" aria-label="Сканер">${ic("scan", 24)}</button></div>
 <div class="chips"><button class="chip ${!S.pcat ? "on" : ""}" data-pcat="">Барлығы<b>${S.products.length}</b></button>
 ${S.cats.map((c) => `<button class="chip ${S.pcat === c.id ? "on" : ""}" data-pcat="${c.id}">${esc(c.name)}<b>${S.products.filter((p) => p.categoryId === c.id).length}</b></button>`).join("")}
@@ -548,18 +575,18 @@ openSheet(`<h2>${p ? "Тауарды өзгерту" : "Жаңа тауар"}</h
 <div class="photo" style="margin-top:12px"><div class="th" id="fPrev">${thumb(p || { name: "+" })}</div>
 <div><label class="btn sm sec" style="display:inline-flex;cursor:pointer">${ic("plus", 18)} Сурет таңдау<input type="file" accept="image/*" id="fImg" hidden></label>
 ${p?.image ? `<button type="button" class="link" style="text-align:left;margin-top:8px" data-act="imgDel">Суретті алып тастау</button>` : ""}</div></div>
-<label class="f">Атауы *</label><input class="fld" id="fName" required value="${esc(p?.name)}">
-<label class="f">Штрихкод</label><div class="fwrap"><input class="fld" id="fBar" inputmode="numeric" value="${esc(p?.barcode ?? preset.barcode ?? "")}"><button type="button" class="scanbtn" data-act="scanBar">${ic("scan", 22)}</button></div>
-<div class="two"><div><label class="f">Артикул</label><input class="fld" id="fSku" value="${esc(p?.sku)}"></div><div><label class="f">Бренд</label><input class="fld" id="fBrand" value="${esc(p?.brand)}"></div></div>
+<label class="f">Атауы *</label><input class="fld" id="fName" required value="${escA(p?.name)}">
+<label class="f">Штрихкод</label><div class="fwrap"><input class="fld" id="fBar" inputmode="numeric" value="${escA(p?.barcode ?? preset.barcode ?? "")}"><button type="button" class="scanbtn" data-act="scanBar">${ic("scan", 22)}</button></div>
+<div class="two"><div><label class="f">Артикул</label><input class="fld" id="fSku" value="${escA(p?.sku)}"></div><div><label class="f">Бренд</label><input class="fld" id="fBrand" value="${escA(p?.brand)}"></div></div>
 <div class="two"><div><label class="f">Категория</label><select class="fld" id="fCat"><option value="">—</option>${cats}</select></div><div><label class="f">Ішкі категория</label><select class="fld" id="fSub"></select></div></div>
 <div class="three"><div><label class="f">Сатып алу</label><input class="fld" id="fBuy" type="number" inputmode="numeric" min="0" value="${p?.buyPrice ?? ""}"></div>
 <div><label class="f">Сату *</label><input class="fld" id="fSell" type="number" inputmode="numeric" min="0" required value="${p?.sellPrice ?? ""}"></div>
 <div><label class="f">Жеңілдік</label><input class="fld" id="fSale" type="number" inputmode="numeric" min="0" value="${p?.salePrice ?? ""}" placeholder="жоқ"></div></div>
 <div class="hint ok" id="fProfit"></div>
-<div class="two">${p ? `<div><label class="f">Қалдық</label><input class="fld" value="${p.qty || 0} дана" disabled></div>` : `<div><label class="f">Бастапқы саны</label><input class="fld" id="fQty" type="number" inputmode="numeric" min="0" value="0"></div>`}
+<div class="two">${p ? `<div><label class="f">Қалдық</label><input class="fld" value="${p.qty || 0}" disabled></div>` : `<div><label class="f">Бастапқы саны</label><input class="fld" id="fQty" type="number" inputmode="numeric" min="0" value="0"></div>`}
 <div><label class="f">«Аз қалды» шегі</label><input class="fld" id="fMin" type="number" inputmode="numeric" min="0" value="${p?.minQty ?? 3}"></div></div>
 ${p ? `<div class="hint">Қалдықты «Қойма» бөлімінен өзгертіңіз — тарихы сақталады.</div>` : ""}
-<label class="f">Сипаттама</label><textarea class="fld" id="fDesc">${esc(p?.description)}</textarea>
+<label class="f">Сипаттама</label><textarea class="fld" id="fDesc">${escA(p?.description)}</textarea>
 <div class="err" id="fErr"></div>
 <div class="btns"><button type="button" class="btn sec" data-act="closeSheet">Бас тарту</button><button class="btn" id="fSave">Сақтау</button></div>
 ${p ? `<button type="button" class="link" data-act="delProd">Тауарды өшіру</button>` : ""}
@@ -571,7 +598,7 @@ $("fImg").onchange = async () => { const f = $("fImg").files[0]; if (!f) return;
 $("pForm").onsubmit = saveProd;
 if (p) loadPriceHist(p.id);
 }
-function fillSubs(v) { const c = S.cats.find((x) => x.id === $("fCat").value); $("fSub").innerHTML = `<option value="">—</option>` + (c?.subcategories || []).map((s) => `<option ${s === v ? "selected" : ""}>${esc(s)}</option>`).join(""); }
+function fillSubs(v) { const c = S.cats.find((x) => x.id === $("fCat").value); $("fSub").innerHTML = `<option value="">—</option>` + (c?.subcategories || []).map((s) => `<option ${s === v ? "selected" : ""} value="${escA(s)}">${escA(s)}</option>`).join(""); }
 function calcProfit() { const b = num($("fBuy").value), s = num($("fSell").value), d = num($("fSale").value), f = d > 0 ? d : s; $("fProfit").textContent = b != null && f ? `Бір данадан пайда: ${fmt(f - b)} (${Math.round(((f - b) / f) * 100)}%)` : ""; }
 async function saveProd(e) {
 e.preventDefault();
@@ -583,8 +610,8 @@ if (form.img !== undefined) data.image = form.img;
 loading(true);
 try {
 if (!data.name) throw new Error("Атауын жазыңыз.");
-if (data.barcode) { const d = S.products.find((x) => x.barcode === data.barcode && x.id !== p?.id); if (d) throw new Error(`Бұл штрихкод «${d.name}» тауарында бар.`); }
-if (data.sku) { const d = S.products.find((x) => x.sku === data.sku && x.id !== p?.id); if (d) throw new Error(`Бұл артикул «${d.name}» тауарында бар.`); }
+if (data.barcode) { const d = S.products.find((x) => x.barcode === data.barcode && x.id !== p?.id); if (d) throw new Error(`Бұл штрихкод «${M(d.name)}» тауарында бар.`); }
+if (data.sku) { const d = S.products.find((x) => x.sku === data.sku && x.id !== p?.id); if (d) throw new Error(`Бұл артикул «${M(d.name)}» тауарында бар.`); }
 const b = writeBatch(db);
 if (p) {
 b.update(doc(db, "products", p.id), data);
@@ -638,7 +665,7 @@ toast("Сақталды ✓"); catsSheet(); } catch (e) { $("cErr").textContent 
 $("cDel").onclick = async () => {
 const n = S.products.filter((p) => p.categoryId === editing.id).length;
 if (n) { $("cErr").textContent = `Бұл категорияда ${n} тауар бар. Алдымен оларды ауыстырыңыз.`; return; }
-if (!confirm(`«${editing.name}» өшірілсін бе?`)) return;
+if (!confirm(tr(`«${M(editing.name)}» өшірілсін бе?`))) return;
 loading(true); try { await deleteDoc(doc(db, "categories", editing.id)); toast("Өшірілді"); catsSheet(); } catch (e) { $("cErr").textContent = errText(e); } finally { loading(false); }
 };
 }
@@ -659,7 +686,7 @@ return `<h1 class="ttl">Қойма</h1>
 ${S.showRecv ? `<div class="card" style="margin-top:4px"><h3 style="margin:0 0 4px;font-size:17px">Тауар түсімі</h3>
 <label class="f">Тауар</label><select class="fld" id="rProd"><option value="">— тауарды таңдаңыз —</option>${P.map((p) => `<option value="${p.id}" ${S.recvPid === p.id ? "selected" : ""}>${esc(p.name)} (қалдық ${p.qty || 0})</option>`).join("")}</select>
 <div class="two"><div><label class="f">Саны</label><input class="fld" id="rQty" type="number" inputmode="numeric" min="1"></div>
-<div><label class="f">Жеткізуші</label><input class="fld" id="rSup" list="supList" placeholder="міндетті емес"><datalist id="supList">${suppliers.map((s) => `<option value="${esc(s)}">`).join("")}</datalist></div></div>
+<div><label class="f">Жеткізуші</label><input class="fld" id="rSup" list="supList" placeholder="міндетті емес"><datalist id="supList">${suppliers.map((s) => `<option value="${escA(s)}">`).join("")}</datalist></div></div>
 <div class="err" id="rErr"></div>
 <button class="btn" style="margin-top:16px" data-act="recvSave" id="rBtn">${ic("down", 20, 2.2)}Түсімді қабылдау</button></div>
 <div class="sech"><h3>Соңғы түсімдер</h3></div>
@@ -672,7 +699,7 @@ ${!S.showRecv && S.moves.length ? `<div class="sech"><h3>Қозғалыс тар
 }
 function histRow(m) {
 const d = tsDate(m.createdAt), k = m.type === "in" ? ["r", "down", "+", "Түсім"] : m.type === "sale" ? ["s", "sale", "−", "Сату"] : m.type === "out" ? ["s", "up", "−", "Шығыс"] : ["a", "adj", m.after >= m.before ? "+" : "−", "Түзету"];
-return `<div class="row hist"><div class="ic ${k[0]}">${ic(k[1], 20)}</div><div class="mid"><b>${esc(m.productName)}</b><small>${k[3]} · ${d ? hhmm(d) + ", " + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + "." : ""}${m.supplier ? " · " + esc(m.supplier) : m.note ? " · " + esc(m.note) : ""}</small></div>
+return `<div class="row hist"><div class="ic ${k[0]}">${ic(k[1], 20)}</div><div class="mid"><b>${esc(m.productName)}</b><small>${k[3]} · ${d ? hhmm(d) + ", " + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) + "." : ""}${m.supplier ? " · " + esc(m.supplier) : m.note ? " · " + escA(m.note) : ""}</small></div>
 <div class="end"><b style="color:${k[0] === "r" ? "var(--ok)" : k[0] === "s" ? "var(--red)" : "#a86400"}">${k[2]}${Math.abs(m.type === "adjust" ? m.after - m.before : m.qty)}</b><small>қалдық ${m.after}</small></div></div>`;
 }
 let mvOp = null;
@@ -751,7 +778,7 @@ const staff = S.staff;
 openSheet(`<h2>Профиль</h2><div class="row" style="margin-top:10px"><div class="logo" style="width:44px;height:44px">${ic("user", 22)}</div><div class="mid"><b>${esc(S.user.email)}</b><small><span class="role">${isAdmin() ? "Админ" : "Кассир"}</span></small></div></div>
 ${isAdmin() ? `<div class="sech"><h3>Қызметкерлер</h3></div>
 ${staff.map((u) => `<div class="row"><div class="mid"><b>${esc(u.name || u.email || u.id.slice(0, 8))}</b><small>${esc(u.email || "")} · ${u.role === "admin" ? "Админ" : "Кассир"}${u.active ? "" : " · өшірілген"}</small></div>
-${u.id !== S.user.uid ? `<button class="btn sm ${u.active ? "sec" : ""}" data-staff="${u.id}">${u.active ? "Өшіру" : "Қосу"}</button>` : `<small style="color:var(--mut)">сіз</small>`}</div>`).join("")}
+${u.id !== S.user.uid ? `<button class="btn sm ${u.active ? "sec" : ""}" data-staff="${u.id}">${u.active ? "Бұғаттау" : "Қосу"}</button>` : `<small style="color:var(--mut)">сіз</small>`}</div>`).join("")}
 <div class="card"><b>Жаңа кассир қосу</b>
 <label class="f">Аты</label><input class="fld" id="nName" placeholder="мысалы: Айгүл">
 <label class="f">Почта</label><input class="fld" id="nEmail" type="email" autocomplete="off">
@@ -819,6 +846,7 @@ function stopScan() { try { scanStop?.(); } catch {} scanStop = null; }
 const byCode = (c) => S.products.find((p) => p.barcode && p.barcode === c) || S.products.find((p) => p.sku && p.sku === c);
 /* ================= оқиғалар ================= */
 document.addEventListener("click", async (e) => {
+const lb = e.target.closest("[data-lang]"); if (lb) { store.set("lang", lb.dataset.lang); location.reload(); return; }
 const t = e.target.closest("[data-go],[data-act],[data-add],[data-inc],[data-dec],[data-pay],[data-edit],[data-pcat],[data-sf],[data-adj],[data-per],[data-bar],[data-bara],[data-sale]");
 if (!t) return;
 const d = t.dataset;
@@ -850,7 +878,7 @@ case "newProd": closeSheet(); return prodSheet(null);
 case "cats": return catsSheet();
 case "imgDel": form.img = null; $("fPrev").innerHTML = thumb({ name: $("fName").value || "?" }); t.remove(); return;
 case "delProd": {
-const p = form.p; if (!confirm(`«${p.name}» өшірілсін бе? Сату және қойма тарихы сақталады.`)) return;
+const p = form.p; if (!confirm(tr(`«${M(p.name)}» өшірілсін бе? Сату және қойма тарихы сақталады.`))) return;
 loading(true); try { await deleteDoc(doc(db, "products", p.id)); closeSheet(); toast("Өшірілді"); } catch (er) { toast(errText(er)); } finally { loading(false); } return;
 }
 case "recv": closeSheet(); S.tab = "stock"; S.showRecv = true; return render(true);
@@ -866,7 +894,7 @@ catch (er) { $("rErr").textContent = errText(er); b.disabled = false; }
 return;
 }
 case "editFromAdj": { const p = S.products.find((x) => x.id === d.id); return p && prodSheet(p); }
-case "scanSale": closeSheet(); if (S.tab !== "sale") go("sale"); return openScanner((c) => { const p = byCode(c); if (p) { addToCart(p.id); toast(`«${p.name}» себетке қосылды`); } else if (isAdmin()) { toast("Тауар табылмады — жаңа тауар ретінде қосыңыз"); prodSheet(null, { barcode: c }); } else toast("Бұл штрихкодпен тауар табылмады"); });
+case "scanSale": closeSheet(); if (S.tab !== "sale") go("sale"); return openScanner((c) => { const p = byCode(c); if (p) { addToCart(p.id); toast(`«${M(p.name)}» себетке қосылды`); } else if (isAdmin()) { toast("Тауар табылмады — жаңа тауар ретінде қосыңыз"); prodSheet(null, { barcode: c }); } else toast("Бұл штрихкодпен тауар табылмады"); });
 case "scanProd": return openScanner((c) => { const p = byCode(c); if (p) prodSheet(p); else { S.pq = ""; toast("Тауар табылмады — жаңасын қосыңыз"); prodSheet(null, { barcode: c }); } });
 case "scanBar": { const keep = $("fBar"); return openScanner((c) => { if (keep && document.body.contains(keep)) keep.value = c; }); }
 }
