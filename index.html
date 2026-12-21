@@ -1538,8 +1538,8 @@ openSheet(`<h2>Барлық сатылымдар</h2><p class="sub">Соңғы 3
 }
 function todaySales() { const k = dayKey(new Date()); return (S.role === "admin" ? S.recentSales || [] : S.mySales || []).filter((x) => x.day === k).sort((a, b) => (tsDate(b.createdAt)?.getTime() || 0) - (tsDate(a.createdAt)?.getTime() || 0)); }
 function histSheet() {
-const L = todaySales(), sum = L.reduce((a, x) => a + Number(x.total || 0), 0);
-openSheet(`<h2>Тапсырыс тарихы</h2><p class="sub"><span>Бүгін</span> · ${L.length} <span>чек</span> · ${fmt(sum)}</p>
+const L = todaySales();
+openSheet(`<h2>Тапсырыс тарихы</h2>
 <div style="margin-top:12px">${L.length ? L.map((x) => { const d = tsDate(x.createdAt) || new Date(); return `<div class="row tap" data-sale="${x.id}"><div class="hno">№${x.number}</div><div class="mid"><b>${hhmm(d)}</b><small>${(x.items || []).map((i) => esc(i.name)).join(", ")}</small></div><div class="end" style="text-align:right"><b style="white-space:nowrap">${fmt(x.total)}</b><small style="display:block;color:#888">${x.itemsCount} шт.</small></div></div>`; }).join("") : `<div class="empty">Бүгін әзірге сатылым жоқ</div>`}</div>`);
 }
 function saleSheet(id) { const s = (S.recentSales || []).concat(S.mySales || []).find((x) => x.id === id); if (!s) return; const fromH = !!$("sheet").querySelector(".hno"); openSheet(`${fromH ? `<button class="link" data-act="hist" style="margin-bottom:6px">‹ Тапсырыс тарихы</button>` : ""}<h2>Чек №${s.number}</h2><div style="margin-top:12px">${receiptHtml(s, isAdmin())}</div><div class="am" style="font-size:28px;font-weight:800;text-align:right">${fmt(s.total)}</div>`); }
