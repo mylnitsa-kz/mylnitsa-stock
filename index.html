@@ -626,7 +626,7 @@ ${S.cart.length ? S.cart.map((c) => { const p = S.products.find((x) => x.id === 
 : `<div class="empty">${ic("cart", 30)}<br>Себет бос. Тауарды іздеңіз, сканерлеңіз немесе жоғарыдан таңдаңыз.</div>`}`;
 }
 function vCobar() {
-return `<div class="cobar"><div class="pays">${Object.entries(PAY).map(([k, v]) => `<button class="${S.pay === k ? "on" : ""}" data-pay="${k}">${v}</button>`).join("")}</div>
+return `<div class="cobar">
 <div class="tot"><span>Жалпы сома</span><b>${fmt(cartTotal())}</b></div>
 <button class="btn" data-act="finish" id="finishBtn">${ic("check", 20, 2.4)}Сатуды аяқтау</button></div>`;
 }
@@ -680,7 +680,7 @@ function receiptHtml(s, withProfit, withCashier = true) {
 const d = tsDate(s.createdAt) || new Date();
 return `<div class="receipt"><div><span>Чек №</span><b>${s.number}</b></div><div><span>Уақыты</span><b>${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}. ${hhmm(d)}</b></div>
 ${(s.items || []).map((it) => `<div><span>${esc(it.name)} × ${it.qty}</span><b>${fmt(it.price * it.qty)}</b></div>`).join("")}
-<div><span>Тауар саны</span><b>${s.itemsCount} дана</b></div><div><span>Төлем түрі</span><b>${PAY[s.payment] || ""}</b></div>
+<div><span>Тауар саны</span><b>${s.itemsCount} дана</b></div>
 ${withProfit ? `<div><span>Пайда</span><b style="color:var(--ok)">+${fmt(s.profit)}</b></div>` : ""}${withCashier && isAdmin() && s.cashierEmail ? `<div><span>Кассир</span><b style="font-size:13px">${esc(s.cashierEmail)}</b></div>` : ""}</div>`;
 }
 function successOverlay(s) {
