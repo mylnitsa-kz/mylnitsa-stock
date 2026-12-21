@@ -482,7 +482,7 @@ unsubs.push(onSnapshot(query(collection(db, "daily"), where("day", ">=", from)),
 unsubs.push(onSnapshot(collection(db, "Users"), (s) => { S.staff = s.docs.map((d) => ({ id: d.id, ...d.data() })); }, () => {}));
 }
 /* ================= рендер ================= */
-const TABS = [["home", "Басты бет", "home"], ["sale", "Сату", "sale"], ["prod", "Тауарлар", "box"], ["stock", "Қойма", "wh"], ["an", "Аналитика", "chart"]];
+const TABS = [["home", "Басты бет", "home"], ["sale", "Касса", "sale"], ["prod", "Тауарлар", "box"], ["stock", "Қойма", "wh"], ["an", "Аналитика", "chart"]];
 function go(t) { S.tab = t; render(true); }
 let rq = false;
 function render(scrollTop) {
@@ -582,7 +582,7 @@ function vSale() {
 const q = S.q.trim().toLowerCase();
 const res = q ? findProducts(q) : [];
 const freq = [...S.products].filter((p) => Number(p.qty) > 0).sort((a, b) => (b.sold || 0) - (a.sold || 0)).slice(0, 12);
-const head = isAdmin() ? `<h1 class="ttl">Сату</h1>` : `${vHeader((S.me?.name || S.user?.email || "") + " · кассир")}<h1 class="ttl" style="margin-top:16px">Сату</h1>`;
+const head = isAdmin() ? `<h1 class="ttl">Касса</h1>` : `${vHeader((S.me?.name || S.user?.email || "") + " · кассир")}<h1 class="ttl" style="margin-top:16px">Касса</h1>`;
 return `${head}
 <div class="srow"><label class="search">${ic("search", 20)}<input id="saleQ" placeholder="Тауарды іздеу…" value="${escA(S.q)}" autocomplete="off"></label>
 <button class="scanbtn" data-act="scanSale" aria-label="Сканер">${ic("scan", 24)}</button></div>
