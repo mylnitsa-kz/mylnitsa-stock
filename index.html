@@ -491,9 +491,9 @@ let unsubs = [];
 const isAdmin = () => S.role === "admin" && !S.cashMode;
 const taps = {};
 function tap3(k) {
-const now = Date.now(), t = taps[k] && now - taps[k].t0 < 1500 ? taps[k] : { n: 0, t0: now };
+const now = Date.now(), t = taps[k] && now - taps[k].t0 < 2500 ? taps[k] : { n: 0, t0: now };
 t.n++; taps[k] = t;
-if (t.n >= 3) { delete taps[k]; return true; }
+if (t.n >= 6) { delete taps[k]; return true; }
 return false;
 }
 function setCashMode(on) { S.cashMode = on; if (!on) { S.hide = true; store.set("hide", true); } store.set("cashMode", on); $("app").classList.toggle("cashier", !isAdmin()); closeSheet(); S.cart = S.cart || []; go(on ? "sale" : "home"); toast(on ? "Кассир режимі қосылды" : "Админ режимі"); }
@@ -1625,7 +1625,7 @@ case "profile": return profileSheet();
 case "allSales": return allSalesSheet();
 case "newProd": closeSheet(); return prodSheet(null);
 case "hitEdit": return hitSheet();
-case "cashMode": if (!tap3("cashMode")) return; return (async () => { if (!hasPin()) { toast("Алдымен PIN-код орнатыңыз"); if (!(await setPinFlow())) return; } else if (!(await askPin("Кассир режимі"))) return; setCashMode(true); })();
+case "cashMode": return (async () => { if (!hasPin()) { toast("Алдымен PIN-код орнатыңыз"); if (!(await setPinFlow())) return; } else if (!(await askPin("Кассир режимі"))) return; setCashMode(true); })();
 case "exitCash": if (!tap3("exitCash")) return; return (async () => { if (hasPin() && !(await askPin("Админ режимі"))) return; setCashMode(false); })();
 case "addMenu": {
 const it = (k, icn, t, sub) => `<button type="button" class="pkrow" data-am="${k}"><span style="display:flex;align-items:center;gap:14px"><span class="amic">${ic(icn, 22)}</span><span><b>${t}</b><small>${sub}</small></span></span>${ic("right", 18)}</button>`;
