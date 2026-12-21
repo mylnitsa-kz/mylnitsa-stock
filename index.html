@@ -1612,7 +1612,7 @@ if (d.bara) { S.selBarA = Number(d.bara); return render(); }
 if (d.give) { S.given = Number(d.give); const gi = $("givenQ"); if (gi) gi.value = S.given; return updGiven(); }
 if (d.sale) return saleSheet(d.sale);
 switch (d.act) {
-case "hide": return (async () => { if (S.hide && !(await askPin("Сомаларды көрсету"))) return; S.hide = !S.hide; store.set("hide", S.hide); render(); })();
+case "hide": if (S.hide && !tap3("hide")) return; return (async () => { if (S.hide && !(await askPin("Сомаларды көрсету"))) return; S.hide = !S.hide; store.set("hide", S.hide); render(); })();
 case "finish": return payDialog();
 case "payOk": closeSheet(); return finishSale();
 case "hist": return histSheet();
