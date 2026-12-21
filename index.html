@@ -792,7 +792,7 @@ const q = S.pq.trim().toLowerCase();
 const list = S.products.filter((p) => (!S.pcat || p.categoryId === S.pcat) && (!q || [p.name, p.sku, p.barcode, p.brand].some((x) => String(x || "").toLowerCase().includes(q))));
 const catName = (id) => S.cats.find((c) => c.id === id)?.name || "";
 return `<div class="ph"><h1 class="ttl">Тауарлар</h1><div style="display:flex;gap:8px;align-items:center"><button class="hitbtn" data-act="hitEdit">${ic("star", 18, 2)}<span>Хит тауарлар</span><b>${hits().length}/12</b></button></div></div>
-<div class="srow"><label class="search">${ic("search", 20)}<input id="prodQ" placeholder="Атауы, артикул, штрихкод…" value="${escA(S.pq)}" autocomplete="off"></label></div>
+<div class="srow"><label class="search">${ic("search", 20)}<input id="prodQ" placeholder="Тауардың атауы" value="${escA(S.pq)}" autocomplete="off"></label></div>
 <div class="cgrid">${S.cats.map((c) => `<button class="cgc ${S.pcat === c.id ? "on" : ""}" data-pcat="${c.id}"><span class="cn" lang="ru">${esc(c.name)}</span><small>${S.products.filter((p) => p.categoryId === c.id).length} шт.</small></button>`).join("")}
 <button class="cgc tool" data-act="cats"><span class="pl">${ic("plus", 22, 2.6)}</span><small>Тағы</small></button></div>
 <div class="count">${list.length} тауар</div>
@@ -800,7 +800,7 @@ ${list.length ? `<div class="grid">${list.map((p) => { const st = statusOf(p); r
 <div class="nm">${esc(p.name)}</div><div class="ct">${esc(catName(p.categoryId) || p.brand || "—")}</div>
 <div class="pr">${fmt(price(p))}${p.salePrice > 0 ? `<s>${fmt(p.sellPrice)}</s>` : ""}</div><div class="st">Қалдық: ${p.qty || 0} дана</div>
 <button class="ed" data-edit="${p.id}" aria-label="Өзгерту">${ic("edit", 18)}</button></div>`; }).join("")}</div>`
-: `<div class="empty" style="margin-top:10px">${S.products.length ? "Ештеңе табылмады" : "Әзірге тауар жоқ. Жоғарыдағы «+» батырмасын басыңыз."}</div>`}`;
+: `<div class="empty" style="margin-top:10px">${S.products.length ? "Ештеңе табылмады" : "Әзірге тауар жоқ"}</div>`}`;
 }
 let form = null; // ашық форма күйі
 function prodSheet(p, preset = {}) {
