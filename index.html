@@ -203,14 +203,17 @@ h1.ttl{font-size:32px;letter-spacing:-.6px;margin:2px 0 14px}
 .screen.sale{padding-bottom:330px}
 .dock{position:absolute;left:12px;right:12px;bottom:calc(84px + 3.5vh);z-index:15;background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:10px;box-shadow:0 10px 34px rgba(0,0,0,.16);border:1px solid var(--g2);display:flex;flex-direction:column;gap:10px}
 .cashier .dock{bottom:calc(env(safe-area-inset-bottom) + 22px)}.dock.pdock,.cashier .dock.pdock{bottom:calc(84px + 3.5vh)}
-.dock .dres{max-height:228px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;margin:-2px -2px 0;border-radius:16px}.dock .dres .row{margin-bottom:6px;scroll-snap-align:start}
-.dock .dhead{display:flex;justify-content:space-between;font-size:12.5px;color:#888;padding:0 6px;margin-bottom:-4px}
-.dock .sbar{display:flex;gap:10px;min-width:0}.dock .search{min-width:0}
-.dock .search.s3d{height:54px;border-radius:18px;background:linear-gradient(#fff,#f6f6f8);box-shadow:inset 0 2px 4px rgba(0,0,0,.08),0 0 0 1.5px #e6e6eb}
-.dock .search.s3d input::placeholder{font-size:14.5px}
+.dres{max-height:228px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;margin:-2px -2px 0;border-radius:16px}.dres .row{margin-bottom:6px;scroll-snap-align:start}
+.dhead{display:flex;justify-content:space-between;font-size:12.5px;color:#888;padding:0 6px;margin-bottom:-4px}
+.sbar{display:flex;gap:10px;min-width:0}.sbar .search{min-width:0}
+.sbar .search.s3d{height:54px;border-radius:18px;background:linear-gradient(#fff,#f6f6f8);box-shadow:inset 0 2px 4px rgba(0,0,0,.08),0 0 0 1.5px #e6e6eb}
+.sbar .search.s3d input::placeholder{font-size:14.5px}
 .scan3d{width:54px;height:54px;flex:none;border:0;border-radius:18px;background:linear-gradient(150deg,#ff7a88,#E32A3F 55%,#9f1328);box-shadow:inset 0 2px 1px rgba(255,255,255,.5),inset 0 -4px 8px rgba(0,0,0,.2),0 8px 16px rgba(227,42,63,.35);display:grid;place-items:center}
 .scan3d:active{transform:scale(.95)}
-.histb{align-self:stretch;margin-right:64px;justify-content:center;display:flex;align-items:center;gap:6px;border:0;background:none;color:#666;font-size:13px;font-weight:600;padding:2px 10px 0}.histb b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#fff2f4;color:#E32A3F;font-size:12px;display:grid;place-items:center}
+.tsearch{position:sticky;top:0;z-index:12;margin:calc(-1 * env(safe-area-inset-top)) -18px 6px;padding:calc(env(safe-area-inset-top) + 8px) 18px 10px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:8px}
+.tsearch .dres{background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.12);padding:6px}
+.dock.hdock{left:50%;right:auto;transform:translateX(-50%);padding:8px 16px;border-radius:22px;bottom:calc(84px + 2vh)}.cashier .dock.hdock{bottom:calc(env(safe-area-inset-bottom) + 18px)}
+.histb{justify-content:center;display:flex;align-items:center;gap:6px;border:0;background:none;color:#666;font-size:13px;font-weight:600;padding:2px 10px 0}.histb b{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#fff2f4;color:#E32A3F;font-size:12px;display:grid;place-items:center}
 .hno{min-width:46px;height:46px;border-radius:12px;background:#fff2f4;color:#E32A3F;font-weight:800;font-size:13px;display:grid;place-items:center}
 .pdock{padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .addbar{position:relative;width:100%;height:58px;border:0;border-radius:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0;padding:0;font-size:17px;font-weight:800;color:#fff;background:rgba(227,42,63,.75);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 10px 24px rgba(227,42,63,.3);border:1px solid rgba(255,255,255,.35)}
@@ -226,7 +229,7 @@ h1.ttl{font-size:32px;letter-spacing:-.6px;margin:2px 0 14px}
 .chg{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;border-radius:14px;background:#eaf8ef;padding:0 12px}.chg span{font-size:12px;color:#1f9d55}.chg b{font-size:20px;color:#1f9d55}.chg b.neg{color:#E32A3F}.chg.bad{background:#fff2f4}.chg span.neg{color:#E32A3F}
 .gsum{margin:4px 0 10px;font-size:15px;color:#555}.gsum b{color:#1f9d55}
 .dock .cob .tot{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 10px}.dock .cob .tot b{font-size:26px}
-.screen.sale{padding-bottom:calc(300px + 3.5vh)}.cashier .screen.sale{padding-bottom:250px}
+.screen.sale{padding-bottom:calc(240px + 3.5vh)}.cashier .screen.sale{padding-bottom:200px}
 .cobar{position:absolute;left:14px;right:14px;bottom:96px;z-index:15;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;padding:14px;box-shadow:0 10px 34px rgba(0,0,0,.16);border:1px solid var(--g2)}
 .cashier .cobar{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .cashier .screen.sale{padding-bottom:260px}
@@ -709,6 +712,7 @@ const q = S.q.trim().toLowerCase();
 const freq = [...S.products].filter((p) => Number(p.qty) > 0).sort((a, b) => (b.sold || 0) - (a.sold || 0)).slice(0, 12);
 const head = isAdmin() ? `<h1 class="ttl">Касса</h1>` : `${vHeader(S.cashMode ? "Кассир режимі" : (S.me?.name || S.user?.email || "") + " · кассир")}<h1 class="ttl" style="margin-top:16px">Касса</h1>`;
 return `${head}
+${vSearch()}
 ${(() => { const H = hits(), L = H.length ? H : freq.slice(0, 12); if (!L.length && !isAdmin()) return "";
 return `<div class="sech" style="margin-top:6px;display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:16px">${H.length ? "Хит тауарлар" : "Жиі сатылатындар"}</h3></div>
 ${L.length ? `<div class="hits">${L.map((p) => `<button class="ht" data-add="${p.id}"><div class="th">${thumb(p)}</div><b>${esc(p.name)}</b><span>${fmt(price(p))}</span></button>`).join("")}</div>` : `<div class="empty" style="padding:16px">«Товары» → «Хит тауарлар» арқылы қосыңыз</div>`}`; })()}
@@ -717,13 +721,15 @@ ${S.cart.length ? S.cart.map((c) => { const p = S.products.find((x) => x.id === 
 <div class="step"><button data-dec="${p.id}">${ic("minus", 16, 2.4)}</button><b>${c.qty}</b><button class="add" data-inc="${p.id}">${ic("plus", 16, 2.4)}</button></div></div>`; }).join("")
 : `<div class="empty">${ic("cart", 30)}<br>Себет бос. Тауарды іздеңіз, сканерлеңіз немесе жоғарыдан таңдаңыз.</div>`}`;
 }
-function vDock() {
+function vSearch() {
 const q = S.q.trim().toLowerCase(), res = q ? findProducts(q, 12) : [];
-return `<div class="dock">
-${q && res.length > 1 ? `<div class="dhead"><span>Табылды: ${res.length}</span>${res.length > 3 ? `<span>↕ сырғытыңыз</span>` : ""}</div>` : ""}${q ? `<div class="dres">${res.length ? res.map((p) => `<div class="row tap" data-add="${p.id}"><div class="th">${thumb(p)}</div><div class="mid"><b class="wrap">${esc(p.name)}</b><small>${p.description ? `${esc(p.description)} · ` : ""}${fmt(price(p))}</small></div><div class="end"><span class="scanbtn" style="width:36px;height:36px;border-radius:11px">${ic("plus", 18)}</span></div></div>`).join("") : `<div class="empty" style="padding:14px">Тауар табылмады</div>`}</div>` : ""}
+return `<div class="tsearch">
 <div class="sbar"><label class="search s3d">${ic("search", 20)}<input id="saleQ" placeholder="Тауардың атауы" value="${escA(S.q)}" autocomplete="off" enterkeyhint="enter"></label>
 <button class="scan3d" data-act="scanSale" aria-label="Сканер"><svg width="28" height="28" viewBox="0 0 32 32"><path d="M5 10V7a2 2 0 0 1 2-2h3M22 5h3a2 2 0 0 1 2 2v3M27 22v3a2 2 0 0 1-2 2h-3M10 27H7a2 2 0 0 1-2-2v-3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M11 11v10M14 11v10M17.5 11v10M21 11v10" stroke="#fff" stroke-width="1.8"/></svg></button></div>
-${S.cart.length ? vCobar() : q ? "" : `<button class="histb" data-act="hist">${ic("clock", 15, 2.2)}<span>Тапсырыс тарихы</span></button>`}</div>`;
+${q && res.length > 1 ? `<div class="dhead"><span>Табылды: ${res.length}</span>${res.length > 3 ? `<span>↕ сырғытыңыз</span>` : ""}</div>` : ""}${q ? `<div class="dres">${res.length ? res.map((p) => `<div class="row tap" data-add="${p.id}"><div class="th">${thumb(p)}</div><div class="mid"><b class="wrap">${esc(p.name)}</b><small>${p.description ? `${esc(p.description)} · ` : ""}${fmt(price(p))}</small></div><div class="end"><span class="scanbtn" style="width:36px;height:36px;border-radius:11px">${ic("plus", 18)}</span></div></div>`).join("") : `<div class="empty" style="padding:14px">Тауар табылмады</div>`}</div>` : ""}</div>`;
+}
+function vDock() {
+return S.cart.length ? `<div class="dock">${vCobar()}</div>` : `<div class="dock hdock"><button class="histb" data-act="hist">${ic("clock", 15, 2.2)}<span>Тапсырыс тарихы</span></button></div>`;
 }
 function giveOpts(t) {
 const o = [t]; for (const st of [500, 1000, 2000, 5000, 10000, 20000]) { const v = Math.ceil(t / st) * st; if (v > t && !o.includes(v)) o.push(v); }
