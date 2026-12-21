@@ -42,7 +42,8 @@ h1.ttl{font-size:32px;letter-spacing:-.6px;margin:2px 0 14px}
 .chip.on{background:var(--red);color:#fff}
 .chip b{font-size:12px;opacity:.7;margin-left:4px}
 .chips.cc{gap:6px;padding-bottom:6px}
-.bhead,.brow{display:grid;grid-template-columns:1fr 86px 62px 30px;gap:6px;align-items:center}
+.bhead,.brow{display:grid;grid-template-columns:46px 1fr 80px 54px 24px;gap:5px;align-items:center}
+.brow .bph{width:46px;height:46px;border-radius:12px;border:1.5px dashed var(--g2,#d6d6db);background:var(--g1);color:var(--mut);display:grid;place-items:center;padding:0;overflow:hidden}.brow .bph img{width:100%;height:100%;object-fit:cover}
 .bhead{margin:14px 0 6px;font-size:12.5px;color:var(--mut);font-weight:600}
 .brow{margin-bottom:6px}.brow .fld{height:46px;padding:0 10px}.brow .fld.bad{border-color:var(--red);background:var(--redl)}
 .brow .bx{border:0;background:none;color:var(--mut);font-size:24px;line-height:1;padding:0;height:46px}
@@ -736,24 +737,41 @@ $("fHist").innerHTML = `<div class="sech"><h3 style="font-size:16px">Баға т
 function bulkSheet() {
 openSheet(`<h2>Бірнеше тауар қосу</h2><p class="sub">Әр жолға бір тауар. Enter басса, келесі жолға өтеді.</p>
 <div class="two" style="margin-top:10px"><div><label class="f">Категория</label>${pickField("bCat", "", "—")}</div><div><label class="f">Ішкі категория</label>${pickField("bSub", "", "—")}</div></div>
-<div class="bhead"><span>Атауы</span><span>Бағасы ₸</span><span>Саны</span><span></span></div>
+<div class="bhead"><span>Фото</span><span>Атауы</span><span>Бағасы ₸</span><span>${RUS ? "Кол-во" : "Саны"}</span><span></span></div>
+<input type="file" accept="image/*" capture="environment" id="bImgCam" hidden><input type="file" accept="image/*" id="bImg" hidden>
 <div id="bRows"></div>
 <button type="button" class="link" id="bAdd" style="margin-top:4px">+ Жол қосу</button>
 <div class="err" id="bErr"></div>
 <button type="button" class="btn" id="bSave" style="margin-top:14px">${ic("check", 20, 2.4)}<span id="bSaveT">Барлығын сақтау</span></button>`);
 onPicked.bCat = () => setPick("bSub", "", "—");
-const box = $("bRows");
+const box = $("bRows"), imgs = new WeakMap(); let curRow = null;
+const setImg = (row, img) => { if (img) imgs.set(row, img); else imgs.delete(row); row.querySelector(".bph").innerHTML = img ? `<img src="${img}" alt="">` : ic("cam", 20); };
+$("bImgCam").onchange = $("bImg").onchange = async (ev) => { const f = ev.target.files[0]; ev.target.value = ""; if (!f || !curRow) return; loading(true); try { setImg(curRow, await shrinkImage(f)); } catch { toast("Суретті ашу мүмкін болмады"); } finally { loading(false); } };
+const photoMenu = (row) => {
+curRow = row; const has = imgs.has(row);
+$("picker").innerHTML = `<div class="sheetwrap" style="z-index:36"><div class="backdrop" data-pkclose="1"></div><div class="panel"><div class="grab"></div><h2>Тауар суреті</h2><div style="margin-top:12px">
+<button type="button" class="pkrow" data-ph="cam"><span style="display:flex;align-items:center;gap:12px">${ic("cam", 22)}<b>Суретке түсіру</b></span></button>
+<button type="button" class="pkrow" data-ph="gal"><span style="display:flex;align-items:center;gap:12px">${ic("gal", 22)}<b>Галереядан таңдау</b></span></button>
+${has ? `<button type="button" class="pkrow" data-ph="del" style="color:var(--red)"><span style="display:flex;align-items:center;gap:12px">${ic("trash", 22)}<b>Суретті алып тастау</b></span></button>` : ""}
+<button type="button" class="pkrow" data-pkclose="1" style="justify-content:center;background:none;color:var(--mut)"><b>Бас тарту</b></button></div></div></div>`;
+$("picker").onclick = (e) => {
+if (e.target.closest("[data-pkclose]")) return ($("picker").innerHTML = "");
+const b = e.target.closest("[data-ph]"); if (!b) return;
+$("picker").innerHTML = "";
+if (b.dataset.ph === "cam") $("bImgCam").click(); else if (b.dataset.ph === "gal") $("bImg").click(); else setImg(row, null);
+};
+};
 const count = () => [...box.children].filter((r) => r.querySelector(".bn").value.trim()).length;
 const upd = () => { const n = count(); $("bSaveT").textContent = n ? tr(`Сақтау: ${n} тауар`) : tr("Барлығын сақтау"); };
 const addRow = (focus) => {
 const r = document.createElement("div"); r.className = "brow";
-r.innerHTML = `<input class="fld bn" placeholder="${tr("Атауы")}" enterkeyhint="next" autocomplete="off"><input class="fld bp" type="number" inputmode="decimal" min="0" placeholder="0" enterkeyhint="next"><input class="fld bq" type="number" inputmode="numeric" min="0" placeholder="0" enterkeyhint="next"><button type="button" class="bx" aria-label="x">×</button>`;
+r.innerHTML = `<button type="button" class="bph">${ic("cam", 20)}</button><input class="fld bn" placeholder="${tr("Атауы")}" enterkeyhint="next" autocomplete="off"><input class="fld bp" type="number" inputmode="decimal" min="0" placeholder="0" enterkeyhint="next"><input class="fld bq" type="number" inputmode="numeric" min="0" placeholder="0" enterkeyhint="next"><button type="button" class="bx" aria-label="x">×</button>`;
 box.appendChild(r); if (focus) r.querySelector(".bn").focus(); return r;
 };
 for (let i = 0; i < 3; i++) addRow(false);
 $("bAdd").onclick = () => addRow(true);
 box.addEventListener("input", (e) => { e.target.classList.remove("bad"); upd(); });
-box.addEventListener("click", (e) => { const x = e.target.closest(".bx"); if (!x) return; x.parentElement.remove(); if (!box.children.length) addRow(false); upd(); });
+box.addEventListener("click", (e) => { const ph = e.target.closest(".bph"); if (ph) { const row = ph.parentElement; if (!imgs.has(row)) { curRow = row; return $("bImgCam").click(); } return photoMenu(row); } const x = e.target.closest(".bx"); if (!x) return; x.parentElement.remove(); if (!box.children.length) addRow(false); upd(); });
 box.addEventListener("keydown", (e) => {
 if (e.key !== "Enter") return; e.preventDefault();
 const inp = e.target, row = inp.closest(".brow");
@@ -770,15 +788,15 @@ if (bad.length) { $("bErr").textContent = tr("Бағасы жазылмаған 
 b.disabled = true; loading(true);
 try {
 const catId = $("bCat").value, sub = $("bSub").value;
-for (let i = 0; i < rows.length; i += 200) {
+for (let i = 0; i < rows.length; i += 40) {
 const batch = writeBatch(db);
-for (const x of rows.slice(i, i + 200)) {
+for (const x of rows.slice(i, i + 40)) {
 const id = newId("products");
-batch.set(doc(db, "products", id), { name: x.name, barcode: "", sku: "", brand: "", categoryId: catId, subcategory: sub, buyPrice: null, sellPrice: x.price, salePrice: null, minQty: 5, description: "", image: null, qty: x.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+batch.set(doc(db, "products", id), { name: x.name, barcode: "", sku: "", brand: "", categoryId: catId, subcategory: sub, buyPrice: null, sellPrice: x.price, salePrice: null, minQty: 5, description: "", image: imgs.get(x.r) || null, qty: x.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
 if (x.qty > 0) batch.set(doc(db, "stockMovements", newId("stockMovements")), { productId: id, productName: x.name, type: "in", qty: x.qty, before: 0, after: x.qty, note: "Бірнеше тауар қосу", by: S.user.email, createdAt: serverTimestamp() });
 }
 await batch.commit();
-rows.slice(i, i + 200).forEach((x) => x.r.remove());
+rows.slice(i, i + 40).forEach((x) => x.r.remove());
 }
 closeSheet(); toast(`${rows.length} тауар қосылды ✓`);
 } catch (e) { $("bErr").textContent = errText(e) + " " + tr("Сақталғандары тізімнен алынды, қалғанын қайта сақтаңыз."); b.disabled = false; upd(); }
