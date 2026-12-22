@@ -925,7 +925,7 @@ const r = e.target.closest("[data-pv]"); if (!r) return;
 const o = opts.find((x) => x.v === r.dataset.pv); $("picker").innerHTML = "";
 const changed = $(id).value !== o.v; setPick(id, o.v, o.v ? o.l : "—");
 if (id === "rProd") S.recvPid = o.v;
-if (changed) onPicked[id]?.();
+if (changed) onPicked[id]?.(); else if (/^bc\d+$/.test(id)) onPicked[id]?.(true);
 };
 }
 const MARKUP = 4;
@@ -1067,10 +1067,11 @@ r.innerHTML = `<button type="button" class="bph">${ic("cam", 22)}</button><input
 <label class="bl bpw"><small>${tr("Сату *")}</small><input class="fld bp" type="number" inputmode="decimal" min="0" placeholder="0" enterkeyhint="next"></label>
 <label class="bl bqw"><small>${tr("Саны")}</small><input class="fld bq" type="number" inputmode="numeric" min="0" placeholder="0" enterkeyhint="done"></label>`;
 box.appendChild(r);
-onPicked[cid] = async () => {
+onPicked[cid] = async (same) => {
+r.querySelector(".bb")?.focus();
+if (same) return;
 r.dataset.manual = "1"; delete r.dataset.sku; r.querySelector(".bsku").textContent = "";
 if (r.querySelector(".bn").value.trim()) await reserve(r);
-r.querySelector(".bb")?.focus();
 };
 const nm = r.querySelector(".bn");
 attachSuggest(nm, (ex) => {
