@@ -49,8 +49,8 @@ h1.ttl{font-size:32px;letter-spacing:-.6px;margin:2px 0 14px}
 .cmx{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;border:0;background:#1c1c1e;color:#fff;font-weight:600;font-size:14px;font-family:inherit}
 .receipt b{white-space:nowrap;padding-left:12px;flex:none}.receipt span{min-width:0}
 .amic{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--red);display:grid;place-items:center;flex:none}.pkrow small{display:block}
-.brow{display:grid;grid-template-columns:62px 1fr 1fr 1fr 26px;grid-template-areas:"ph nm nm nm x" "ph ct ct ct x" "ph bb bp bq x";gap:6px;align-items:end;background:var(--g1);border-radius:16px;padding:8px}
-.brow .bph{grid-area:ph}.brow .bct{grid-area:ct;display:flex;align-items:center;gap:8px;min-width:0}.brow .bct .pickbtn{flex:1;height:40px;font-size:14.5px;background-color:#fff}.brow .bsku{font-size:12px;font-weight:600;color:var(--ok,#1f9d55);white-space:nowrap}.brow .bn{grid-area:nm}.brow .bx{grid-area:x;align-self:start}.brow .bbw{grid-area:bb}.brow .bpw{grid-area:bp}.brow .bqw{grid-area:bq}
+.brow{display:grid;grid-template-columns:62px 1fr 1fr 1fr 26px;grid-template-areas:"ph nm nm nm x" "ph ct ct ct x" "ph sb sb sb x" "ph bb bp bq x";gap:6px;align-items:end;background:var(--g1);border-radius:16px;padding:8px}
+.brow .bsc{grid-area:sb;min-width:0}.brow .bsc .pickbtn{height:40px;font-size:14.5px;background-color:#fff;width:100%}.brow .bph{grid-area:ph}.brow .bct{grid-area:ct;display:flex;align-items:center;gap:8px;min-width:0}.brow .bct .pickbtn{flex:1;height:40px;font-size:14.5px;background-color:#fff}.brow .bsku{font-size:12px;font-weight:600;color:var(--ok,#1f9d55);white-space:nowrap}.brow .bn{grid-area:nm}.brow .bx{grid-area:x;align-self:start}.brow .bbw{grid-area:bb}.brow .bpw{grid-area:bp}.brow .bqw{grid-area:bq}
 .brow .bl{display:block;min-width:0}.brow .bl small{display:block;font-size:11.5px;color:var(--mut);margin:0 0 3px 4px;white-space:nowrap}.brow .bl .fld{width:100%}
 .brow .bph{width:62px;height:100%;min-height:96px;border-radius:12px;border:1.5px dashed var(--g2,#d6d6db);background:var(--g1);color:var(--mut);display:grid;place-items:center;padding:0;overflow:hidden}.brow .bph img{width:100%;height:100%;object-fit:cover}
 .bhead{margin:14px 0 6px;font-size:12.5px;color:var(--mut);font-weight:600}
@@ -887,7 +887,7 @@ openSheet(`<h2>${p ? "Тауарды өзгерту" : "Жаңа тауар"}</h
 <label class="f">Атауы *</label><input class="fld" id="fName" required value="${escA(p?.name)}">
 <label class="f">Штрихкод</label><div class="fwrap"><input class="fld" id="fBar" inputmode="numeric" value="${escA(p?.barcode ?? preset.barcode ?? "")}"><button type="button" class="scanbtn" data-act="scanBar">${ic("scan", 22)}</button></div>
 <div class="two"><div><label class="f">Артикул</label><input class="fld" id="fSku" value="${escA(p?.sku)}" placeholder="${p ? "" : tr("авто")}"></div><div><label class="f">Бренд</label><input class="fld" id="fBrand" value="${escA(p?.brand)}"></div></div>
-<label class="f">Категория</label>${pickField("fCat", p?.categoryId || "", S.cats.find((c) => c.id === p?.categoryId)?.name || "—")}<input type="hidden" id="fSub" value="${escA(p?.subcategory || "")}">
+<label class="f">Категория</label>${pickField("fCat", p?.categoryId || "", S.cats.find((c) => c.id === p?.categoryId)?.name || "—")}<label class="f">Ішкі категория</label>${pickField("fSub", p?.subcategory || "", p?.subcategory || "—")}
 <div class="three"><div><label class="f">Сатып алу</label><input class="fld mkin" id="fBuy" type="number" inputmode="numeric" min="0" value="${p?.buyPrice ?? ""}" data-base="${p?.buyBase ?? ""}"><small class="mknote"></small></div>
 <div><label class="f">Сату *</label><input class="fld" id="fSell" type="number" inputmode="numeric" min="0" required value="${p?.sellPrice ?? ""}"></div>
 <div><label class="f">Жеңілдік</label><input class="fld" id="fSale" type="number" inputmode="numeric" min="0" value="${p?.salePrice ?? ""}" placeholder="жоқ"></div></div>
@@ -900,7 +900,7 @@ ${p ? `<div class="hint">Қалдықты «Қойма» бөлімінен өз
 <div class="btns"><button type="button" class="btn sec" data-act="closeSheet">Бас тарту</button><button class="btn" id="fSave">Сақтау</button></div>
 ${p ? `<button type="button" class="link" data-act="delProd">Тауарды өшіру</button>` : ""}
 <div id="fHist"></div></form>`);
-onPicked.fCat = () => { if ($("fSub")) $("fSub").value = ""; };
+onPicked.fCat = () => { if (!$("fSub")) return; setPick("fSub", "", "—"); if ((S.cats.find((c) => c.id === $("fCat").value)?.subcategories || []).length) openPicker("fSub"); };
 ["fBuy", "fSell", "fSale"].forEach((i) => $(i).addEventListener("input", calcProfit)); mkInit($("fBuy")); calcProfit();
 $("fImgCam").onchange = $("fImg").onchange = async (ev) => { const f = ev.target.files[0]; ev.target.value = ""; if (!f) return; loading(true); try { form.img = await shrinkImage(f); $("fPrev").innerHTML = `<img src="${form.img}" alt="">`; } catch { toast("Суретті ашу мүмкін болмады"); } finally { loading(false); } };
 $("pForm").onsubmit = saveProd;
@@ -913,7 +913,7 @@ function pickField(id, value, label) { return `<input type="hidden" id="${id}" v
 function setPick(id, value, label) { if (!$(id)) return; $(id).value = value; const b = $(id + "_b"); b.innerHTML = value ? esc(label || "—") : escA(label || "—"); b.classList.toggle("ph", !value); }
 function pickOptions(id) {
 if (id === "fCat" || id === "bCat" || /^bc\d+$/.test(id)) return { title: "Категория", opts: [{ v: "", l: "—" }, ...S.cats.map((c) => ({ v: c.id, l: c.name }))], add: "cat", addLabel: "+ Жаңа категория қосу", addPh: "Жаңа категория атауы" };
-if (id === "fSub" || id === "bSub") { const c = S.cats.find((x) => x.id === $(id[0] + "Cat").value); return { title: "Ішкі категория", opts: [{ v: "", l: "—" }, ...(c?.subcategories || []).map((x) => ({ v: x, l: x }))], empty: c ? "Бұл категорияда ішкі категория жоқ" : "Алдымен категорияны таңдаңыз", add: c ? "sub" : "", cat: c, addLabel: "+ Жаңа ішкі категория қосу", addPh: "Жаңа ішкі категория атауы" }; }
+if (id === "fSub" || id === "bSub" || /^bs\d+$/.test(id)) { const c = S.cats.find((x) => x.id === $(/^bs\d+$/.test(id) ? "bc" + id.slice(2) : id[0] + "Cat").value); return { title: "Ішкі категория", opts: [{ v: "", l: "—" }, ...(c?.subcategories || []).map((x) => ({ v: x, l: x }))], empty: c ? "Бұл категорияда ішкі категория жоқ" : "Алдымен категорияны таңдаңыз", add: c ? "sub" : "", cat: c, addLabel: "+ Жаңа ішкі категория қосу", addPh: "Жаңа ішкі категория атауы" }; }
 if (id === "rProd") return { title: "Тауар", opts: S.products.map((p) => ({ v: p.id, l: p.name, s: ["қалдық " + (p.qty || 0), p.sku || p.barcode].filter(Boolean).join(" · ") })) };
 return { title: "", opts: [] };
 }
@@ -1064,7 +1064,7 @@ try { const sk = (await getSkus(cat, 1))[0] || ""; if ($(r.dataset.cid)?.value =
 };
 onPicked.bCat = () => {
 const top = $("bCat").value;
-$("bRows").querySelectorAll(".brow:not(.saved)").forEach((r) => { if (r.dataset.pid || r.dataset.manual) return; setPick(r.dataset.cid, top, catName(top) || tr("Категория таңдау")); delete r.dataset.sku; r.querySelector(".bsku").textContent = ""; });
+$("bRows").querySelectorAll(".brow:not(.saved)").forEach((r) => { if (r.dataset.pid || r.dataset.manual) return; setPick(r.dataset.cid, top, catName(top) || tr("Категория таңдау")); setPick(r.dataset.sid, "", tr("Ішкі категория")); delete r.dataset.sku; r.querySelector(".bsku").textContent = ""; });
 };
 const box = $("bRows"), imgs = new WeakMap(); let curRow = null;
 const setImg = (row, img) => { if (img) imgs.set(row, img); else imgs.delete(row); row.querySelector(".bph").innerHTML = img ? `<img src="${img}" alt="">` : ic("cam", 20); };
@@ -1086,29 +1086,33 @@ if (b.dataset.ph === "cam") $("bImgCam").click(); else if (b.dataset.ph === "gal
 const count = () => [...box.children].filter((r) => !r.classList.contains("saved") && r.querySelector(".bn").value.trim()).length;
 const upd = () => { const n = count(); $("bSaveT").textContent = n ? tr(`Сақтау: ${n} тауар`) : tr("Барлығын сақтау"); };
 const addRow = (focus) => {
-const r = document.createElement("div"); r.className = "brow"; const cid = "bc" + ++rowN; r.dataset.cid = cid;
+const r = document.createElement("div"); r.className = "brow"; const cid = "bc" + ++rowN, sid = "bs" + rowN; r.dataset.cid = cid; r.dataset.sid = sid;
 r.innerHTML = `<button type="button" class="bph">${ic("cam", 22)}</button><input class="fld bn" placeholder="${tr("Тауар атауы")}" enterkeyhint="next" autocomplete="off"><button type="button" class="bx" aria-label="x">×</button>
 <div class="bct">${pickField(cid, $("bCat").value, catName($("bCat").value) || tr("Категория таңдау"))}<span class="bsku"></span></div>
+<div class="bsc">${pickField(sid, "", tr("Ішкі категория"))}</div>
 <label class="bl bbw"><small>${tr("Сатып алу")}</small><input class="fld bb mkin" type="number" inputmode="decimal" min="0" placeholder="0" enterkeyhint="next"><small class="mknote"></small></label>
 <label class="bl bpw"><small>${tr("Сату *")}</small><input class="fld bp" type="number" inputmode="decimal" min="0" placeholder="0" enterkeyhint="next"></label>
 <label class="bl bqw"><small>${tr("Саны")}</small><input class="fld bq" type="number" inputmode="numeric" min="0" placeholder="0" enterkeyhint="done"></label>`;
 box.appendChild(r);
+const hasSubs = () => (S.cats.find((c) => c.id === $(cid)?.value)?.subcategories || []).length > 0;
+onPicked[sid] = () => r.querySelector(".bb")?.focus();
 onPicked[cid] = async (same) => {
-r.querySelector(".bb")?.focus();
-if (same) return;
+if (same) { if (hasSubs() && !$(sid).value) openPicker(sid); else r.querySelector(".bb")?.focus(); return; }
+setPick(sid, "", tr("Ішкі категория"));
+if (hasSubs()) openPicker(sid); else r.querySelector(".bb")?.focus();
 r.dataset.manual = "1"; delete r.dataset.sku; r.querySelector(".bsku").textContent = "";
 if (r.querySelector(".bn").value.trim()) await reserve(r);
 };
 const nm = r.querySelector(".bn");
 attachSuggest(nm, (ex) => {
 r.dataset.pid = ex.id; nm.value = ex.name; r.classList.add("exist");
-const c = S.cats.find((k) => k.id === ex.categoryId); setPick(cid, c?.id || "", c?.name || tr("Категория таңдау")); r.querySelector(".bsku").textContent = ex.sku ? tr("Артикул") + " " + ex.sku : ""; delete r.dataset.sku;
+const c = S.cats.find((k) => k.id === ex.categoryId); setPick(cid, c?.id || "", c?.name || tr("Категория таңдау")); setPick(sid, ex.subcategory || "", ex.subcategory || tr("Ішкі категория")); r.querySelector(".bsku").textContent = ex.sku ? tr("Артикул") + " " + ex.sku : ""; delete r.dataset.sku;
 { const bb = r.querySelector(".bb"); bb.value = ex.buyPrice ?? ""; bb.dataset.base = ex.buyBase ?? ""; mkNote(bb); } r.querySelector(".bp").value = ex.sellPrice ?? "";
 r.querySelector(".btag")?.remove(); r.insertAdjacentHTML("beforeend", `<span class="btag">${tr("Бар тауар")} · ${tr("қалдық")} ${ex.qty || 0}</span>`);
 if (ex.image) setImg(r, ex.image);
 r.querySelector(".bq").focus(); upd();
 }, () => !!r.dataset.pid);
-nm.addEventListener("input", () => { if (r.dataset.pid) { delete r.dataset.pid; r.classList.remove("exist"); r.querySelector(".btag")?.remove(); setPick(cid, "", tr("Категория таңдау")); r.querySelector(".bsku").textContent = ""; } });
+nm.addEventListener("input", () => { if (r.dataset.pid) { delete r.dataset.pid; r.classList.remove("exist"); r.querySelector(".btag")?.remove(); setPick(cid, "", tr("Категория таңдау")); setPick(sid, "", tr("Ішкі категория")); r.querySelector(".bsku").textContent = ""; } });
 if (focus) nm.focus(); return r;
 };
 box.addEventListener("focusin", (e) => { if (e.target.classList.contains("bb")) mkInit(e.target); });
@@ -1135,7 +1139,7 @@ const bad = rows.filter((x) => !x.pid && (x.price == null || x.price < 0)); bad.
 if (bad.length) { $("bErr").textContent = tr("Бағасы жазылмаған тауарлар бар (қызылмен белгіленген)."); return; }
 busy = true; b.disabled = true; loading(true);
 try {
-rows.forEach((x) => (x.cat = $(x.r.dataset.cid)?.value || ""));
+rows.forEach((x) => { x.cat = $(x.r.dataset.cid)?.value || ""; x.sub = x.cat ? $(x.r.dataset.sid)?.value || "" : ""; });
 for (const cat of new Set(rows.filter((x) => !x.pid && x.cat && !x.r.dataset.sku).map((x) => x.cat))) {
 const need = rows.filter((x) => !x.pid && x.cat === cat && !x.r.dataset.sku); const sk = await getSkus(cat, need.length); need.forEach((x, i) => (x.r.dataset.sku = sk[i] || ""));
 }
@@ -1150,13 +1154,14 @@ if (x.qty > 0) upd2.qty = increment(x.qty);
 if (x.buy != null && x.buy !== (ex.buyPrice ?? null)) { upd2.buyPrice = x.buy; upd2.buyBase = x.base ?? null; }
 if (x.price != null && x.price !== (ex.sellPrice ?? null)) upd2.sellPrice = x.price;
 if (imgs.get(x.r) && imgs.get(x.r) !== ex.image) upd2.image = imgs.get(x.r);
+if (x.sub && x.sub !== (ex.subcategory || "")) upd2.subcategory = x.sub;
 batch.update(doc(db, "products", x.pid), upd2);
 if ("buyPrice" in upd2 || "sellPrice" in upd2) batch.set(doc(db, "priceHistory", newId("priceHistory")), { productId: x.pid, productName: ex.name, old: { buyPrice: ex.buyPrice ?? null, sellPrice: ex.sellPrice ?? null, salePrice: ex.salePrice ?? null }, new: { buyPrice: upd2.buyPrice ?? ex.buyPrice ?? null, sellPrice: upd2.sellPrice ?? ex.sellPrice ?? null, salePrice: ex.salePrice ?? null }, by: S.user.email, createdAt: serverTimestamp() });
 if (x.qty > 0) batch.set(doc(db, "stockMovements", newId("stockMovements")), { productId: x.pid, productName: ex.name, type: "in", qty: x.qty, before, after: before + x.qty, note: "Бірнеше тауар қосу", by: S.user.email, createdAt: serverTimestamp() });
 continue;
 }
 const id = newId("products");
-batch.set(doc(db, "products", id), { name: x.name, barcode: "", sku: x.sku, brand: "", categoryId: x.cat, subcategory: x.cat && x.cat === $("bCat").value ? $("bSub").value : "", buyPrice: x.buy, buyBase: x.base ?? null, sellPrice: x.price, salePrice: null, minQty: 5, description: "", image: imgs.get(x.r) || null, qty: x.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+batch.set(doc(db, "products", id), { name: x.name, barcode: "", sku: x.sku, brand: "", categoryId: x.cat, subcategory: x.sub, buyPrice: x.buy, buyBase: x.base ?? null, sellPrice: x.price, salePrice: null, minQty: 5, description: "", image: imgs.get(x.r) || null, qty: x.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
 if (x.qty > 0) batch.set(doc(db, "stockMovements", newId("stockMovements")), { productId: id, productName: x.name, type: "in", qty: x.qty, before: 0, after: x.qty, note: "Бірнеше тауар қосу", by: S.user.email, createdAt: serverTimestamp() });
 }
 await batch.commit();
@@ -1310,8 +1315,8 @@ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([cs
 } finally { loading(false); }
 }
 async function downloadTemplate() {
-const head = COLS.filter((c) => c[0] !== "subcategory").map((c) => c[1]);
-const ex = [["Ariel ұнтағы 3 кг", "4600000000011", "AR-300", "Ariel", "Тұрмыстық химия", 3200, 4290, "", 24, 5, ""], ["Fairy лимон 900 мл", "4600000000028", "FR-900", "Fairy", "Тұрмыстық химия", 950, 1390, 1190, 12, 5, ""]];
+const head = COLS.map((c) => c[1]);
+const ex = [["Ariel ұнтағы 3 кг", "4600000000011", "AR-300", "Ariel", "Бытовая химия", "Средства для стирки", 3200, 4290, "", 24, 5, ""], ["Fairy лимон 900 мл", "4600000000028", "FR-900", "Fairy", "Бытовая химия", "Средства для посуды", 950, 1390, 1190, 12, 5, ""]];
 loading(true);
 try {
 const X = await loadXL(); const ws = X.utils.aoa_to_sheet([head, ...ex]); ws["!cols"] = head.map((h, i) => ({ wch: i === 0 ? 28 : 16 }));
