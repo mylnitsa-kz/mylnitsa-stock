@@ -952,7 +952,7 @@ openSheet(`<h2>${p ? "Тауарды өзгерту" : "Жаңа тауар"}</h
 ${p ? `<div><label class="f">Қалдық</label><input class="fld" value="${p.qty || 0}" disabled></div>` : `<div><label class="f">Саны</label><input class="fld" id="fQty" type="number" inputmode="numeric" min="0" placeholder="0" enterkeyhint="done"></div>`}</div>
 <div class="hint ok" id="fProfit"></div>
 <div class="two"><div><label class="f">Жеңілдік</label><input class="fld" id="fSale" type="number" inputmode="numeric" min="0" value="${p?.salePrice ?? ""}" placeholder="жоқ"></div>
-<div><label class="f">«Аз қалды» шегі</label><input class="fld" id="fMin" type="number" inputmode="numeric" min="0" value="${p?.minQty ?? 7}"></div></div>
+<div><label class="f">«Аз қалды» шегі</label><input class="fld" id="fMin" type="number" inputmode="numeric" min="0" value="${p?.minQty ?? 5}"></div></div>
 <label class="f">Штрихкод</label><div class="fwrap"><input class="fld" id="fBar" inputmode="numeric" value="${escA(p?.barcode ?? preset.barcode ?? "")}"><button type="button" class="scanbtn" data-act="scanBar">${ic("scan", 22)}</button></div>
 ${p ? `<div class="hint">Қалдықты «Қойма» бөлімінен өзгертіңіз — тарихы сақталады.</div>` : ""}
 <label class="f">Сипаттама</label><textarea class="fld" id="fDesc">${escA(p?.description)}</textarea>
@@ -1074,7 +1074,7 @@ e.preventDefault();
 const btn = $("fSave"); if (btn.disabled) return; btn.disabled = true; $("fErr").textContent = "";
 const p = form.p;
 const data = { name: $("fName").value.trim(), barcode: $("fBar").value.trim(), sku: $("fSku").value.trim(), brand: $("fBrand").value.trim(), categoryId: $("fCat").value, subcategory: $("fSub").value,
-buyPrice: buyOf($("fBuy")), buyBase: num($("fBuy").dataset.base) ?? null, sellPrice: num($("fSell").value), salePrice: num($("fSale").value), minQty: num($("fMin").value) ?? 7, description: $("fDesc").value.trim(), updatedAt: serverTimestamp() };
+buyPrice: buyOf($("fBuy")), buyBase: num($("fBuy").dataset.base) ?? null, sellPrice: num($("fSell").value), salePrice: num($("fSale").value), minQty: num($("fMin").value) ?? 5, description: $("fDesc").value.trim(), updatedAt: serverTimestamp() };
 if (form.img !== undefined) data.image = form.img;
 loading(true);
 try {
@@ -1242,7 +1242,7 @@ if (LOG_SETUP && x.qty > 0) batch.set(doc(db, "stockMovements", newId("stockMove
 continue;
 }
 const id = newId("products");
-batch.set(doc(db, "products", id), { name: x.name, barcode: "", sku: x.sku, brand: "", categoryId: x.cat, subcategory: x.sub, buyPrice: x.buy, buyBase: x.base ?? null, sellPrice: x.price, salePrice: null, minQty: 7, description: "", image: imgs.get(x.r) || null, qty: x.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+batch.set(doc(db, "products", id), { name: x.name, barcode: "", sku: x.sku, brand: "", categoryId: x.cat, subcategory: x.sub, buyPrice: x.buy, buyBase: x.base ?? null, sellPrice: x.price, salePrice: null, minQty: 5, description: "", image: imgs.get(x.r) || null, qty: x.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
 if (LOG_SETUP && x.qty > 0) batch.set(doc(db, "stockMovements", newId("stockMovements")), { productId: id, productName: x.name, type: "in", qty: x.qty, before: 0, after: x.qty, note: "Бірнеше тауар қосу", by: S.user.email, createdAt: serverTimestamp() });
 }
 await batch.commit();
@@ -1355,7 +1355,7 @@ await flush();
 for (const r of rows) {
 const id = newId("products"), c = r.category ? (catId[r.category.toLowerCase()] || newCats[r.category.toLowerCase()]) : null;
 batch.set(doc(db, "products", id), { name: r.name, barcode: r.barcode, sku: r.sku, brand: r.brand, categoryId: c?.id || "", subcategory: r.subcategory, buyPrice: r.buyPrice, sellPrice: r.sellPrice,
-salePrice: r.salePrice, minQty: r.minQty ?? 7, description: r.description, image: null, qty: r.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }); ops++;
+salePrice: r.salePrice, minQty: r.minQty ?? 5, description: r.description, image: null, qty: r.qty, sold: 0, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }); ops++;
 if (LOG_SETUP && r.qty > 0) { batch.set(doc(db, "stockMovements", newId("stockMovements")), { productId: id, productName: r.name, type: "in", qty: r.qty, before: 0, after: r.qty, note: "Excel импорт", by: S.user.email, createdAt: serverTimestamp() }); ops++; }
 done++; if (ops >= 400) { await flush(); b.textContent = tr(`${done} / ${rows.length}…`); }
 }
