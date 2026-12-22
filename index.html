@@ -1125,7 +1125,7 @@ box.addEventListener("click", (e) => { const ph = e.target.closest(".bph"); if (
 box.addEventListener("keydown", (e) => {
 if (e.key !== "Enter") return; e.preventDefault();
 const inp = e.target, row = inp.closest(".brow");
-if (inp.classList.contains("bn")) { if (row.dataset.pid) return row.querySelector(".bb").focus(); if ($(row.dataset.cid).value) { row.querySelector(".bb").focus(); return reserve(row); } inp.blur(); return openPicker(row.dataset.cid); }
+if (inp.classList.contains("bn")) { if (row.dataset.pid) return row.querySelector(".bb").focus(); if ($(row.dataset.cid).value) { const cc = S.cats.find((c) => c.id === $(row.dataset.cid).value); if ((cc?.subcategories || []).length && !$(row.dataset.sid).value) { inp.blur(); openPicker(row.dataset.sid); } else row.querySelector(".bb").focus(); return reserve(row); } inp.blur(); return openPicker(row.dataset.cid); }
 if (inp.classList.contains("bb")) return row.querySelector(".bp").focus();
 if (inp.classList.contains("bp")) return row.querySelector(".bq").focus();
 if (inp.classList.contains("bq")) { inp.blur(); return doSave(row); }
