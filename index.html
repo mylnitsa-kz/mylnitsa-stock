@@ -602,7 +602,7 @@ subscribe(); render();
 function subscribe() {
 const err = (e) => toast(errText(e));
 unsubs.push(onSnapshot(collection(db, "products"), (s) => { S.products = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name), "ru")); render(); }, err));
-unsubs.push(onSnapshot(collection(db, "debtors"), (s) => { S.debtors = s.docs.map((d) => ({ id: d.id, ...d.data() })); render(); }, () => {}));
+if (S.role === "admin") unsubs.push(onSnapshot(collection(db, "debtors"), (s) => { S.debtors = s.docs.map((d) => ({ id: d.id, ...d.data() })); render(); }, () => {}));
 unsubs.push(onSnapshot(collection(db, "categories"), (s) => { S.cats = s.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (tsDate(a.createdAt)?.getTime() ?? 9e15) - (tsDate(b.createdAt)?.getTime() ?? 9e15) || String(a.name).localeCompare(String(b.name), "ru")); render(); }, err));
 if (S.role !== "admin") { unsubs.push(onSnapshot(query(collection(db, "sales"), where("cashierId", "==", S.user.uid), where("day", "==", dayKey(new Date()))), (s) => { S.mySales = s.docs.map((d) => ({ id: d.id, ...d.data() })); render(); }, () => {})); return; }
 unsubs.push(onSnapshot(query(collection(db, "sales"), orderBy("createdAt", "desc"), limit(30)), (s) => { S.recentSales = s.docs.map((d) => ({ id: d.id, ...d.data() })); render(); }, err));
@@ -848,7 +848,7 @@ if (!S.cart.length) return;
 S.given = 0;
 openSheet(`<h2>Төлем</h2><div class="paytot"><span>Жалпы сома</span><b>${fmt(cartTotal())}</b></div>${vGiven()}
 <button class="btn" data-act="payOk" id="payOkBtn">${ic("check", 20, 2.4)}Растау</button>
-<button type="button" class="dlnk" data-act="payDebt">Қарызға жазу ›</button>`);
+${S.role === "admin" ? `<button type="button" class="dlnk" data-act="payDebt">Қарызға жазу ›</button>` : ""}`);
 { const gi = $("givenQ"); if (gi) gi.style.width = (Math.max(1, gi.value.length) * 0.92 + 0.15) + "ch"; }
 fitChg($("chgBox"));
 setTimeout(() => $("givenQ")?.focus(), 250);
@@ -1960,7 +1960,7 @@ switch (d.act) {
 case "hide": if (S.hide && !tap3("hide")) return; return (async () => { if (S.hide && !(await askPin("Сомаларды көрсету"))) return; S.hide = !S.hide; store.set("hide", S.hide); render(); })();
 case "finish": return payDialog();
 case "payOk": closeSheet(); S.debtTo = null; return finishSale();
-case "payDebt": return debtPick();
+case "payDebt": if (S.role !== "admin") return; return debtPick();
 case "debts": return debtsSheet();
 case "debtT": S.debtOpen = !S.debtOpen; return render();
 case "debtor": return debtorSheet(d.id);
