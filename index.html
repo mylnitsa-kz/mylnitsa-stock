@@ -1572,7 +1572,7 @@ ${hidden.length ? `<button class="ordhid" data-act="ordHidT">${ic("eyeoff", 16, 
 ${total ? `<button class="btn wab" data-act="orderWa"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>WhatsApp-қа жіберу</button>` : ""}</div>`;
 } else if (tab === "sup") { body = vSup();
 } else { const hn = S.histN || 10; body = S.moves.length ? S.moves.slice(0, hn).map(histRow).join("") + (S.moves.length > hn ? `<button class="ordadd" style="border-color:#d6d6db;color:#6b6b70" data-act="histMore">Тағы көрсету</button>` : "") : `<div class="empty">Әзірге тарих жоқ</div>`; }
-return `<div class="ph"><h1 class="ttl">Қойма</h1><span class="stval">${money(val)}</span></div>
+return `<div class="ph"><h1 class="ttl">Қойма</h1></div>
 <div class="svg3"><button class="svc ${fl < 0 ? "on" : ""}" data-sf="all" style="background:#f1f1f4;--c:#111"><b>${P.length}</b><small>Барлығы</small></button>${card("ok", "Қалыпты", cnt[0], "var(--ok)", "#eaf8ef")}${card("low", "Аз қалды", cnt[1], "#e08a00", "#fff4e0")}${card("out", "Бітті", cnt[2], "var(--red)", "#fff2f4")}</div>
 <div class="sseg">${seg("rest", "Қалдықтар")}${seg("order", "Тапсырыс")}${seg("sup", "Жеткізуші")}${seg("recv", "Закуп")}${seg("hist", "Тарих")}</div>
 ${body}`;
