@@ -1635,11 +1635,11 @@ return `<div class="purs"><div><small>${tr("Осы айда")}</small><b>${money
 <div class="sech"><h3>Закуп тарихы</h3></div>
 ${L.length ? L.slice(0, S.purN || 20).map(row).join("") + (L.length > (S.purN || 20) ? `<button class="ordadd" style="border-color:#d6d6db;color:#6b6b70" data-act="purMore">Тағы көрсету</button>` : "") : `<div class="empty">Әзірге закуп жоқ. Базардан келгенде «Жаңа закуп» басыңыз.</div>`}`;
 }
-function kbFit(anchorId) {
+function kbFit(anchorId, root = "picker") {
 const vv = window.visualViewport; if (!vv) return;
-const fit = () => { const w = $("picker").querySelector(".sheetwrap"); if (!w || !$(anchorId)) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); return; } if (window.scrollY) window.scrollTo(0, 0); w.style.bottom = "auto"; w.style.top = "0px"; w.style.height = vv.height + "px"; };
+const fit = () => { const w = $(root)?.querySelector(".sheetwrap"); if (!w || !$(anchorId)) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); return; } if (window.scrollY) window.scrollTo(0, 0); w.style.bottom = "auto"; w.style.top = "0px"; w.style.height = vv.height + "px"; };
 vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
-$("picker").onfocusin = (e) => { const el = e.target; [80, 350].forEach((t) => setTimeout(() => { fit(); const m = el.closest?.(".pmid"); if (!m) return; const r = el.getBoundingClientRect(), mr = m.getBoundingClientRect(); if (r.bottom > mr.bottom - 6 || r.top < mr.top) m.scrollTop += r.top - mr.top - mr.height / 3; }, t)); };
+$(root).onfocusin = (e) => { const el = e.target; [80, 350].forEach((t) => setTimeout(() => { fit(); const m = el.closest?.(".pmid") || el.closest?.(".panel"); if (!m) return; const r = el.getBoundingClientRect(), mr = m.getBoundingClientRect(); if (r.bottom > mr.bottom - 6 || r.top < mr.top) m.scrollTop += r.top - mr.top - mr.height / 3; }, t)); };
 }
 function purSheet(addPid) {
 let D = store.get("purDraft", []);
@@ -1777,7 +1777,7 @@ openSheet(`<h2>${cur ? tr("Өзгерту") : tr("Жаңа жеткізуші")}
 <div class="err" id="spErr"></div>
 <button class="btn" style="margin-top:16px" id="spSave">Сақтау</button>
 ${cur ? `<button class="link" id="spDel" style="color:var(--red);margin:14px auto 0;display:block">Жеткізушіні жою</button>` : ""}`);
-$("spName").focus();
+kbFit("spName", "sheet");
 $("spSave").onclick = async () => { const name = $("spName").value.trim(), phone = $("spPh").value.trim(); if (!name) { $("spErr").textContent = tr("Атауын жазыңыз."); return; } const nid = await supSave(cur?.id, { name, phone }); if (!nid) return; closeSheet(); S.supId = nid; toast("Сақталды ✓"); render(true); };
 if (cur) $("spDel").onclick = async () => { if (!confirm(`«${cur.name}» — ${tr("Жеткізушіні жою")}?`)) return; try { await deleteDoc(doc(db, "suppliers", cur.id)); store.set("supQ_" + cur.id, {}); S.supId = null; closeSheet(); toast("Жеткізуші жойылды"); render(true); } catch (er) { toast(errText(er)); } };
 }
@@ -1793,7 +1793,7 @@ $("picker").innerHTML = `<div class="sheetwrap" style="z-index:36"><div class="b
 <label class="f" style="margin-top:14px">Складтағы тауар</label><label class="search" style="margin:6px 0 10px">${ic("search", 20)}<input id="saQ" placeholder="Атауы не артикул" autocomplete="off"></label>
 <div id="saList"></div>
 <button type="button" class="btn" data-pkclose="1" style="margin-top:14px">Дайын</button></div></div>`;
-draw(); $("saQ").oninput = draw;
+draw(); $("saQ").oninput = draw; kbFit("saQ");
 const addTxt = () => { const v = $("saTxt").value.trim(); if (!v) return; const c = (S.sups || []).find((x) => x.id === S.supId); if ((c.items || []).some((it) => !it.pid && it.name.toLowerCase() === v.toLowerCase())) { $("saTxt").value = ""; return; } put([...(c.items || []), { name: v }]); $("saTxt").value = ""; toast("Қосылды ✓"); };
 $("saTxtGo").onclick = addTxt; $("saTxt").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); addTxt(); } };
 $("picker").onclick = (e) => {
