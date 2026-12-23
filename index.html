@@ -1644,6 +1644,24 @@ const fit = () => { const w = $(root)?.querySelector(".sheetwrap"); if (!w || !$
 vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
 $(root).onfocusin = (e) => { const el = e.target; [80, 350].forEach((t) => setTimeout(() => { fit(); const m = el.closest?.(".pmid") || el.closest?.(".panel"); if (!m) return; const r = el.getBoundingClientRect(), mr = m.getBoundingClientRect(); if (r.bottom > mr.bottom - 6 || r.top < mr.top) m.scrollTop += r.top - mr.top - mr.height / 3; }, t)); };
 }
+function purAddSheet() {
+const D0 = () => store.get("purDraft", []);
+const draw = () => { const q = ($("paQ")?.value || "").trim().toLowerCase(), D = D0();
+const L = S.products.filter((p) => !q || [p.name, p.sku, p.barcode].some((x) => String(x || "").toLowerCase().includes(q))).sort((a, b) => String(a.name).localeCompare(String(b.name), "ru")).slice(0, 80);
+$("paList").innerHTML = L.map((p) => { const on = D.some((x) => x.pid === p.id); return `<button type="button" class="oar ${on ? "on" : ""}" data-pa="${p.id}"><div class="th">${thumb(p)}</div><span class="mid"><b>${esc(p.name)}</b><small>${tr("қалдық")} ${Number(p.qty || 0)} ${tr("дана")}</small></span><span class="oac">${on ? ic("check", 18, 2.8) : ic("plus", 18, 2.6)}</span></button>`; }).join("") || `<div class="empty">${tr("Ештеңе табылмады")}</div>`;
+$("paCnt").textContent = D.length ? `(${D.length})` : ""; };
+$("picker").innerHTML = `<div class="sheetwrap" style="z-index:36"><div class="backdrop" data-padone="1"></div><div class="panel oap"><div class="grab"></div><div class="phd"><h2>${tr("Тауар қосу")}</h2><button type="button" class="pcx" data-padone="1" aria-label="close">${ic("x", 20, 2.6)}</button></div>
+<label class="search" style="margin:0 0 10px">${ic("search", 20)}<input id="paQ" placeholder="${escA(tr("Атауы не артикул"))}" autocomplete="off" enterkeyhint="search"></label>
+<div id="paList"></div>
+<button type="button" class="btn bkb" data-padone="1" style="margin-top:14px">${tr("Дайын")} <span id="paCnt"></span></button></div></div>`;
+draw(); $("paQ").oninput = draw; $("paQ").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }; kbFit("paQ");
+$("picker").onclick = (e) => {
+if (e.target.closest("[data-padone]")) { document.activeElement?.blur?.(); return purSheet(); }
+const b = e.target.closest("[data-pa]"); if (!b) return; const id = b.dataset.pa; let D = D0();
+if (D.some((x) => x.pid === id)) D = D.filter((x) => x.pid !== id); else { const p = S.products.find((x) => x.id === id); if (!p) return; D.push({ pid: id, qty: "", price: lastOf(p) || "" }); }
+store.set("purDraft", D); draw();
+};
+}
 function purSheet(addPid) {
 let D = store.get("purDraft", []);
 const sv = () => store.set("purDraft", D);
@@ -1670,7 +1688,7 @@ enterNext($("pnList"));
 { const pn = $("picker").querySelector(".purp"); pn.addEventListener("focusin", (e) => { if (e.target.matches("input")) pn.classList.add("kbo"); }); pn.addEventListener("focusout", () => setTimeout(() => { if (!pn.contains(document.activeElement) || !document.activeElement.matches("input")) pn.classList.remove("kbo"); }, 60)); }
 const xl = () => { const v = num(store.get("purExtra", "")) || 0, nm = String(store.get("purExtraN", "") || "").trim(); $("pnXL").textContent = v ? `${nm || tr("Қосымша шығын")}: ${fmt(v)}` : tr("Такси / жеткізу"); $("pnXB").classList.toggle("on", !!v); };
 const tog = (show, hide) => { $(hide).hidden = true; const w = $(show), op = w.hidden; w.hidden = !op; if (op) setTimeout(() => w.querySelector("input")?.focus(), 30); else { document.activeElement?.blur?.(); if (show === "pnSW") { $("pnQ").value = ""; drawS(); } } };
-$("pnAddB").onclick = () => tog("pnSW", "pnXW"); $("pnXB").onclick = () => tog("pnXW", "pnSW");
+$("pnAddB").onclick = () => purAddSheet(); $("pnXB").onclick = () => tog("pnXW", "pnSW");
 $("pnXOk").onclick = () => { $("pnXW").hidden = true; document.activeElement?.blur?.(); };
 $("pnX").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("pnXOk").click(); } };
 drawL(); xl(); $("pnQ").oninput = drawS; $("pnX").oninput = () => { store.set("purExtra", $("pnX").value); $("pnTot").textContent = fmt(total()); xl(); }; $("pnXN").oninput = () => { store.set("purExtraN", $("pnXN").value); xl(); };
