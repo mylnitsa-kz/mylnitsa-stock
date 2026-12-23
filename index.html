@@ -641,7 +641,7 @@ const p = Math.min(d * 0.5, 90); el().style.transition = "none"; el().style.tran
 document.addEventListener("touchend", () => { if (y0 == null) return; y0 = null; el().style.transition = ""; if (d * 0.5 >= 60) doRefresh(); else { el().style.transform = ""; el().style.opacity = ""; } d = 0; });
 })();
 /* ================= рендер ================= */
-const TABS = [["home", "Басты бет", "home"], ["sale", "Касса", "sale"], ["prod", "Тауарлар", "box"], ["stock", "Қойма", "wh"], ["an", "Аналитика", "chart"]];
+const TABS = [["stock", "Қойма", "wh"], ["an", "Аналитика", "chart"], ["home", "Басты бет", "home"], ["sale", "Касса", "sale"], ["prod", "Тауарлар", "box"]];
 function go(t) { S.tab = t; render(true); }
 let rq = false;
 function render(scrollTop) {
