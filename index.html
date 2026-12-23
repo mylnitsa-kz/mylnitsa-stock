@@ -1035,7 +1035,7 @@ openSheet(`<h2>${p ? "Тауарды өзгерту" : "Жаңа тауар"}</h
 <div class="photo" style="margin-top:12px"><div class="th" id="fPrev" data-act="photoMenu" style="cursor:pointer">${thumb(p || { name: "+" })}</div>
 <div style="flex:1;min-width:0"><label class="f" style="margin-top:0">Атауы *</label><input class="fld" id="fName" required value="${escA(p?.name)}" enterkeyhint="next" autocomplete="off">
 <input type="file" accept="image/*" capture="environment" id="fImgCam" hidden><input type="file" accept="image/*" id="fImg" hidden></div></div>
-<div class="two"><div><label class="f">Артикул</label><input class="fld" id="fSku" value="${escA(p?.sku)}" placeholder="${p ? "" : tr("авто")}"></div><div><label class="f">Бренд</label><input class="fld" id="fBrand" value="${escA(p?.brand)}"></div></div>
+<div class="two"><div><label class="f">Артикул</label><input class="fld" id="fSku" value="${escA(p?.sku)}" placeholder="${tr("авто")}" readonly tabindex="-1" style="background:#f4f4f7;color:#6b6b70"></div><div><label class="f">Бренд</label><input class="fld" id="fBrand" value="${escA(p?.brand)}"></div></div>
 <div class="two"><div style="min-width:0"><label class="f">Категория</label>${pickField("fCat", p?.categoryId || "", S.cats.find((c) => c.id === p?.categoryId)?.name || "—")}</div><div style="min-width:0"><label class="f">Ішкі категория</label>${pickField("fSub", p?.subcategory || "", p?.subcategory || "—")}</div></div>
 <div class="three"><div><label class="f">Сатып алу</label><input class="fld mkin" id="fBuy" type="number" inputmode="numeric" min="0" enterkeyhint="next" value="${p?.buyPrice ?? ""}" data-base="${p?.buyBase ?? ""}"><small class="mknote"></small></div>
 <div><label class="f">Сату *</label><input class="fld" id="fSell" type="number" inputmode="numeric" min="0" enterkeyhint="next" required value="${p?.sellPrice ?? ""}"></div>
@@ -1163,13 +1163,13 @@ async function saveProd(e) {
 e.preventDefault();
 const btn = $("fSave"); if (btn.disabled) return; btn.disabled = true; $("fErr").textContent = "";
 const p = form.p;
-const data = { name: $("fName").value.trim(), barcode: $("fBar").value.trim(), sku: $("fSku").value.trim(), brand: $("fBrand").value.trim(), categoryId: $("fCat").value, subcategory: $("fSub").value,
+const data = { name: $("fName").value.trim(), barcode: $("fBar").value.trim(), sku: p?.sku || "", brand: $("fBrand").value.trim(), categoryId: $("fCat").value, subcategory: $("fSub").value,
 buyPrice: buyOf($("fBuy")), buyBase: num($("fBuy").dataset.base) ?? null, sellPrice: num($("fSell").value), salePrice: num($("fSale").value), minQty: num($("fMin").value) ?? 5, description: $("fDesc").value.trim(), updatedAt: serverTimestamp() };
 if (form.img !== undefined) data.image = form.img;
 loading(true);
 try {
 if (!data.name) throw new Error("Атауын жазыңыз.");
-if (!p && !data.sku && data.categoryId) {
+if (!data.sku && data.categoryId) {
 if (form.autoSku?.cat !== data.categoryId) form.autoSku = { cat: data.categoryId, v: (await getSkus(data.categoryId, 1))[0] };
 data.sku = form.autoSku.v || "";
 }
